@@ -152,7 +152,8 @@ CAST2.saciKid = Object.assign({}, CAST2.saciSem, { top: '#e86a6a', topD: '#c24a4
 CAST2.caio = { skin: '#c98b5e', top: '#5a7ad0', topD: '#4060b0', topType: 'tee', pattern: 'pStripeH', bottom: '#3a3f5a', shoes: '#f4f1ea', sneakers: 1, hair: 'short', hairC: '#1d1a22', scale: 0.95, w: 0.98, seed: 31 };
 CAST2.lucia = { skin: '#c98b5e', top: '#c8506a', topD: '#a63c54', topType: 'dress', pattern: 'pFlowers', apron: 1, bottom: '#c8506a', shoes: '#7a3a5a', hair: 'cloud', hairC: '#3a2018', bun: 1, blush: 1, ear: '#f2c230', w: 1.2, seed: 32 };
 // celular na mão (aceso = tela clara)
-function phoneSvg(lit = 1) { return `<g transform="rotate(90)"><rect x="-17" y="-30" width="34" height="58" rx="8" fill="#2a2436" stroke="${OL}" stroke-width="4"/><rect x="-12" y="-24" width="24" height="44" rx="4" fill="${lit ? '#cfe6ff' : '#3a3448'}"/></g>`; }
+function phoneSvg(lit = 1, hand = '#c98b5e') { return `<g transform="translate(0 -26)"><rect x="-19" y="-34" width="38" height="64" rx="9" fill="#2a2436" stroke="${OL}" stroke-width="4"/><rect x="-14" y="-28" width="28" height="48" rx="5" fill="${lit ? '#cfe6ff' : '#3a3448'}"/>` +
+  `<ellipse cx="-20" cy="8" rx="9" ry="14" fill="${hand}" stroke="${OL}" stroke-width="4"/>` + [0, 1, 2].map(i => `<rect x="12" y="${f2(-2 + i * 11)}" width="18" height="10" rx="5" fill="${hand}" stroke="${OL}" stroke-width="3.5"/>`).join('') + `</g>`; }
 // fone de ouvido por cima do desenho (vista de frente)
 function withPhones(svg) { const hp = `<path d="M -90 -318 C -96 -440 96 -440 90 -318" stroke="${OL}" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M -90 -318 C -96 -440 96 -440 90 -318" stroke="#e8503a" stroke-width="10" fill="none" stroke-linecap="round"/>` +
   [-1, 1].map(k => `<rect x="${k * 94 - 20}" y="-350" width="40" height="62" rx="16" fill="#e8503a" stroke="${OL}" stroke-width="6"/>`).join('');

@@ -113,7 +113,7 @@ async function place(name, svg, x, y, z, o = {}) {
     for (const yy of [0.05, 0.6, 1.2, 1.85]) lo = Math.min(lo, K.m.localToWorld(new THREE.Vector3(0, yy, 0)).y);
     if (lo < 0.12) K.root.position.y += 0.12 - lo;
   }
-  K.shadow.position.set(x, 0.02, z); const lift = Math.max(0, y); K.shadow.scale.set(k * (o.sw || 1) / (1 + lift), k * 0.55 * (o.sw || 1) / (1 + lift), 1); K.shadow.material.opacity = 0.28 / (1 + lift * 0.8);
+  const gy = y > 0 && y < 0.25 ? y : 0; K.shadow.position.set(x, gy + 0.02, z); const lift = Math.max(0, y - gy); K.shadow.scale.set(k * (o.sw || 1) / (1 + lift), k * 0.55 * (o.sw || 1) / (1 + lift), 1); K.shadow.material.opacity = 0.45 / (1 + lift * 0.8);
   return K;
 }
 // ---------- clima (luz por cena) ----------
@@ -140,11 +140,21 @@ function animateWorld(T) {
 const RT = [new THREE.WebGLRenderTarget(1080, 1920, { samples: 4 }), new THREE.WebGLRenderTarget(1080, 1920, { samples: 4 })];
 RT.forEach(r => r.texture.encoding = THREE.sRGBEncoding);
 const MIXQ = (() => { const m = new THREE.ShaderMaterial({ uniforms: { a: { value: null }, b: { value: null }, k: { value: 0 } }, vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: 'uniform sampler2D a,b;uniform float k;varying vec2 v;void main(){gl_FragColor=mix(texture2D(a,v),texture2D(b,v),k);}' }); const s = new THREE.Scene(); s.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), m)); return { s, m, c: new THREE.Camera() }; })();
+const NOCAP = [[0, 3.3], [41.2, 43.84], [94.42, 99.4]];
+const GROUP = [[67.2, 84.3]];
 function caption1(T) {
+  if (NOCAP.some(([a, b]) => T >= a && T < b)) return '';
+  const capY = 1440;
+  if (GROUP.some(([a, b]) => T >= a && T < b)) for (const c of CAPTIONS) if (T >= c.s - 0.02 && T < c.e + 0.1 && c.words.length) {
+    const ap = E.back(clamp((T - c.s) / 0.12)); let x = 0, parts = '';
+    const ws = c.words.map(w => ({ w, t: esc(w.w.replace(/^["“]|["”]+$/g, '')) }));
+    const txt = ws.map(o => `<tspan fill="${T >= o.w.s - 0.02 ? '#ffffff' : '#c8c2d4'}">${o.t}</tspan>`).join(' ');
+    return `<g transform="translate(540 ${capY}) scale(${f2(0.85 + 0.15 * ap)})"><text text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="84" stroke="#141018" stroke-width="18" stroke-linejoin="round" paint-order="stroke">${txt}</text></g>`;
+  }
   for (const c of CAPTIONS) for (const w of c.words) if (T >= w.s - 0.02 && T < (w.e + 0.12)) {
     const ap = E.back(clamp((T - w.s) / 0.1)), key = /áudio|audio|polo|caio|mãe|escuto|pulo|esperando|espero|fim/i.test(w.w);
     const txt = esc(w.w.replace(/^["“]|["”,.]+$/g, '').replace(/[,.]$/, ''));
-    return `<g transform="translate(540 1080) scale(${f2(0.7 + 0.3 * ap)})"><text text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="118" fill="${key ? '#ffd23f' : '#ffffff'}" stroke="#141018" stroke-width="22" stroke-linejoin="round" paint-order="stroke">${txt}</text></g>`;
+    return `<g transform="translate(540 1440) scale(${f2(0.7 + 0.3 * ap)})"><text text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="118" fill="${key ? '#ffd23f' : '#ffffff'}" stroke="#141018" stroke-width="22" stroke-linejoin="round" paint-order="stroke">${txt}</text></g>`;
   }
   return '';
 }

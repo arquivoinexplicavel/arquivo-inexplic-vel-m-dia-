@@ -16,7 +16,7 @@ function texBox(w, h, d, map, side = '#ccc', o = {}) { const g = G(); const mats
 const TEX = {};
 TEX.tiles = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#b8503a'; g.fillRect(0, 0, w, h); for (let r = 0; r < 8; r++) for (let c = 0; c < 9; c++) { const x = c * 32 - (r % 2) * 16, y = r * 32; const gr = g.createLinearGradient(x, y, x + 32, y); gr.addColorStop(0, '#9a3a2a'); gr.addColorStop(0.5, '#d2684a'); gr.addColorStop(1, '#9a3a2a'); g.fillStyle = gr; g.beginPath(); g.moveTo(x, y + 32); g.quadraticCurveTo(x + 16, y - 6, x + 32, y + 32); g.fill(); g.strokeStyle = 'rgba(40,16,16,0.5)'; g.lineWidth = 2; g.stroke(); } }, [3, 2]);
 TEX.wood = canvasTex(256, 64, (g, w, h) => { g.fillStyle = '#b8763e'; g.fillRect(0, 0, w, h); const r = rng(8); for (let i = 0; i < 26; i++) { g.strokeStyle = `rgba(90,44,20,${0.15 + r() * 0.2})`; g.lineWidth = 1 + r() * 2; g.beginPath(); const y = r() * h; g.moveTo(0, y); g.bezierCurveTo(w * 0.3, y + r() * 8 - 4, w * 0.6, y + r() * 8 - 4, w, y); g.stroke(); } });
-TEX.floor = canvasTex(512, 512, (g, w, h) => { const r = rng(4); for (let i = 0; i < 8; i++) { const o = (i % 2) * 128; for (let j = -1; j < 3; j++) { g.fillStyle = ['#b07a4a', '#a46e40', '#bc8654', '#a87244'][Math.floor(r() * 4)]; g.fillRect(j * 256 + o, i * 64, 256, 64); g.strokeStyle = 'rgba(50,24,12,0.55)'; g.lineWidth = 3; g.strokeRect(j * 256 + o, i * 64, 256, 64); for (let k = 0; k < 4; k++) { g.strokeStyle = 'rgba(80,40,20,0.18)'; g.lineWidth = 1.5; g.beginPath(); const y = i * 64 + 8 + r() * 48; g.moveTo(j * 256 + o, y); g.lineTo(j * 256 + o + 256, y + r() * 6 - 3); g.stroke(); } } } }, [2, 2]);
+TEX.floor = canvasTex(512, 512, (g, w, h) => { const r = rng(4); for (let i = 0; i < 8; i++) { const o = (i % 2) * 128; for (let j = -1; j < 3; j++) { g.fillStyle = ['#a8845e', '#9c7a56', '#b08c66', '#a08058'][Math.floor(r() * 4)]; g.fillRect(j * 256 + o, i * 64, 256, 64); g.strokeStyle = 'rgba(50,24,12,0.55)'; g.lineWidth = 3; g.strokeRect(j * 256 + o, i * 64, 256, 64); for (let k = 0; k < 4; k++) { g.strokeStyle = 'rgba(80,40,20,0.18)'; g.lineWidth = 1.5; g.beginPath(); const y = i * 64 + 8 + r() * 48; g.moveTo(j * 256 + o, y); g.lineTo(j * 256 + o + 256, y + r() * 6 - 3); g.stroke(); } } } }, [2, 2]);
 TEX.wallpaper = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#9fb4e0'; g.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 32) { g.fillStyle = '#8aa2d4'; g.fillRect(x, 0, 14, h); } g.fillStyle = 'rgba(255,255,255,0.5)'; for (let y = 16; y < h; y += 48) for (let x = 23; x < w; x += 64) { g.beginPath(); g.arc(x, y + (x % 128 ? 24 : 0), 4, 0, 7); g.fill(); } }, [4, 2]);
 TEX.kitchenWall = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#f6dc90'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(200,150,60,0.25)'; g.lineWidth = 2; for (let y = 0; y < h; y += 20) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); } }, [4, 2]);
 TEX.backsplash = canvasTex(256, 128, (g, w, h) => { for (let y = 0; y < h; y += 32) for (let x = 0; x < w; x += 32) { g.fillStyle = (x / 32 + y / 32) % 2 ? '#ffffff' : '#a8c8f0'; g.fillRect(x, y, 32, 32); g.fillStyle = '#3a6ac0'; g.beginPath(); g.arc(x + 16, y + 16, 5, 0, 7); g.fill(); g.strokeStyle = '#c8c4d0'; g.lineWidth = 2; g.strokeRect(x, y, 32, 32); } }, [6, 1]);
@@ -45,6 +45,7 @@ function bench(x, z, ry = 0) {   // banco de praça: ripas de madeira e pés de 
     add(g, box(0.06, 0.05, 0.5, IR), sx, 0.42, -0.02); const arm = add(g, box(0.07, 0.05, 0.42, IR), sx, 0.68, 0.0); arm.rotation.x = 0.05; add(g, sph(0.045, IR), sx, 0.68, 0.22);
     add(g, box(0.16, 0.03, 0.12, IR), sx, 0.015, 0.18); add(g, box(0.16, 0.03, 0.12, IR), sx, 0.015, -0.3);
   }
+  contact(g, 0, 0, 2.1, 0.8, 0.3);
   return at(g, x, 0, z, ry);
 }
 function lampPost(x, z) {
@@ -289,7 +290,7 @@ const KITCHEN = (() => {
   add(g, cyl(0.85, 0.85, 0.06, '#c8a070', { seg: 28 }), 0, 0.76, 0.3); add(g, cyl(0.08, 0.14, 0.74, '#8a6a4a'), 0, 0.37, 0.3); add(g, cyl(0.35, 0.35, 0.04, '#8a6a4a'), 0, 0.02, 0.3);
   add(g, M(new THREE.CylinderGeometry(0.9, 0.95, 0.12, 28, 1, true), '#fff', { outline: false, mat: tmat(TEX.cloth, { side: THREE.DoubleSide }) }), 0, 0.74, 0.3); add(g, M(new THREE.CircleGeometry(0.9, 28), '#fff', { outline: false, mat: tmat(TEX.cloth) }), 0, 0.801, 0.3).rotation.x = -Math.PI / 2;
   const chair = (x, z, ry) => { const c = G(); add(c, box(0.48, 0.06, 0.48, '#a46a3a'), 0, 0.47); add(c, box(0.48, 0.5, 0.05, '#a46a3a'), 0, 0.75, 0.22); for (const [a, b] of [[-0.2, -0.2], [0.2, -0.2], [-0.2, 0.2], [0.2, 0.2]]) add(c, box(0.05, 0.47, 0.05, '#8a5a30'), a, 0.235, b); add(c, box(0.42, 0.04, 0.42, '#e8503a', { outline: false }), 0, 0.51); c.position.set(x, 0, z); c.rotation.y = ry; g.add(c); return c; };
-  chair(0, 1.25, 0); chair(-1.1, 0.3, -Math.PI / 2 + Math.PI); chair(1.1, 0.3, Math.PI / 2 + Math.PI);
+  chair(-1.2, 0.5, 0);
   const cake = G(); add(cake, cyl(0.22, 0.22, 0.04, '#fff6e0'), 0, 0.02); add(cake, cyl(0.17, 0.17, 0.16, '#8a4a2a'), 0, 0.12); add(cake, cyl(0.175, 0.175, 0.04, '#fff0f4'), 0, 0.21); for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; add(cake, sph(0.028, '#e8503a'), Math.cos(a) * 0.11, 0.25, Math.sin(a) * 0.11); }
   cake.position.set(0.45, 0.81, -0.1); g.add(cake);
   { const fb = G(); add(fb, cyl(0.16, 0.1, 0.08, '#3a6ac0'), 0, 0.04); for (let i = 0; i < 5; i++) add(fb, sph(0.06, ['#e8503a', '#f2c230', '#f2a43a', '#e8503a', '#b88ae0'][i]), Math.cos(i) * 0.07, 0.1 + (i > 2 ? 0.06 : 0), Math.sin(i) * 0.07); fb.position.set(-0.6, 0.81, 0.1); g.add(fb); }
@@ -302,8 +303,18 @@ const KITCHEN = (() => {
   at(g, KX, 0, 0);
   return { g, win, pl, pl2, cake };
 })();
+function contact(p, x, z, w, d, op = 0.35) { const m = new THREE.Mesh(new THREE.CircleGeometry(0.5, 24), new THREE.MeshBasicMaterial({ color: 0x1b1424, transparent: true, opacity: op, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.scale.set(w, d, 1); m.position.set(x, 0.012, z); p.add(m); return m; }
+function beam(p, x, y, z, w, h, ry, rz) { const t = canvasTex(64, 256, (g, W2, H2) => { const gr = g.createLinearGradient(0, 0, 0, H2); gr.addColorStop(0, 'rgba(255,240,200,0.55)'); gr.addColorStop(1, 'rgba(255,240,200,0)'); g.fillStyle = gr; g.fillRect(0, 0, W2, H2); });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide })); m.position.set(x, y, z); m.rotation.set(0, ry, rz); p.add(m); return m; }
+// sombras de contato nos móveis
+contact(ROOM.g, -2.75, 1.75, 1.7, 2.7); contact(ROOM.g, 2.4, 2.4, 2.0, 1.0); contact(ROOM.g, 2.3, 1.6, 0.7, 0.7); contact(ROOM.g, -1.75, 2.65, 0.7, 0.6); contact(ROOM.g, 3.3, 0.2, 0.6, 1.4);
+contact(KITCHEN.g, 0, 0.3, 2.0, 2.0, 0.3); contact(KITCHEN.g, -1.2, 0.45, 0.8, 0.7); contact(KITCHEN.g, -1.3, 2.55, 3.8, 0.9); contact(KITCHEN.g, 3.4, 2.3, 1.1, 1.0);
+contact(CAIXA.g, 0, 0, 2.0, 1.4, 0.45);
+// feixes de luz das janelas (cenas de dia)
+const BEAMS = [beam(ROOM.g, 0.9, 1.2, 2.0, 1.4, 2.6, 0, 0.5), beam(KITCHEN.g, -1.6, 1.4, 2.0, 1.2, 2.8, 0, -0.45), beam(KITCHEN.g, -1.2, 1.3, 1.6, 0.8, 2.6, 0.2, -0.5)];
 function resetProps() { WORLD.cars.forEach(c => c.g.visible = true); audios([]); caixa(0, 0); if (WORLD.door) WORLD.door.rotation.y = 0;
   ROOM.pl.intensity = 1.1; ROOM.pl2.intensity = 0.55; KITCHEN.pl.intensity = 1.25; KITCHEN.pl2.intensity = 0.5; ROOM.scr.visible = true; }
+const _mood0 = mood;
 function animateWorld(T) {
   for (const c of CLOUDS) c.position.x = ((c.userData.x0 + 150 + T * c.userData.sp) % 300) - 150;
   for (const tr of WORLD.trees) tr.rotation.z = Math.sin(T * 0.9 + tr.userData.sway) * 0.015;
@@ -321,6 +332,7 @@ function mood(name) {
   const g = SKY.image.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 512); P.sky.forEach((c, i) => gr.addColorStop([0, 0.35, 0.75, 1][i], c)); g.fillStyle = gr; g.fillRect(0, 0, 8, 512); SKY.needsUpdate = true;
   for (const c of CLOUDS) c.children.forEach((m, i) => { if (m.material && m.material.color) m.material.color.set(i % 2 ? P.cloud[1] : P.cloud[0]); });
   STARS.visible = name === 'night';
+  if (typeof BEAMS !== 'undefined') BEAMS.forEach(b => b.visible = name === 'day' || name === 'sepia');
   for (const l of WORLD.lamps) l.traverse(m => { if (m.material && m.material.emissive) m.material.emissiveIntensity = 0.25 + P.lamp * 1.3; });
   for (const gl of WORLD.glows) gl.material.opacity = P.lamp * 0.85;
   LITM.color.setHex(P.lamp > 0.3 ? 0xffc870 : 0xcfe6ff);

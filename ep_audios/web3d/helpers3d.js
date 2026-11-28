@@ -22,7 +22,7 @@ function textRow(x, y, txt, k = 1) { return `<g transform="translate(${x} ${y}) 
 // celular grande na tela: rows = [{t0, kind:'audio'|'text', dur, txt, read}]
 function phoneUI(T, t0, rows, o = {}) {
   const p = E.back(clamp((T - t0) / 0.3)), y = o.y || 820;
-  let s = `<g transform="translate(540 ${y}) scale(${f2(p * (o.k || 1))}) rotate(${o.rot || 3})"><rect x="-330" y="-560" width="660" height="1120" rx="70" fill="#2a2436" stroke="${INK}" stroke-width="10"/>
+  let s = `<g transform="translate(${o.x || 540} ${y}) scale(${f2(p * (o.k || 1))}) rotate(${o.rot || 3})"><rect x="-330" y="-560" width="660" height="1120" rx="70" fill="#2a2436" stroke="${INK}" stroke-width="10"/>
    <rect x="-300" y="-520" width="600" height="1040" rx="44" fill="#eae4f2"/><rect x="-300" y="-520" width="600" height="120" rx="44" fill="#5a7ad0"/><rect x="-300" y="-440" width="600" height="40" fill="#5a7ad0"/>
    <circle cx="-230" cy="-460" r="34" fill="#c98b5e" stroke="${INK}" stroke-width="4"/><path d="M -262 -470 Q -230 -520 -198 -470" fill="#3a2018"/>
    <text x="-180" y="-446" font-family="Fredoka" font-weight="700" font-size="44" fill="#fff">Mãe</text><g transform="translate(-60 -462) scale(0.8)">${heart()}</g>`;
