@@ -82,6 +82,7 @@ function car3(col) { const g = new THREE.Group(); g.add(box(1.8, 0.7, 4, col).tr
 const UPM = 230.9;                              // unidades SVG por metro (pessoa s=1 tem 1,75 m)
 const VB = { x: -340, y: -760, w: 680, h: 840 };  // caixa do desenho em unidades SVG
 const CUTS = {};
+const SHADOWTEX = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 6, 64, 64, 62); r.addColorStop(0, 'rgba(24,14,34,0.95)'); r.addColorStop(0.55, 'rgba(24,14,34,0.6)'); r.addColorStop(1, 'rgba(24,14,34,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
 function cut(name) {
   if (CUTS[name]) return CUTS[name];
   const c = document.createElement('canvas'); c.width = 680; c.height = 840; const tex = new THREE.CanvasTexture(c); tex.encoding = THREE.sRGBEncoding; tex.anisotropy = 8;
@@ -90,7 +91,7 @@ function cut(name) {
   const m = new THREE.Mesh(geo, mat); m.castShadow = true;
   m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5 });
   const pivot = new THREE.Group(); pivot.add(m); const root = new THREE.Group(); root.add(pivot); SCENE.add(root);
-  const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.45, 24), new THREE.MeshBasicMaterial({ color: 0x1b1424, transparent: true, opacity: 0.28, depthWrite: false })); shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.02; shadow.scale.set(1, 0.55, 1); SCENE.add(shadow);
+  const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.45, 24), new THREE.MeshBasicMaterial({ map: SHADOWTEX, transparent: true, opacity: 0.8, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })); shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.02; shadow.scale.set(1, 0.55, 1); SCENE.add(shadow);
   return CUTS[name] = { c, g: c.getContext('2d'), tex, m, pivot, root, shadow, last: '' };
 }
 async function paintCut(K, svgInner) {
@@ -113,7 +114,7 @@ async function place(name, svg, x, y, z, o = {}) {
     for (const yy of [0.05, 0.6, 1.2, 1.85]) lo = Math.min(lo, K.m.localToWorld(new THREE.Vector3(0, yy, 0)).y);
     if (lo < 0.12) K.root.position.y += 0.12 - lo;
   }
-  const gy = y > 0 && y < 0.25 ? y : 0; K.shadow.position.set(x, gy + 0.02, z); const lift = Math.max(0, y - gy); K.shadow.scale.set(k * (o.sw || 1) / (1 + lift), k * 0.55 * (o.sw || 1) / (1 + lift), 1); K.shadow.material.opacity = 0.45 / (1 + lift * 0.8);
+  const gy = y > 0 && y < 0.25 ? y : 0; K.shadow.position.set(x, gy + 0.03, z); const lift = Math.max(0, y - gy); K.shadow.scale.set(1.5 * k * (o.sw || 1) / (1 + lift), 0.85 * k * (o.sw || 1) / (1 + lift), 1); K.shadow.material.opacity = 0.85 / (1 + lift * 0.8);
   return K;
 }
 // ---------- clima (luz por cena) ----------

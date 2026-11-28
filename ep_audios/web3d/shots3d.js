@@ -14,18 +14,18 @@ const sway = (T, k = 1) => Math.sin(T * 1.7) * 6 * k;  // balanço de braço
 const floatAud = (T, n, o = {}) => { const L = [], r = rng(o.seed || 5); for (let i = 0; i < n; i++) { const a = r() * 6.28, sp = 0.3 + r() * 0.4, ph = ((T * sp + r()) % 1);
   L.push({ x: (o.x || 0) + Math.cos(a + T * 0.3) * (0.6 + ph * (o.R || 3)), y: (o.y || 1.6) + ph * (o.H || 3), z: (o.z || 2) + Math.sin(a + T * 0.3) * (0.6 + ph * (o.R || 3)) - 0.5, s: 0.32 + r() * 0.2, op: Math.sin(ph * Math.PI), c: i % 3 }); } return L; };
 // Lúcia sentada: o tampo da mesa esconde as pernas; a cadeira fica atrás
-const seated = (svg) => place('lucia', svg, KS.x, -0.33, KS.z);
+const seated = (svg) => place('lucia', svg, KS.x, 0, KS.z);
 const SHOTS3 = [
   // 1 — gancho: noite, a caixa brilhando, câmera baixa subindo e avançando
   { t0: 0, async draw(t, T) {
-    const u = ease(t, 0, 3.3); frameCam(BOXP.x, BOXP.z, { raw: 1, top: 2.9, vis: lerp(6.2, 4.6, u), az: lerp(-25, -10, u), el: lerp(0.1, 0.5, u), fov: 42, dy: -0.4 });
-    caixa(0.22 + 0.1 * Math.sin(T * 2), 64, T); audios(floatAud(T, 26, { R: 4, H: 4 }));
-    await place('polo', svgP(T, { face: 0.4, expr: 'worried', lx: -1 }), PP.x + 0.5, 0, PP.z - 0.4);
-    return { mood: 'night', over: banner(T, 0.15, 'NESTA CIDADE,', 'TODO ÁUDIO QUE VOCÊ PULA', 'FICA ESPERANDO') };
+    const u = ease(t, 0, 3.3); frameCam(BOXP.x, BOXP.z, { raw: 1, top: 2.9, vis: lerp(6.2, 4.6, u), az: lerp(-12, -4, u), el: lerp(0.1, 0.5, u), fov: 42, dy: -0.4 });
+    caixa(0.22 + 0.1 * Math.sin(T * 2), 64, T); audios(floatAud(T, 26, { R: 4, H: 4 }).filter(a => a.y > 2.6 || Math.hypot(a.x - 1.05, a.z - (BOXP.z - 0.5)) > 2.2));
+    await place('polo', svgP(T, { face: 0.35, expr: 'worried', lx: -0.8 }), 1.05, 0, BOXP.z - 0.5);
+    return { mood: 'night', over: banner(T, 0.15, 'NESTA CIDADE,', 'TODO ÁUDIO QUE VOCÊ PULA', 'FICA ESPERANDO', 250) };
   } },
   // 2 — "esperando por você": plongée sobre a fenda, áudios pulsando
   { t0: 3.34, async draw(t, T) {
-    const u = ease(t, 0, 2); camSet(lerp(-1.8, -1.2, u), 3.4, BOXP.z - 3.6, 0, 1.8, BOXP.z, 44, 4);
+    const u = ease(t, 0, 1.98); camSet(lerp(-1.0, -0.3, u), lerp(2.1, 2.3, u), BOXP.z - lerp(4.0, 2.5, u), 0, 2.0, BOXP.z, 42, 0);
     caixa(0.1 + 0.05 * Math.sin(T * 6), 64, T); audios(floatAud(T, 10, { R: 1.0, H: 1.6, y: 2.2, z: 2.6 }));
     return { mood: 'night' };
   } },
@@ -55,7 +55,7 @@ const SHOTS3 = [
     const f = sideFace(1, 0);
     await place('caio', svgC(T, { side: true, face: f, walk: T * 16, run: 1, expr: 'neutral', armR: 70, holdR: PH }), x, 0.16, ST);
     await place('viz', person('senhora', life(T, 7, { x: 0, y: 0, s: 1, t: T, face: sideFace(-1, 0) * 0.6, expr: t > 0.9 ? 'surprised' : 'neutral', lx: -1 })), 5.5, 0.16, ST - 0.7);
-    return { mood: 'day', over: popIcon(T, 11.7, calendar('16'), 230, 560, 0.9) + comic(T, 12.9, 'PRESSA!', 780, 600, { size: 90, fill: '#ff7a45' }) };
+    return { mood: 'day', over: popIcon(T, 11.7, calendar('16'), 170, 330, 0.85) + comic(T, 12.9, 'PRESSA!', 760, 300, { size: 90, fill: '#ff7a45' }) };
   } },
   // 6 — "A mãe dele, dona Lúcia, mandava áudio todo dia": cozinha, ela grava, plano médio que se aproxima
   { t0: 14.26, async draw(t, T) {
@@ -75,7 +75,7 @@ const SHOTS3 = [
     const u = ease(t, 0, 3.4); frameCam(KX - 1.6, 1.9, { top: TL, size: 'knee', az: lerp(25, 10, u), el: -0.2, off: 0.3 });
     const g = Math.floor((T - 20) / 1.15) % 3;
     await place('lucia', svgL(T, { face: -0.25, expr: ['joy', 'happy', 'laugh'][g], talk: 1, armR: 135, bendR: 75, holdR: PH, armL: [120, 70, 150][g] + 12 * Math.sin(T * 5), bendL: [30, 60, 20][g], handL: 'open', headTilt: [6, -5, 8][g] }), KX - 1.6, 0, 1.9);
-    return { mood: 'day', over: popIcon(T, 20.3, ICON.janta, 230, 470, 0.9) + popIcon(T, 21.4, ICON.tempo, 540, 400, 0.9) + popIcon(T, 22.3, ICON.vizinho, 850, 470, 0.9) };
+    return { mood: 'day', over: popIcon(T, 20.3, ICON.janta, 105, 330, 0.75) + popIcon(T, 21.4, ICON.tempo, 975, 330, 0.75) + popIcon(T, 22.3, ICON.vizinho, 105, 560, 0.75) };
   } },
   // 9 — "Caio olhava o tamanho e pensava: Depois eu ouço": plano médio, por cima do ombro → frente
   { t0: 23.46, async draw(t, T) {
@@ -95,8 +95,8 @@ const SHOTS3 = [
   } },
   // 11 — "As mensagens ficavam azuis, sem resposta": Lúcia sentada à mesa, olhando o celular
   { t0: 28.72, async draw(t, T) {
-    const u = ease(t, 0, 3.9); frameCam(KS.x, KS.z, { top: TL - 0.33, vis: 2.0, az: lerp(-4, 8, u), el: 0.5, off: 0.4 });
-    await seated(svgL(T, { face: 0.15, expr: T < 30.8 ? 'worried' : 'sad', armR: 110, bendR: 80, holdR: PH, ly: 0.8, armL: 60, bendL: 80 }));
+    const u = ease(t, 0, 3.9); frameCam(KS.x, KS.z, { top: TL, vis: 2.1, az: lerp(-4, 8, u), el: 0.3, off: 0.4 });
+    await seated(svgL(T, { face: 0.15, expr: T < 30.8 ? 'worried' : 'sad', armR: 35, bendR: 55, handR: 'open', armL: 28, bendL: 40, ly: 0.8, headTilt: -6 }));
     const rows = [{ t0: 28.72, dur: '3:12', read: 1, readAt: 29.9 }, { t0: 28.72, dur: '4:05', read: 1, readAt: 30.1 }, { t0: 28.72, dur: '3:48', read: 1, readAt: 30.3 }, { t0: 28.72, dur: '2:57', read: 1, readAt: 30.5 }];
     return { mood: 'dusk', over: phoneUI(T, 28.72, rows, { k: 0.44, y: 700, x: 790, rot: -3, foot: T > 31 ? 'sem resposta' : '' }) };
   } },
@@ -118,14 +118,14 @@ const SHOTS3 = [
   } },
   // 14 — "Um dia, a mãe mandou uma mensagem curta": sentada, digita devagar
   { t0: 38.38, async draw(t, T) {
-    const u = ease(t, 0, 2.9); frameCam(KS.x, KS.z, { top: TL - 0.33, vis: lerp(2.4, 1.9, u), az: lerp(12, 0, u), el: 0.6, off: 0.15 });
+    const u = ease(t, 0, 2.9); frameCam(KS.x, KS.z, { top: TL, vis: lerp(2.4, 2.0, u), az: lerp(12, 0, u), el: 0.4, off: 0.15 });
     await seated(svgL(T, { face: -0.1, expr: 'sad', armR: 105, bendR: 85, holdR: PH, armL: 95, bendL: 80, ly: 0.9, headTilt: -5 }));
     return { mood: 'dusk' };
   } },
   // 15 — "Tudo bem, filho. Sem pressa."
   { t0: 41.24, async draw(t, T) {
-    frameCam(KS.x, KS.z, { top: TL - 0.33, vis: 1.9, az: 4, el: 0.45, off: 0.4 });
-    await seated(svgL(T, { face: 0.1, expr: T > 42.5 ? 'sad' : 'worried', armR: 105, bendR: 85, holdR: PH, ly: 0.9, blink: T > 43.2 && T < 43.5 ? 1 : 0 }));
+    frameCam(KS.x, KS.z, { top: TL, vis: 2.1, az: 4, el: 0.35, off: 0.4 });
+    await seated(svgL(T, { face: 0.1, expr: T > 42.5 ? 'sad' : 'worried', armR: 35, bendR: 55, handR: 'open', armL: 28, bendL: 40, ly: 0.9, headTilt: -6, blink: T > 43.2 && T < 43.5 ? 1 : 0 }));
     return { mood: 'dusk', over: phoneUI(T, 41.24, [{ t0: 41.24, dur: '3:12', read: 1 }, { t0: 41.24, dur: '4:05', read: 1 }, { t0: 41.5, kind: 'text', txt: 'Tudo bem, filho.' }, { t0: 42.5, kind: 'text', txt: 'Sem pressa.' }], { k: 0.44, y: 700, x: 790, rot: 2 }) };
   } },
   // 16 — "E nunca mais mandou áudio": plano geral alto, ela larga o celular, a luz baixa
@@ -139,7 +139,7 @@ const SHOTS3 = [
   { t0: 45.64, async draw(t, T) {
     const u = ease(t, 0, 2.3); frameCam(RX + 2.1, 1.3, { top: TC, size: 'knee', az: lerp(15, 25, u), el: 0.3, off: 0.2 });
     await place('caio', svgC(T, { face: 0.3, expr: 'laugh', armR: 100 + 8 * Math.sin(T * 9), bendR: 70, holdR: PH, armL: 100 - 8 * Math.sin(T * 9), bendL: 70, phones: 1, jump: Math.abs(Math.sin(T * 5)) * 6 }), RX + 2.1, 0, 1.3);
-    return { mood: 'night', over: popIcon(T, 45.8, calendar('1ª'), 830, 470, 0.75) };
+    return { mood: 'night' };
   } },
   // 18 — "Na segunda, estranhou o silêncio na casa": Caio na porta da cozinha escura
   { t0: 47.96, async draw(t, T) {
@@ -147,28 +147,28 @@ const SHOTS3 = [
     const u = ease(t, 0, 3); frameCam(KX + 2.5, -0.8, { top: TC, size: 'full', az: lerp(30, 45, u), el: 0.4, off: 0.3 });
     const wx = lerp(KX + 3.2, KX + 2.2, ease(t, 0, 1.6)), walking = t < 1.6;
     await place('caio', walking ? svgC(T, { side: true, face: sideFace(-1, 0), walk: T * 6, expr: 'worried' }) : svgC(T, { face: -0.5, expr: 'worried', lx: -1, ly: 0.2, headTilt: 6 * Math.sin(T * 0.8), armL: 20, armR: 20 }), wx, 0, -0.8);
-    return { mood: 'night', over: popIcon(T, 48.1, calendar('2ª'), 830, 470, 0.75) + comic(T, 49.9, '...', 300, 520, { size: 110, fill: '#9fd0ff' }) };
+    return { mood: 'night', over: comic(T, 49.9, '...', 300, 520, { size: 110, fill: '#9fd0ff' }) };
   } },
   // 19 — "Na terceira, ficou olhando o celular": sentado na beira da cama, tela iluminando o rosto
   { t0: 51.0, async draw(t, T) {
     ROOM.pl.intensity = 0.35;
     const u = ease(t, 0, 3.7); frameCam(RX - 1.9, 0.9, { top: TC, vis: lerp(2.2, 1.6, u), az: lerp(25, 10, u), el: 0.2, off: 0.15 });
     await place('caio', svgC(T, { face: -0.1, expr: 'sad', armR: 100, bendR: 70, holdR: phoneSvg(1), ly: 0.85, headTilt: -4 }), RX - 1.9, 0, 0.9);
-    return { mood: 'night', over: popIcon(T, 51.1, calendar('3ª'), 830, 470, 0.75) };
+    return { mood: 'night' };
   } },
   // 20 — "Ele me procurou na praça, de cabeça baixa": Caio entra de costas pela praça, Polo à frente
   { t0: 54.74, async draw(t, T) {
-    const z = lerp(-6, -2.0, ease(t, 0, 2.84)); frameCam(-0.2, z + 1.2, { top: TP, size: 'full', az: -20, el: 0.7, dk: 1.35 });
+    const z = lerp(-5.6, -3.2, ease(t, 0, 2.84)); frameCam(0.05, (z + 0.2) / 2 + 0.2, { top: TP, raw: 1, vis: 6.0, az: -10, el: 0.7, dy: 1.0 });
     caixa(0, 47, T);
-    await place('caio', svgC(T, { back: true, walk: T * 7, expr: 'sad' }), -1.4, 0, z);
-    await place('polo', svgP(T, { face: -0.2, expr: 'neutral', lx: -0.4 }), PP.x, 0, PP.z);
+    await place('caio', svgC(T, { back: true, walk: T * 7, expr: 'sad', headTilt: -8 }), -0.3, 0, z);
+    await place('polo', svgP(T, { face: -0.3, expr: 'sad', lx: -0.5 }), 0.65, 0, 0.2);
     return { mood: 'night' };
   } },
   // 21 — "Polo, cadê os áudios da minha mãe?": plano/contraplano a dois
   { t0: 57.58, async draw(t, T) {
     frameCam((CS.x + PP.x) / 2, (CS.z + PP.z) / 2, { top: TP, vis: 3.0, az: lerp(16, 8, ease(t, 0, 2.7)), el: 0.1 });
     caixa(0, 47, T);
-    await place('caio', svgC(T, { face: 0, expr: 'worried', mouth: lips(T, IVC) * 0.5, lx: 0, ly: 0.9, headTilt: -10, armL: 12, armR: 12 }), CS.x, 0, CS.z);
+    await place('caio', svgC(T, { face: 0, expr: 'sad', mouth: lips(T, IVC) * 0.22, lx: 0, ly: 1, headTilt: -12, armL: 10, armR: 10 }), CS.x, 0, CS.z);
     await place('polo', svgP(T, { face: -0.6, expr: T > 59.4 ? 'sad' : 'worried', lx: -1 }), PP.x, 0, PP.z);
     return { mood: 'night' };
   } },
@@ -211,7 +211,7 @@ const SHOTS3 = [
   { t0: 73.94, async draw(t, T) {
     const u = ease(t, 0, 2.5); frameCam(CS.x, CS.z, { top: TC, size: 'med', az: lerp(15, 5, u), el: 0.05, off: 0.1 });
     caixa(1, CNT(T), T);
-    await place('caio', svgC(T, { face: -0.1, expr: T < 75.0 ? 'laugh' : 'happy', tears: clamp((T - 74.5) / 0.6), phones: 1, squash: T < 75 ? Math.sin(T * 20) * 0.02 : 0, armL: 60, bendL: 100, handL: 'open', headTilt: 5 }), CS.x, 0, CS.z);
+    await place('caio', svgC(T, { face: -0.1, expr: 'sad', tears: clamp((T - 74.0) / 0.5), phones: 1, armL: 60, bendL: 100, handL: 'open', headTilt: 5 }), CS.x, 0, CS.z);
     return { mood: 'night' };
   } },
   // 28 — "Ouviu um atrás do outro, até o último": órbita, áudios em fila até o ouvido
@@ -228,7 +228,7 @@ const SHOTS3 = [
     KITCHEN.pl.intensity = 0.4;
     const u = ease(t, 0, 2.6); frameCam(KX - 1.6, 1.9, { top: TL, size: 'knee', az: lerp(25, 12, u), el: 0.2, off: 0.25 });
     await place('lucia', svgL(T, { face: -0.2, expr: 'sad', armL: 40, bendL: 90, armR: 40, bendR: 90, handL: 'open', handR: 'open', ly: -0.2, lx: -0.6 }), KX - 1.6, 0, 1.9);
-    return { mood: 'night', over: popIcon(T, 79.4, `<g transform="scale(0.8)">${audioRow(-235, 0, 'ÚLTIMO', 0, 1, (T - 79.4) / 4.8)}</g>`, 540, 430) };
+    return { mood: 'night', over: popIcon(T, 79.4, `<g transform="scale(0.8)">${audioRow(-235, 0, 'ÚLTIMO', 0, 1, (T - 79.4) / 4.8)}</g>`, 540, 1180) };
   } },
   // 30 — "Mas tudo bem, eu espero.": plano médio frontal, lágrima
   { t0: 81.9, async draw(t, T) {
@@ -256,7 +256,7 @@ const SHOTS3 = [
   // 33 — "ela abriu a porta": a porta abre para dentro; Caio parado no degrau
   { t0: 88.26, async draw(t, T) {
     WORLD.cars.forEach(c => c.g.visible = false);
-    frameCam(HOUSE.x, DOORZ + 1.0, { top: 2.4, vis: 3.3, az: 170, el: 0.4, off: 0.2 });
+    frameCam(HOUSE.x, DOORZ + 1.0, { top: 2.4, vis: 3.3, az: 180, el: 0.3 });
     WORLD.door.rotation.y = 1.7 * ease(t, 0, 0.55);
     await place('lucia', svgL(T, { face: 0.1, expr: 'surprised', armL: 60, bendL: 60, handL: 'open', squash: pulse(T, 88.7, 0.15) * 0.05 }), HOUSE.x + 0.1, 0.14, DOORZ + 0.1);
     await place('caio', svgC(T, { back: true, expr: 'sad' }), HOUSE.x - 0.2, 0.16, DOORZ + 1.8);
@@ -265,27 +265,27 @@ const SHOTS3 = [
   // 34 — o abraço: por cima do ombro do Caio, os braços dela em volta dele
   { t0: 89.06, async draw(t, T) {
     WORLD.cars.forEach(c => c.g.visible = false);
-    const u = ease(t, 0, 2.26); frameCam(HOUSE.x, DOORZ + 0.8, { top: TL, vis: lerp(2.4, 2.0, u), az: lerp(150, 135, u), el: 0.2 });
-    WORLD.door.rotation.y = 1.7;
-    await place('lucia', svgL(T, { face: 0, expr: 'joy', tears: 0.7, blink: 1, armL: 115, armR: 115, bendL: 75, bendR: 75, handL: 'open', handR: 'open', headTilt: 8 }), HOUSE.x + 0.05, 0.16, DOORZ + 1.2);
-    await place('caio', svgC(T, { back: true, armL: 55, armR: 55, bendL: 35, bendR: 35, headTilt: -6 }), HOUSE.x - 0.05, 0.16, DOORZ + 1.45);
+    const u = ease(t, 0, 2.26); frameCam(HOUSE.x, DOORZ + 0.8, { top: TL, vis: lerp(2.4, 2.0, u), az: 180, el: 0.2 });
+    WORLD.door.rotation.y = 1.7; const ap = ease(t, 0, 0.8);
+    await place('lucia', svgL(T, { face: -0.5, expr: 'joy', tears: 0.7, armL: lerp(15, 100, ap), bendL: lerp(10, 15, ap), handL: 'open', armR: 20, headTilt: 8 }), HOUSE.x + 0.24, 0.16, DOORZ + 1.15);
+    await place('caio', svgC(T, { face: 0.5, expr: 'sad', tears: 0.8, armR: lerp(15, 95, ap), bendR: lerp(10, 20, ap), handR: 'open', armL: 20, headTilt: -6 }), HOUSE.x - 0.24, 0.16, DOORZ + 1.2);
     return { mood: 'dawn', over: popIcon(T, 89.6, heart(), 540, 430, 2.4) };
   } },
   // 35 — "Mãe, me manda um áudio. Eu ouço até o fim.": dois de lado, abraçados
   { t0: 91.32, async draw(t, T) {
     WORLD.cars.forEach(c => c.g.visible = false);
-    const u = ease(t, 0, 3.1); frameCam(HOUSE.x, DOORZ + 1.3, { top: TL, vis: lerp(2.4, 2.0, u), az: lerp(205, 190, u), el: 0.1 });
+    const u = ease(t, 0, 3.1); frameCam(HOUSE.x, DOORZ + 1.15, { top: TL, vis: lerp(2.3, 1.9, u), az: 180, el: 0.15 });
     WORLD.door.rotation.y = 1.7;
-    await place('lucia', svgL(T, { face: -0.45, expr: T > 93 ? 'joy' : 'happy', tears: 0.5, lx: -1, armR: 30, armL: 115, bendL: 60, handL: 'open' }), HOUSE.x + 0.35, 0.16, DOORZ + 1.25);
-    await place('caio', svgC(T, { face: 0.45, expr: 'happy', lx: 1, armR: 110, bendR: 60, handR: 'open', armL: 30 }), HOUSE.x - 0.33, 0.16, DOORZ + 1.35);
-    return { mood: 'dawn', over: T > 93 ? popIcon(T, 93.1, `<g transform="scale(0.8)">${audioRow(-235, 0, 'ATÉ O FIM', 1, 1, 1)}</g>`, 540, 430) : '' };
+    await place('lucia', svgL(T, { face: -0.5, expr: T > 93 ? 'joy' : 'happy', tears: 0.5, armL: 100, bendL: 15, handL: 'open', armR: 20, headTilt: 7 }), HOUSE.x + 0.24, 0.16, DOORZ + 1.15);
+    await place('caio', svgC(T, { face: 0.5, expr: 'happy', tears: 0.4, armR: 95, bendR: 20, handR: 'open', armL: 20, headTilt: -5 }), HOUSE.x - 0.24, 0.16, DOORZ + 1.2);
+    return { mood: 'dawn', over: T > 93 ? popIcon(T, 93.1, `<g transform="scale(0.8)">${audioRow(-235, 0, 'ATÉ O FIM', 1, 1, 1)}</g>`, 540, 250) : '' };
   } },
   // 36 — pergunta: Polo fecha a caixa vazia e olha para a câmera
   { t0: 94.42, async draw(t, T) {
-    const c = ease(t, 0, 1.2); frameCam(PP.x - 0.3, PP.z, { top: TP, size: 'knee', az: lerp(-25, -8, ease(t, 0, 2.6)), el: 0.15, off: -0.2 });
+    const c = ease(t, 0, 1.2); frameCam(PP.x - 0.3, PP.z, { top: TP, size: 'knee', az: lerp(-25, -8, ease(t, 0, 2.6)), el: 0.15, off: -0.2, dy: 0.32 });
     caixa(1 - c, 0, T);
-    await place('polo', svgP(T, { face: 0, expr: 'happy', blink: 0, headTilt: 4 + 2 * Math.sin(T), armL: 60 * (1 - c) + 12, handL: 'open', lx: 0, ly: 0 }), PP.x, 0, PP.z);
-    return { mood: 'day', over: banner(T, 94.5, 'VOCÊ OUVIU O ÚLTIMO', 'ÁUDIO DA SUA MÃE?', null, 400) };
+    await place('polo', svgP(T, { face: 0, expr: 'smug', blink: 0, headTilt: 4 + 2 * Math.sin(T), armL: 60 * (1 - c) + 12, handL: 'open', lx: 0.3, ly: 0.1 }), PP.x, 0, PP.z);
+    return { mood: 'day', over: banner(T, 94.5, 'VOCÊ OUVIU O ÚLTIMO', 'ÁUDIO DA SUA MÃE?', null, 330) };
   } },
   // 37 — CTA e volta pro começo (noite, caixa brilhando)
   { t0: 97.1, async draw(t, T) {
