@@ -51,3 +51,15 @@ ep_santaclara/audio/*.wav
 !ep_santaclara/audio/sfx_stem.wav
 ep_santaclara/*_v1_antigo/
 ep_santaclara/work/preview*/
+ep_contador/frames/
+ep_contador/frames_ref/
+ep_contador/frames_body/
+ep_contador/frames_ovl/
+ep_contador/renders/
+ep_contador/work/preview/
+ep_contador/audio/*.wav
+!ep_contador/audio/sfx_stem.wav
+ep_contador/work/prev*/
+ep_contador/work/bench/
+ep_contador/work/*.jpg
+ep_contador/work/transcribe*.log

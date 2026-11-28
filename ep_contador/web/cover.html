@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>@font-face{font-family:'Fredoka';font-weight:700;src:url(fonts/fredoka-latin-700-normal.woff2)}html,body{margin:0;background:#000}#stage{width:1080px;height:1920px;overflow:hidden}</style></head><body><div id="stage"></div>
+<script src="lib.js"></script><script src="words.js"></script><script src="characters_v1.js"></script><script src="characters.js"></script><script src="characters2.js"></script><script src="environments.js"></script>
+<script src="city.js"></script><script src="city2.js"></script><script src="scenes.js"></script><script src="pulse.js"></script><script src="rooms.js"></script><script src="shots.js"></script><script src="main.js"></script>
+<script>
+// Capa: título no topo, Polo no quadrado central (1:1) com o pulso brilhando; sem texto sobre o rosto.
+window.renderCover = () => {
+  const T = 1.2, st = { n: 3, from: 3, tt: -1 };
+  const polo = P_('polo', POLO({ x: 985, y: 1130, s: 1.2, t: T, face: 0.6, expr: 'neutral', lx: -0.9, ly: 0.3, headTilt: -3, armL: 78, bendL: 102, handL: 'fist', holdL: wristTag(st, { t: T, k: 0.8, dx: -78, dy: 30 }), armR: 8, bendR: 14 }));
+  const cam = focus(900, 700, 1.25, 1010);
+  const layers = [...backDay(1), Lr(1, cityBlur(T)), Lr(1, polo + motes(T, 560, 380, 700, 600, 20, 4, '#fff6c8'))];
+  let body = ''; for (const L of layers) body += `<g transform="${layerT(cam, L.d)}">${L.svg}</g>`;
+  const title = (txt, y, size, fill) => `<text x="540" y="${y}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${size}" fill="${fill}" stroke="#211c26" stroke-width="22" stroke-linejoin="round" paint-order="stroke">${txt}</text>`;
+  const head = `<g transform="rotate(-3 540 400)">${title('O CONTADOR', 380, 112, '#ffffff')}${title('DO EU TE AMO', 500, 112, '#ffd23f')}</g>`;
+  const heart = `<g transform="translate(900 610) rotate(10) scale(1.8)">${heartIcon(1)}</g>`;
+  document.getElementById('stage').innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}${body}<rect width="1080" height="1920" fill="url(#gGlow)"/><rect width="1080" height="1920" fill="url(#gVig)"/><image href="paper.png" width="1080" height="1920" opacity="0.5" style="mix-blend-mode:multiply"/>${head}${heart}${badge()}</svg>`;
+};
+</script></body></html>
