@@ -37,6 +37,7 @@ const DEFS = `<defs>${_pat()}
 </defs>`;
 function compose(shot, t, T) {
   const r = shot.draw(t, T);
+  r.cam = Object.assign({}, r.cam, { x: r.cam.x + Math.sin(T * 0.37) * 7, y: r.cam.y + Math.sin(T * 0.29 + 1) * 4 });   // pan lento: camadas com profundidades diferentes dão paralaxe
   let s = '';
   for (const L of r.layers) s += `<g transform="${layerT(r.cam, L.d)}">${L.svg}</g>`;
   if (r.tint) s += `<rect width="1080" height="1920" fill="${r.tint[0]}" opacity="${f2(r.tint[1])}" style="mix-blend-mode:multiply"/>`;

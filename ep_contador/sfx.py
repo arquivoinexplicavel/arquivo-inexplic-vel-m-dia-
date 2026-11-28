@@ -51,8 +51,8 @@ def click(amp=0.18):
     n = int(0.05 * SR); t = np.arange(n) / SR; return amp * np.exp(-t * 160) * (np.sin(2*np.pi*1800*t) + 0.4 * rng.standard_normal(n))
 # ---------- "whoosh" automático em cada corte (exceto cortes com transição cruzada xf) ----------
 _src = open('web/shots.js').read()
-_cuts = [float(x) for x in re.findall(r'\{ t0: ([0-9.]+), draw', _src)]
-_xf = set(float(x) for x in re.findall(r'\{ t0: ([0-9.]+), xf:', _src))
+_cuts = [float(x) for x in re.findall(r'\{ t0: ([0-9.]+),(?: xf: [0-9.]+,)? draw', _src)]
+_xf = set()   # ep_contador: fade de 0,15 s em todos os cortes, mantendo o whoosh
 for i, c in enumerate(_cuts):
     if c > 0.5 and c not in _xf: add(c - 0.08, whoosh(0.22, 0.07), 'whoosh de corte' if i == 1 else None, 'borrão de movimento em cada corte')
 # ---------- CUES do episódio "O Contador do Eu Te Amo" (cada som ligado a uma ação visível) ----------

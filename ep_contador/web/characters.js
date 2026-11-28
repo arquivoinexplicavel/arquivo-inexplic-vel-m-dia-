@@ -51,7 +51,7 @@ function face9(d, P, fx) {
   const e = d.expr;
   let s = '';
   // brows
-  const bw = { neutral: [0, 0], happy: [-3, 0], surprised: [-12, 0], worried: [-4, -9], angry: [2, 9], smug: [-2, -5], laugh: [-6, 0], joy: [-8, 0], sad: [0, -10], soft: [-2, -4] }[e] || [0, 0];   // ep_contador: inner<0 = ponta interna ERGUIDA (preocupado/triste); >0 = franzido (bravo)
+  const bw = { neutral: [0, 0], happy: [-3, 0], surprised: [-12, 0], worried: [-4, -9], angry: [2, 9], smug: [-2, -5], laugh: [-6, 0], joy: [-8, 0], sad: [0, -10], soft: [-2, -4], calm: [0, -3] }[e] || [0, 0];   // ep_contador: inner<0 = ponta interna ERGUIDA (preocupado/triste); >0 = franzido (bravo)
   for (const k of [-1, 1]) {
     const cx = fx + k * sep, y = ey - 34 + bw[0];
     const inner = bw[1];
@@ -70,7 +70,7 @@ function face9(d, P, fx) {
     const px = cx + d.lx * 8 + d.face * 4, py = ey + d.ly * 8;
     s += `<circle cx="${f2(px)}" cy="${f2(py)}" r="${pr}" fill="${INK9}"/>`;
     // eyelids: blink, smug/sleepy
-    const lid = Math.max(bl, e === 'smug' ? 0.42 : 0, e === 'sad' ? 0.18 : 0);
+    const lid = Math.max(bl, e === 'smug' ? 0.42 : 0, e === 'sad' ? 0.18 : 0, e === 'calm' ? 0.2 : 0);
     if (lid > 0.02) {
       const ly = ey - R + 2 * R * lid;
       s += `<path d="M ${f2(cx - R - 1)} ${f2(ey - R - 2)} H ${f2(cx + R + 1)} V ${f2(ly)} Q ${f2(cx)} ${f2(ly + 3)} ${f2(cx - R - 1)} ${f2(ly)} Z" fill="${P.skin}"/>`;

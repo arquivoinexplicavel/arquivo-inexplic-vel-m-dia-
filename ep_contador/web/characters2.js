@@ -327,6 +327,9 @@ function person(id, o = {}) {
   if (o.pale) P = Object.assign({}, P, { skin: mix(P.skin, '#e2e8ee', clamp(o.pale) * 0.85) });
   const d = Object.assign({ x: 0, y: 0, s: 1, face: 0, expr: 'neutral', mouth: 0, blink: 0, lx: 0, ly: 0, armL: 8, armR: 8, bendL: 12, bendR: 12, walk: null, tilt: 0, squash: 0, jump: 0, t: 0, holdR: '', holdL: '', shadow: true, headTilt: 0, flip: false }, o);
   if (d.mouth > 0.05) d.headTilt += Math.sin(d.t * 11) * 2.5;
+  d.headTilt += Math.sin(d.t * 0.8 + P.seed) * 1.3;                                                      // balanço de cabeça contínuo (ninguém congelado)
+  if (d.walk == null) { d.armL += Math.sin(d.t * 1.3 + P.seed) * 1.8; d.armR += Math.sin(d.t * 1.3 + P.seed + 1.6) * 1.8; }   // braços respiram
+  if (d.mouth > 0.05 && !d.holdR && !d.side && !d.back && d.armR < 20) { const g_ = 0.5 + 0.5 * Math.sin(d.t * 3.1 + P.seed); d.armR += 16 * g_; d.bendR += 22 * g_; }   // gesto ao falar
   const s = d.s * (P.scale || 1);
   if (d.side) return personSide2(P, d, s);
   if (d.back) return personBack2(P, d, s);
@@ -342,7 +345,7 @@ function person(id, o = {}) {
   g += legs2(P, lA, rA, dir, 'front');
   const aL = limb2(P, -1, d.armL, d.bendL, shortS, poseOf(d.armL, d.handL), d.holdL, dir);
   const aR = limb2(P, 1, d.armR, d.bendR, shortS, poseOf(d.armR, d.handR), d.holdR, dir);
-  g += `<g transform="translate(0 ${f2(breath * 0.4)})">`;
+  g += `<g transform="translate(0 ${f2(breath * 0.7)})">`;
   const backL = d.armL < 20 && !d.holdL, backR = d.armR < 20 && !d.holdR;
   if (backL) g += aL.svg; if (backR) g += aR.svg;
   g += torso2(P, d).svg;

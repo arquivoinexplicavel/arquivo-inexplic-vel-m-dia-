@@ -42,30 +42,35 @@ const wristTag = (st, o = {}) => `<g transform="translate(${o.dx != null ? o.dx 
 
 // ---------- braço de close (punho em pé, luva em cima, manga embaixo) — origem = centro do pulso ----------
 // o.num = svg do número · o.pull 0..1 = manga puxada por cima do número · o.hand 'fist' | 'open'
+const SLV = {   // cor da manga/pele por cena (close do pulso)
+  red:  { sleeve: '#d8584a', sleeveD: '#b03c32', skin: '#f4c4a1' },   // Polo aos 17
+  blue: { sleeve: '#6a9ad0', sleeveD: '#4c7ab0', skin: '#f4c4a1' },   // Polo no café (22)
+  pink: { sleeve: '#e88aa0', sleeveD: '#c4647e', skin: '#dba67c' },   // pulsos da Clara
+};
 function wristArm(o = {}) {
-  const pull = clamp(o.pull || 0), cuffY = lerp(86, -58, E.inOut(pull)), skin = '#f4c4a1', skinD = shade(skin, 0.2);
+  const pull = clamp(o.pull || 0), cuffY = lerp(86, -58, E.inOut(pull)), skin = o.skin || '#f4c4a1', skinD = shade(skin, 0.2), sl = o.sleeve || '#ffc928', slD = o.sleeveD || '#e0a514';
   let s = '';
   s += `<rect x="-64" y="-80" width="128" height="190" rx="34" fill="${skin}" stroke="${OL}" stroke-width="8"/><rect x="-64" y="-80" width="128" height="190" rx="34" fill="url(#pSkin)"/>`;
   s += `<path d="M 34 -68 q 12 70 0 160" stroke="${skinD}" stroke-width="16" opacity="0.45" fill="none" stroke-linecap="round"/>`;
   s += `<path d="M -44 -66 q 4 60 0 140" stroke="#fff" stroke-width="10" opacity="0.22" fill="none" stroke-linecap="round"/>`;
   if (o.num) s += `<g transform="translate(0 6) scale(${o.nk || 1.05})">${o.num}</g>`;
-  // luva preta (dedos de baixo p/ cima) + punho
-  s += `<g transform="translate(0 -78)"><rect x="-76" y="-30" width="152" height="52" rx="22" fill="#2a2630" stroke="${OL}" stroke-width="8"/><path d="M -50 -10 H 50" stroke="#4a4458" stroke-width="5" opacity="0.8"/>`;
+  // mão (cor de pele): punho fechado ou aberta, sobre o pulso
+  s += `<g transform="translate(0 -52)">`;
   if (o.hand === 'open') {
-    for (const [a, l] of [[-24, 128], [-8, 146], [8, 140], [24, 118]]) s += `<g transform="translate(0 -26) rotate(${a})"><rect x="-17" y="${-l}" width="34" height="${l}" rx="17" fill="#1d1a22" stroke="${OL}" stroke-width="7"/></g>`;
-    s += `<g transform="translate(66 -30) rotate(52)"><rect x="-14" y="-82" width="30" height="86" rx="15" fill="#1d1a22" stroke="${OL}" stroke-width="7"/></g>`;
-    s += `<ellipse cx="0" cy="-46" rx="74" ry="58" fill="#1d1a22" stroke="${OL}" stroke-width="8"/>`;
+    for (const [a_, l] of [[-24, 128], [-8, 146], [8, 140], [24, 118]]) s += `<g transform="translate(0 -26) rotate(${a_})"><rect x="-17" y="${-l}" width="34" height="${l}" rx="17" fill="${skin}" stroke="${OL}" stroke-width="7"/><path d="M -6 ${-l + 22} v 34" stroke="${skinD}" stroke-width="4" opacity="0.5" stroke-linecap="round"/></g>`;
+    s += `<g transform="translate(66 -30) rotate(52)"><rect x="-14" y="-82" width="30" height="86" rx="15" fill="${skin}" stroke="${OL}" stroke-width="7"/></g>`;
+    s += `<ellipse cx="0" cy="-46" rx="74" ry="58" fill="${skin}" stroke="${OL}" stroke-width="8"/>`;
   } else {
-    s += `<path d="M -84 -22 C -108 -112 -96 -196 -40 -222 C 10 -240 72 -216 90 -160 C 104 -108 96 -58 90 -22 Z" fill="#1d1a22" stroke="${OL}" stroke-width="9"/>`;
-    s += `<path d="M -34 -214 q 4 50 -2 100 M 6 -222 q 6 56 0 108 M 44 -206 q 6 48 0 96" stroke="#4a4458" stroke-width="6" fill="none" stroke-linecap="round"/>`;
-    s += `<path d="M 80 -78 Q 150 -96 140 -146 Q 126 -170 96 -130" fill="#1d1a22" stroke="${OL}" stroke-width="9" stroke-linejoin="round"/>`;
+    s += `<path d="M -84 -22 C -108 -112 -96 -196 -40 -222 C 10 -240 72 -216 90 -160 C 104 -108 96 -58 90 -22 Z" fill="${skin}" stroke="${OL}" stroke-width="9"/>`;
+    s += `<path d="M -34 -214 q 4 50 -2 100 M 6 -222 q 6 56 0 108 M 44 -206 q 6 48 0 96" stroke="${skinD}" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.8"/>`;
+    s += `<path d="M 80 -78 Q 150 -96 140 -146 Q 126 -170 96 -130" fill="${skin}" stroke="${OL}" stroke-width="9" stroke-linejoin="round"/>`;
   }
-  s += `<ellipse cx="-40" cy="-170" rx="18" ry="30" fill="#fff" opacity="0.13" transform="rotate(-12 -40 -170)"/></g>`;
-  // manga amarela (por cima — cobre o número quando puxada)
-  s += `<path d="M -84 ${f2(cuffY + 26)} L -112 760 L 112 760 L 84 ${f2(cuffY + 26)} Z" fill="#ffc928" stroke="${OL}" stroke-width="9" stroke-linejoin="round"/>`;
-  s += `<path d="M 30 ${f2(cuffY + 40)} Q 52 400 40 760 L 112 760 L 84 ${f2(cuffY + 26)} Z" fill="#e0a514" opacity="0.5"/><path d="M -62 ${f2(cuffY + 60)} Q -80 400 -92 760" stroke="#fff" stroke-width="12" opacity="0.2" fill="none" stroke-linecap="round"/>`;
-  s += `<rect x="-92" y="${f2(cuffY - 12)}" width="184" height="62" rx="20" fill="#e0a514" stroke="${OL}" stroke-width="8"/>`;
-  for (let i = -3; i <= 3; i++) s += `<path d="M ${i * 24} ${f2(cuffY - 4)} v 46" stroke="#a87a0c" stroke-width="3.5" opacity="0.6" stroke-linecap="round"/>`;
+  s += `<ellipse cx="-40" cy="-170" rx="18" ry="30" fill="#fff" opacity="0.2" transform="rotate(-12 -40 -170)"/></g>`;
+  // manga (por cima — cobre o número quando puxada)
+  s += `<path d="M -84 ${f2(cuffY + 26)} L -112 760 L 112 760 L 84 ${f2(cuffY + 26)} Z" fill="${sl}" stroke="${OL}" stroke-width="9" stroke-linejoin="round"/>`;
+  s += `<path d="M 30 ${f2(cuffY + 40)} Q 52 400 40 760 L 112 760 L 84 ${f2(cuffY + 26)} Z" fill="${slD}" opacity="0.5"/><path d="M -62 ${f2(cuffY + 60)} Q -80 400 -92 760" stroke="#fff" stroke-width="12" opacity="0.2" fill="none" stroke-linecap="round"/>`;
+  s += `<rect x="-92" y="${f2(cuffY - 12)}" width="184" height="62" rx="20" fill="${slD}" stroke="${OL}" stroke-width="8"/>`;
+  for (let i = -3; i <= 3; i++) s += `<path d="M ${i * 24} ${f2(cuffY - 4)} v 46" stroke="${shade(slD, 0.28)}" stroke-width="3.5" opacity="0.6" stroke-linecap="round"/>`;
   return s;
 }
 
