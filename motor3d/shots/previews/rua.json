@@ -1,0 +1,57 @@
+{
+  "nome": "Preview Rua 3D — contra-plongée diagonal sob o poste",
+  "cena": "rua",
+  "timeOfDay": "dia",
+  "fps": 30,
+  "duracao": 2,
+  "shots": [
+    {
+      "id": "preview_rua",
+      "t0": 0.0,
+      "t1": 2.0,
+      "descricao": "Contra-plongée diagonal: câmera a 30 cm da calçada, olhando para cima; toldo, fachadas e céu em fuga atrás do Polo",
+      "cameraStart": {
+        "orbita": {
+          "az": -32,
+          "dist": 4.8,
+          "y": 0.3
+        },
+        "fov": 66,
+        "roll": 3
+      },
+      "cameraEnd": {
+        "orbita": {
+          "az": -27,
+          "dist": 4.4,
+          "y": 0.4
+        },
+        "fov": 64,
+        "roll": 2
+      },
+      "lookAt": {
+        "start": [
+          0.8,
+          1.9,
+          -3.0
+        ],
+        "end": [
+          0.8,
+          1.95,
+          -3.0
+        ]
+      },
+      "ease": "out",
+      "shake": {
+        "amp": 0.0,
+        "decaimento": 0.2
+      },
+      "pose": {
+        "tipo": "heroi",
+        "leanMax": 14
+      },
+      "face": {
+        "expr": "happy"
+      }
+    }
+  ]
+}

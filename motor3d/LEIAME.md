@@ -1,5 +1,7 @@
 # motor3d — protótipo de motor 2.5D/3D (Three.js)
 
+> **Biblioteca oficial de cenários: `motor3d/cenas/` (guia em `motor3d/cenas/LEIAME.md`).** `src/mundo.js` é a versão histórica do protótipo; a Rua agora vive em `cenas/rua.js` (render idêntico) e `main.js` carrega tudo via `criarCena3D(nome, timeOfDay)`.
+
 Estilo Paper Mario / Gumball: **cenário 100 % 3D toon/low-poly** + **Polo 2D oficial** como card no mundo 3D.
 Não toca no motor SVG: `padrao/` continua intacto (o Polo é gerado pelo próprio `person()` de `padrao/web/`).
 

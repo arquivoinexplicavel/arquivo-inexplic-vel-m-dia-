@@ -1,0 +1,58 @@
+{
+  "nome": "Preview Café 3D — diagonal baixa com a vitrine para a rua",
+  "cena": "cafe",
+  "timeOfDay": "dia",
+  "fps": 30,
+  "duracao": 2,
+  "shots": [
+    {
+      "id": "preview_cafe",
+      "t0": 0.0,
+      "t1": 2.0,
+      "descricao": "Câmera a 35 cm do piso xadrez, diagonal de 36° à esquerda: balcão e pendentes atrás, vitrine com a rua e o sol entrando à direita",
+      "cameraStart": {
+        "orbita": {
+          "az": -36,
+          "dist": 3.7,
+          "y": 0.4
+        },
+        "fov": 64,
+        "roll": 3
+      },
+      "cameraEnd": {
+        "orbita": {
+          "az": -30,
+          "dist": 3.4,
+          "y": 0.5
+        },
+        "fov": 62,
+        "roll": 2
+      },
+      "lookAt": {
+        "start": [
+          0.3,
+          1.0,
+          -0.2
+        ],
+        "end": [
+          0.3,
+          1.05,
+          -0.2
+        ]
+      },
+      "ease": "out",
+      "shake": {
+        "amp": 0.0,
+        "decaimento": 0.2
+      },
+      "pose": {
+        "tipo": "heroi",
+        "leanMax": 12,
+        "z": -0.2
+      },
+      "face": {
+        "expr": "happy"
+      }
+    }
+  ]
+}

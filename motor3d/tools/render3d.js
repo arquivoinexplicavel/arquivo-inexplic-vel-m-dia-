@@ -1,5 +1,6 @@
 // Uso: node motor3d/tools/render3d.js <pastaSaida> <quadros: "a-b" | "a,b,c"> [workerIndex workerCount]
-// Env: W=1080 (largura; altura = 16:9 vertical), FMT=png|jpg, TESTE=rickclips (usa shots/<nome>.json)
+// Env: W=1080 (largura; altura = 16:9 vertical), FMT=png|jpg, TESTE=rickclips (usa shots/<nome>.json, aceita subpasta: previews/cafe),
+//      CENA=cafe HORA=noite (trocam a cena/horário do JSON; valem para o JSON inteiro)
 // Sobe um servidor estático na raiz do repositório (o Three.js usa ES modules, que não funcionam em file://)
 // e renderiza quadro a quadro no Chromium (WebGL2 via SwiftShader quando não há GPU).
 const { chromium } = require('playwright');
@@ -25,7 +26,7 @@ const servidor = () => new Promise(ok => {
   const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
   const errs = []; page.on('pageerror', e => errs.push(e.message)); page.on('console', m => { if (['error', 'warning'].includes(m.type())) errs.push(m.type() + ': ' + m.text()); });
   const t0 = Date.now();
-  await page.goto(`http://127.0.0.1:${port}/motor3d/index.html?w=${W}${process.env.TESTE ? '&teste=' + process.env.TESTE : ''}`);
+  await page.goto(`http://127.0.0.1:${port}/motor3d/index.html?w=${W}${process.env.TESTE ? '&teste=' + process.env.TESTE : ''}${process.env.CENA ? '&cena=' + process.env.CENA : ''}${process.env.HORA ? '&hora=' + process.env.HORA : ''}`);
   await page.waitForFunction('window.pronto === true', null, { timeout: 120000 });
   const tInit = Date.now() - t0;
   const tempos = [];
@@ -45,6 +46,7 @@ const servidor = () => new Promise(ok => {
     svg_ms: +(info.stats.svg.reduce((s, v) => s + v, 0) / Math.max(1, info.stats.svg.length)).toFixed(0), render_ms: +(info.stats.render.reduce((s, v) => s + v, 0) / Math.max(1, info.stats.render.length)).toFixed(0), gpu: info.gpu, draw_calls: info.info.calls, triangulos: info.info.tris, verde_em_materiais: info.verde };
   fs.writeFileSync(path.join(out, `_tempos_${wi}.json`), JSON.stringify({ resumo: rs, tempos }, null, 1));
   console.log(JSON.stringify(rs));
+  if (info.verde.length) { console.error('VERDE EM MATERIAIS/LUZES:', info.verde); process.exitCode = 3; }
   if (errs.length) { console.error('PAGE:', [...new Set(errs)].slice(0, 8)); process.exitCode = 2; }
   await browser.close(); srv.close();
 })().catch(e => { console.error(e); process.exit(1); });

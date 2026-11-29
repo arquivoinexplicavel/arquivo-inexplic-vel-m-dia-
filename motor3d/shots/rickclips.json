@@ -1,45 +1,171 @@
 {
   "nome": "Teste RickClips 3D — 6 s, 3 cortes secos",
+  "cena": "rua",
+  "timeOfDay": "noite",
   "fps": 30,
   "duracao": 6,
   "unidades": "metros; rua ao longo de X; fachadas em z=-5; calçada y=0.15; Polo mede 1,75 m (olhos a 1,25 m)",
   "shots": [
     {
       "id": "p1_tracking_baixo",
-      "t0": 0.0, "t1": 2.0,
+      "t0": 0.0,
+      "t1": 2.0,
       "descricao": "Low-angle tracking: câmera rente à calçada, dolly rápido que ULTRAPASSA o Polo (3,2 m/s contra 1,5 m/s); postes, árvore e hidrante cruzam na paralaxe",
-      "cameraStart": { "pos": [-6.6, 0.22, -1.15], "fov": 78, "roll": -5 },
-      "cameraEnd":   { "pos": [-0.6, 0.30, -1.3], "fov": 70, "roll": 4 },
-      "lookAt": { "segue": "polo", "start": [0.3, 0.9, 0.0], "end": [0.2, 0.95, 0.0] },
+      "cameraStart": {
+        "pos": [
+          -6.6,
+          0.22,
+          -1.15
+        ],
+        "fov": 78,
+        "roll": -5
+      },
+      "cameraEnd": {
+        "pos": [
+          -0.6,
+          0.3,
+          -1.3
+        ],
+        "fov": 70,
+        "roll": 4
+      },
+      "lookAt": {
+        "segue": "polo",
+        "start": [
+          0.3,
+          0.9,
+          0.0
+        ],
+        "end": [
+          0.2,
+          0.95,
+          0.0
+        ]
+      },
       "ease": "lin",
-      "shake": { "amp": 0.03, "decaimento": 0.15 },
-      "pose": { "tipo": "andar", "x0": -5.2, "x1": -2.2, "z": -3.1, "passo": 0.8, "inclina": 4 },
-      "face": { "expr": "neutral", "olhar": [0, -0.1] }
+      "shake": {
+        "amp": 0.03,
+        "decaimento": 0.15
+      },
+      "pose": {
+        "tipo": "andar",
+        "x0": -5.2,
+        "x1": -2.2,
+        "z": -3.1,
+        "passo": 0.8,
+        "inclina": 4
+      },
+      "face": {
+        "expr": "neutral",
+        "olhar": [
+          0,
+          -0.1
+        ]
+      }
     },
     {
       "id": "p2_orbital_heroi",
-      "t0": 2.0, "t1": 4.0,
+      "t0": 2.0,
+      "t1": 4.0,
       "descricao": "Hero shot: corte seco para contra-plongée diagonal; push-in firme 4,6 m → 2,2 m e órbita de 25° (az -38° → -13°) ao redor do Polo sob o poste; ele inclina o tronco e gesticula",
-      "cameraStart": { "orbita": { "az": -38, "dist": 4.6, "y": 0.25 }, "fov": 64, "roll": 4 },
-      "cameraEnd":   { "orbita": { "az": -13, "dist": 2.2, "y": 0.70 }, "fov": 58, "roll": -2 },
-      "lookAt": { "start": [0.8, 0.95, -3.0], "end": [0.8, 1.10, -3.0] },
-      "ease": "out", "easeExp": 1.8,
-      "shake": { "amp": 0.05, "decaimento": 0.12 },
-      "pose": { "tipo": "heroi", "x": 0.8, "z": -3.0, "leanMax": 16 },
-      "face": { "expr": "happy" }
+      "cameraStart": {
+        "orbita": {
+          "az": -38,
+          "dist": 4.6,
+          "y": 0.25
+        },
+        "fov": 64,
+        "roll": 4
+      },
+      "cameraEnd": {
+        "orbita": {
+          "az": -13,
+          "dist": 2.2,
+          "y": 0.7
+        },
+        "fov": 58,
+        "roll": -2
+      },
+      "lookAt": {
+        "start": [
+          0.8,
+          0.95,
+          -3.0
+        ],
+        "end": [
+          0.8,
+          1.1,
+          -3.0
+        ]
+      },
+      "ease": "out",
+      "easeExp": 1.8,
+      "shake": {
+        "amp": 0.05,
+        "decaimento": 0.12
+      },
+      "pose": {
+        "tipo": "heroi",
+        "x": 0.8,
+        "z": -3.0,
+        "leanMax": 16
+      },
+      "face": {
+        "expr": "happy"
+      }
     },
     {
       "id": "p3_macro_reacao",
-      "t0": 4.0, "t1": 6.0,
+      "t0": 4.0,
+      "t1": 6.0,
       "descricao": "Macro + reação: push-in dramático (3,3 m → 1,1 m, acelerando, subindo de baixo p/ cima) no rosto; olhos arregalados, gota de suor; lanterna do poste no alto do quadro no início + pendentes/vitrine quentes ao fundo; luz de preenchimento quente",
-      "cameraStart": { "pos": [-1.9, 0.70, -1.1], "fov": 66, "roll": 3 },
-      "cameraEnd":   { "pos": [0.45, 1.22, -2.0], "fov": 50, "roll": -7 },
-      "lookAt": { "start": [0.8, 1.22, -3.0], "end": [0.8, 1.27, -3.0] },
-      "ease": "in", "easeExp": 1.8,
-      "shake": { "amp": 0.06, "decaimento": 0.12 },
+      "cameraStart": {
+        "pos": [
+          -1.9,
+          0.7,
+          -1.1
+        ],
+        "fov": 66,
+        "roll": 3
+      },
+      "cameraEnd": {
+        "pos": [
+          0.45,
+          1.22,
+          -2.0
+        ],
+        "fov": 50,
+        "roll": -7
+      },
+      "lookAt": {
+        "start": [
+          0.8,
+          1.22,
+          -3.0
+        ],
+        "end": [
+          0.8,
+          1.27,
+          -3.0
+        ]
+      },
+      "ease": "in",
+      "easeExp": 1.8,
+      "shake": {
+        "amp": 0.06,
+        "decaimento": 0.12
+      },
       "luzFill": 2.6,
-      "pose": { "tipo": "reacao", "x": 0.8, "z": -3.0, "macro": true },
-      "face": { "expr": "surprised", "suor": true }
+      "pose": {
+        "tipo": "reacao",
+        "x": 0.8,
+        "z": -3.0,
+        "macro": true
+      },
+      "face": {
+        "expr": "surprised",
+        "suor": true
+      }
     }
   ]
 }
