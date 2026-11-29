@@ -1,4 +1,4 @@
-# Cidade do Polo — biblioteca de cenários 2.5D
+# Cidade do Polo — biblioteca de cenários 2.5D (v1 + v2: 10 locais)
 
 Fundos reutilizáveis para os episódios (a partir do ep. 3). **Substitui a cidade v3** (`city2.js`) nos episódios novos; o ep. 2 não é re-renderizado.
 Previews de aprovação: `padrao/previews_cidade/`. Para gerar de novo: `node padrao/tools/export_cidade.js` (ou `--todos <pasta>` para os 5 locais × 3 horários).
@@ -52,6 +52,31 @@ Cada local usa um ponto de fuga (`K.persp(Hy, yRef, ppm)`): escala em y = `(y �
 `person('polo', { sit: 1, sitH })` (vista **frontal**; `side` e `back` ignoram `sit`): `sit` vai de 0 (em pé) a 1 (sentado) e `sitH` é a altura do assento acima do chão em unidades do Polo (a s=1; padrão 84). O tronco, os braços e a cabeça descem junto, e a coxa vem em direção à câmera com a canela vertical.
 Como as pernas do Polo são curtas (quadril a 110 unidades), o móvel precisa ter assento baixo: sofá a 36% da altura, cadeira do café a 0,30 m, mesa a 0,62 m. Use `CIDADE.kit.sentar(P, x, yFeet, seatTopY)`, que calcula `s`, `sit` e `sitH` certos para um assento na tela.
 Prontos: `CIDADE.apartamento.vistaSentado` (sofá, com `sentado: true`: encosto e almofada atrás, braços na frente) e `CIDADE.cafe.vistaSentado` (cadeira esquerda da mesa da direita). Cada um traz `person` (opções do `person()`) e `fg` (opções do `renderForeground`). No preview: `preview.html?local=apartamento&tod=noite&variante=sentado`.
+
+## v2 — 5 locais novos (`feat/cidade-v2`)
+
+`hospital`, `escola`, `metro`, `escritorio`, `mercado`: mesma API (`renderBackground/Midground/Foreground`, `CIDADE.render`, `CIDADE.layers`), mesmas regras (sem contorno preto, zero verde, noite azul com cones quentes, paralaxe 20/60/100%, determinístico). `CIDADE.LOCAIS` lista os 10.
+
+| Local | Preview | Polo | Onde o Polo senta (`vistaSentado`) | Destaques |
+|---|---|---|---|---|
+| `hospital` | dia | em pé (pés y≈1500, 402 px) | — | cama de lado, suporte de soro (bolsas azul-gelo e âmbar), monitor com linha âmbar e onda coral, cortina azul-clara |
+| `escola` | dia | sentado (pés y=1190, 348 px) | cadeira do professor, atrás da mesa | quadro ardósia cinza-carvão, relógio, janela e porta nas paredes laterais, carteiras em perspectiva |
+| `metro` | noite | sentado (pés y=1486, 400 px) | banco de estação, de costas para os trilhos | arco do túnel (interior na camada de fundo), trilhos, faixa amarela com relevo, painel LED âmbar |
+| `escritorio` | noite | sentado (pés y=1402, 385 px) | cadeira de escritório, atrás da mesa | quadro de cortiça com fios vermelhos, persiana, arquivos, luminária de mesa com cone quente |
+| `mercado` | entardecer | em pé (pés y≈1560, 402 px) | — | corredor em perspectiva, prateleiras de produtos coloridos, geladeira iluminada, placas, piso com reflexo |
+
+- **Pose sentada nos locais com mesa:** o Polo só senta de frente, então em `escola` e `escritorio` ele fica **atrás** da mesa (professor/detetive): a cadeira vai na camada de trás (`sentado: true`) e a mesa, na frente, esconde as pernas dele. Na `escola` as carteiras dos alunos ficam de costas para a câmera (olhando o quadro), por isso o assento do Polo é a cadeira do professor.
+- **Placas e telas com luz própria** (placa azul do metrô, LED, monitor, geladeira, "OFERTAS DO DIA") usam cor crua (`raw`) e não recebem o tom azul da noite.
+- Novas primitivas em `kit.js`: `K.corr(Hy, yRef, ppm, HW)` (corredor em perspectiva: `gy`, `hp`, `wp`, `s`) e `K.parede(L, x0, y0, x1, y1, buracos, cor)` (parede com janelas).
+
+## Testes automatizados
+
+```bash
+python3 padrao/tools/testar_cidade.py            # 0 pixel verde, determinismo, paralaxe a ±500 px (nos dois sentidos), CIDADE.layers()+layerT
+python3 padrao/tools/testar_cidade.py --base <pasta de renders aprovados>   # + regressão pixel a pixel
+```
+
+Cobre os 10 locais × 3 horários. **Não substitui olhar os previews**: um retângulo liso por cima de uma camada passa em todos os testes (já aconteceu no mercado).
 
 ## Limites conhecidos
 

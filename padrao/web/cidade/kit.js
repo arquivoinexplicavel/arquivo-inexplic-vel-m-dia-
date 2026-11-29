@@ -221,6 +221,24 @@ CIDADE.kit = (function () {
   // opções do person() para o Polo sentado: pés em yFeet, topo do assento em seatTopY (px de tela), centro em x
   K.sentar = function (P, x, yFeet, seatTopY) { const s = P.poloS(yFeet); return { x, y: yFeet, s, sit: 1, sitH: (yFeet - seatTopY) / s }; };
 
+  // ---------- v2: corredor em perspectiva (um ponto de fuga) e parede com buracos ----------
+  // C.gy(s): y do chão na profundidade s (s=1 → pés do Polo); C.hp(X, s, hm): ponto no espaço (lateral X em px a s=1, altura hm em metros);
+  // C.wp(side, s, hm): ponto na parede lateral (side −1 esquerda, +1 direita, largura HW).
+  K.corr = function (Hy, yRef, ppm, HW, vx = 540) {
+    const C = { Hy, yRef, ppm, HW, vx };
+    C.gy = s => Hy + s * (yRef - Hy);
+    C.hp = (X, s, hm) => [vx + X * s, C.gy(s) - hm * ppm * s];
+    C.wp = (side, s, hm) => C.hp(side * HW, s, hm);
+    C.s = y => (y - Hy) / (yRef - Hy);
+    return C;
+  };
+  // parede retangular (x0,y0)-(x1,y1) com buracos retangulares {x,y,w,h} (janelas); cor tonificada + sombra + grão
+  K.parede = function (L, x0, y0, x1, y1, holes, fill, o = {}) {
+    const hp = holes.map(h => `M ${h.x} ${h.y} H ${h.x + h.w} V ${h.y + h.h} H ${h.x} Z`).join(' ');
+    const g = `d="M ${x0} ${y0} H ${x1} V ${y1} H ${x0} Z ${hp}" fill-rule="evenodd"`;
+    return `<path ${g} fill="${L.c(fill)}"/><path ${g} fill="url(#cgShadeV)"/><path ${g} fill="url(#cgGrain)"/>` + (o.conc ? `<path ${g} fill="url(#cgConc)" opacity="0.5"/>` : '');
+  };
+
   K.pick = pick;
   return K;
 })();

@@ -14,6 +14,9 @@
 //   (as 3 camadas saem com d = 0.2 / 0.6 / 1.0, que é exatamente o paralaxe do layerT; por isso camX = 0 nas funções).
 CIDADE.fator = (f, camX, inner) => `<g transform="translate(${f2(-camX * f)} 0)">${inner}</g>`;
 
+// registro dos locais: v1 (rua, praca, cafe, apartamento, beco) + v2 (hospital, escola, metro, escritorio, mercado)
+CIDADE.LOCAIS = ['rua', 'praca', 'cafe', 'apartamento', 'beco', 'hospital', 'escola', 'metro', 'escritorio', 'mercado'].filter(l => CIDADE[l]);
+
 CIDADE.render = function (local, ctx, camX = 0, o = {}) {
   const m = CIDADE[local];
   if (!m) throw new Error('local desconhecido: ' + local + ' (' + CIDADE.LOCAIS.join(', ') + ')');

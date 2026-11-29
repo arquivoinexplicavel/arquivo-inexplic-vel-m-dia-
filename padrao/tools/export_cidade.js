@@ -5,8 +5,10 @@
 const { chromium } = require('playwright'); const path = require('path'), fs = require('fs');
 const A = process.argv.slice(2), opt = (k, d) => { const i = A.indexOf(k); return i < 0 ? d : (A[i + 1] && !A[i + 1].startsWith('--') ? A[i + 1] : true); };
 // [local, horário, variante, arquivo]; variante 'sentado' = Polo sentado (sofá do apartamento, cadeira do café)
-const PADRAO = [['rua', 'dia', '', '01_rua_dia'], ['praca', 'entardecer', '', '02_praca_entardecer'], ['cafe', 'dia', '', '03_cafe_dia'], ['cafe', 'dia', 'sentado', '03b_cafe_dia_sentado'], ['apartamento', 'noite', 'sentado', '04_apartamento_noite'], ['beco', 'noite', '', '05_beco_noite']];
-const TODOS = []; for (const l of ['rua', 'praca', 'cafe', 'apartamento', 'beco']) for (const t of ['dia', 'entardecer', 'noite']) TODOS.push([l, t]);
+const PADRAO = [['rua', 'dia', '', '01_rua_dia'], ['praca', 'entardecer', '', '02_praca_entardecer'], ['cafe', 'dia', '', '03_cafe_dia'], ['cafe', 'dia', 'sentado', '03b_cafe_dia_sentado'], ['apartamento', 'noite', 'sentado', '04_apartamento_noite'], ['beco', 'noite', '', '05_beco_noite'],
+  // v2
+  ['hospital', 'dia', '', '06_hospital_dia'], ['escola', 'dia', 'sentado', '07_escola_dia'], ['metro', 'noite', 'sentado', '08_metro_noite'], ['escritorio', 'noite', 'sentado', '09_escritorio_noite'], ['mercado', 'entardecer', '', '10_mercado_entardecer']];
+const TODOS = []; for (const l of ['rua', 'praca', 'cafe', 'apartamento', 'beco', 'hospital', 'escola', 'metro', 'escritorio', 'mercado']) for (const t of ['dia', 'entardecer', 'noite']) TODOS.push([l, t]);
 (async () => {
   const todos = A.includes('--todos'), out = path.resolve(todos ? opt('--todos', 'padrao/work/cidade_matriz') : opt('--saida', path.join(__dirname, '..', 'previews_cidade')));
   fs.mkdirSync(out, { recursive: true });
