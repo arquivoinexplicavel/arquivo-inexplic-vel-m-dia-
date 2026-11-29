@@ -83,10 +83,10 @@ SHOTS.push({ t0: 0, draw(t, T) {
 // CENA 2 (0:03.5–0:19.7) — A REGRA, em cidade 2.5D
 // 2a: Polo caminha pela calçada falando para a câmera (frente, perspectiva)
 SHOTS.push({ t0: 3.55, xf: 0.15, draw(t, T) {
-  const c = cam3(380, 600, 500, 0), D = lerp(980, 200, E.inOut(clamp(t / 4.0))), X = lerp(-520, -470, E.inOut(clamp(t / 4))), pp = P3(c, X, 0, D);
+  const c = cam3(380, 600, 500, 0), D = lerp(660, 200, E.inOut(clamp(t / 4.0))), X = lerp(-520, -470, E.inOut(clamp(t / 4))), pp = P3(c, X, 0, D);
   const gest = Math.sin(T * 5) * 18;
-  const polo = { id: 'polo', X, D, s: 0.95, o: POLO({ t: T, face: 0.25, walk: T * 7.6, expr: 'neutral', mouth: talkW(T), armR: 46 + gest, bendR: 60, lx: 0.4 }) };
-  return { cam: focus(pp.x + 40, pp.y - 160, 2.3, 1060), layers: [...backDay(t), Lr(1, street3D(T, { cam: c, seed: 12, people: [polo], crowd: 14, skyC: '#eaf2ee', clearNear: { g: -1, D: 900 } }))] };
+  const polo = { id: 'polo', X, D, s: 0.55, o: POLO({ t: T, face: 0.25, walk: T * 7.6, expr: 'neutral', mouth: talkW(T), armR: 46 + gest, bendR: 60, lx: 0.4 }) };
+  return { cam: focus(pp.x + 25, pp.y - 95, 2.3, 1060), layers: [...backDay(t), Lr(1, street3D(T, { cam: c, seed: 12, people: [polo], crowd: 14, skyC: '#eaf2ee', clearNear: { g: -1, D: 900 } }))] };
 } });
 // 2b: close no pulso — "toda vez que a frase sai da minha boca, o número cai" (aviso: −1 flutua, número só cai aos 26,85 s)
 SHOTS.push({ t0: 7.55, xf: 0.15, draw(t, T) {
@@ -99,16 +99,16 @@ SHOTS.push({ t0: 7.55, xf: 0.15, draw(t, T) {
 // 2c: o cidadão com o "0" apagado tenta falar e leva a mão à garganta (voz travada)
 SHOTS.push({ t0: 10.85, xf: 0.15, draw(t, T) {
   const c = cam3(330, 600, 500, 0), pc = P3(c, -500, 0, 260);
-  const cit = { id: 'cidadao', X: -500, D: 260, s: 0.95, o: { t: T, face: 0.55, expr: (Math.sin(T * 5.5) > 0 && T < 13.2) ? 'o' : 'worried', mouth: 0.5, armR: 118, bendR: 132, armL: 40, bendL: 110, handL: 'open', holdL: wristTag({ n: 0, from: 0, tt: -1 }, { dim: 1, k: 0.42, dx: 4, dy: 38 }), lx: 0.6, headTilt: Math.sin(T * 7) * 2 } };
-  const bub = `<g transform="translate(${f2(pc.x + 120 * pc.k)} ${f2(pc.y - 380 * pc.k * 0.95)}) scale(${f2(0.62 * E.back(clamp((T - 11.0) / 0.3)))})">${mutedBubble(T)}</g>`;
-  return { cam: push(focus(pc.x + 70, pc.y - 170, 2.15, 1030), t, 2.5, 0.05), layers: [...backDay(t), Lr(1, street3D(T, { cam: c, seed: 12, people: [cit], crowd: 10, skyC: '#eaf2ee' }) + bub)] };
+  const cit = { id: 'cidadao', X: -500, D: 260, s: 0.54, o: { t: T, face: 0.55, expr: (Math.sin(T * 5.5) > 0 && T < 13.2) ? 'o' : 'worried', mouth: 0.5, armR: 118, bendR: 132, armL: 40, bendL: 110, handL: 'open', holdL: wristTag({ n: 0, from: 0, tt: -1 }, { dim: 1, k: 0.42, dx: 4, dy: 38 }), lx: 0.6, headTilt: Math.sin(T * 7) * 2 } };
+  const bub = `<g transform="translate(${f2(pc.x + 120 * pc.k)} ${f2(pc.y - 380 * pc.k * 0.54)}) scale(${f2(0.62 * E.back(clamp((T - 11.0) / 0.3)))})">${mutedBubble(T)}</g>`;
+  return { cam: push(focus(pc.x + 40, pc.y - 100, 2.15, 1030), t, 2.5, 0.05), layers: [...backDay(t), Lr(1, street3D(T, { cam: c, seed: 12, people: [cit], crowd: 10, skyC: '#eaf2ee' }) + bub)] };
 } });
 // 2c-2: Polo olha para trás, sério (o cidadão, ao fundo, ainda sem voz)
 SHOTS.push({ t0: 13.4, xf: 0.15, draw(t, T) {
   const c = cam3(330, 600, 500, 0), pb = P3(c, -470, 0, 200), pc = P3(c, 360, 0, 760);
-  const cit = { id: 'cidadao', X: 360, D: 760, s: 0.9, o: { t: T, face: -0.6, expr: 'worried', mouth: 0.3 + 0.4 * Math.abs(Math.sin(T * 9)), armR: 118, bendR: 132, armL: 14, bendL: 40 } };
-  const polo = { id: 'polo', X: -470, D: 200, s: 0.95, o: POLO({ t: T, face: 0.9, expr: 'neutral', lx: 1, ly: 0.1, headTilt: lerp(0, -5, E.inOut(clamp(t / 0.6))), armL: 10, bendL: 14, armR: 10, bendR: 14 }) };
-  return { cam: push(focus(pb.x + 120, pb.y - 160, 2.0, 1030), t, 2.1, 0.05), layers: [...backDay(t), Lr(1, street3D(T, { cam: c, seed: 12, people: [polo, cit], crowd: 10, skyC: '#eaf2ee' }))] };
+  const cit = { id: 'cidadao', X: 360, D: 760, s: 0.52, o: { t: T, face: -0.6, expr: 'worried', mouth: 0.3 + 0.4 * Math.abs(Math.sin(T * 9)), armR: 118, bendR: 132, armL: 14, bendL: 40 } };
+  const polo = { id: 'polo', X: -470, D: 200, s: 0.54, o: POLO({ t: T, face: 0.9, expr: 'neutral', lx: 1, ly: 0.1, headTilt: lerp(0, -5, E.inOut(clamp(t / 0.6))), armL: 10, bendL: 14, armR: 10, bendR: 14 }) };
+  return { cam: push(focus(pb.x + 70, pb.y - 95, 2.0, 1030), t, 2.1, 0.05), layers: [...backDay(t), Lr(1, street3D(T, { cam: c, seed: 12, people: [polo, cit], crowd: 10, skyC: '#eaf2ee' }))] };
 } });
 // 2d: "por isso, aqui ninguém desperdiça" — Polo atravessa a rua (vista lateral), todos calados
 SHOTS.push({ t0: 15.5, xf: 0.15, draw(t, T) {
@@ -234,7 +234,7 @@ SHOTS.push({ t0: 50.55, xf: 0.15, draw(t, T) {   // detalhe: o "1" no pulso, hes
 } });
 SHOTS.push({ t0: 52.1, xf: 0.15, draw(t, T) {    // "mas se eu precisar depois?" — pensamento com o 1
   const R = RB, st = numState(PULSE_POLO, T);
-  const pp = R.P(-215, 0, 482), th = `<g transform="translate(${f2(pp.x + 160 * pp.k)} ${f2(pp.y - 520 * pp.k)})">${thought(0, 0, 0.55 * pp.k * 1.4, glowNum(st.n, { t: T, k: 0.55 }), E.back(clamp(t / 0.3)))}</g>`;
+  const pp = R.P(-215, 0, 482), th = `<g transform="translate(${f2(pp.x + 30 * pp.k)} ${f2(pp.y - 610 * pp.k)})">${thought(0, 0, 0.55 * pp.k * 1.4, glowNum(st.n, { t: T, k: 0.55 }), E.back(clamp(t / 0.3)))}</g>`;
   const L = livingShot(R, T, t, sofaPair(R, T, { polo: { expr: 'worried', face: 0.2, lx: 0.2, ly: 0.2, headTilt: -3, mouth: 0 }, clara: { face: -0.3, expr: 'happy' } }), {});
   L.layers.push(Lr(1, th));
   return Object.assign({ cam: push(cf(R, -150, 482, 255, 1.95, 950), t, 2.3, 0.05) }, L);
@@ -259,7 +259,7 @@ SHOTS.push({ t0: 58.45, xf: 0.15, draw(t, T) {   // close no pulso da Clara: "0"
 } });
 SHOTS.push({ t0: 61.35, xf: 0.15, draw(t, T) {   // Polo gela e pergunta (chapéu na mão, no peito)
   const R = RB, p0 = R.P(190, 0, 500);
-  const polo = standAt(R, 'polo', 190, 500, POLO({ t: T, hat: undefined, face: -0.5, expr: 'worried', lx: -0.8, ly: 0.1, mouth: talkW(T), armL: 80, bendL: 64, handL: 'fist', holdL: fedoraProp(-12), armR: 10, bendR: 14, headTilt: 3 }));
+  const polo = standAt(R, 'polo', 190, 500, POLO({ t: T, hat: undefined, face: -0.5, expr: 'worried', tense: true, lx: -0.8, ly: 0.1, mouth: talkW(T), armL: 80, bendL: 64, handL: 'fist', holdL: fedoraProp(-12), armR: 10, bendR: 14, headTilt: 3 }));
   const L = livingShot(R, T, t, [polo, claraSofa(R, T)], {});
   return Object.assign({ cam: push(cf(R, 120, 500, 245, 2.15, 930), t, 5.1, 0.05) }, L);
 } });
@@ -269,10 +269,10 @@ const claraClose = (T, t, z0, z1, T0, T1, expr) => {
   const R = RB, st = numState(PULSE_CLARA, T), sm = 0.5 + 0.5 * Math.sin(T * 0.9);
   const p = R.P(-120, 0, 482), sc = p.k * 0.98, se = sc * 0.96;
   const clara = person('clara', { x: p.x, y: p.y - 108 * p.k + 104 * se, s: sc, t: T, face: 0.08, expr: 'soft', glisten: 1, lx: 0, ly: 0.05, headTilt: Math.sin(T * 0.8) * 2.2, mouth: 0, armR: 12, bendR: 30, armL: 12, bendL: 30 });
-  const bgSvg = livingSet(T, t, [{ D: 502, svg: atP(R, -120, 502, sofaBack(430, '#a8506a')) }], { noSofa: true });
+  const bgSvg = livingSet(T, t, [], { noSofa: true });
   const fx = R.P(-120, 330, 482);
   return { cam: lerpCam(cf(R, -120, 482, 262, z0, 900), cf(R, -120, 482, 262, z1, 900), clamp((T - T0) / (T1 - T0))),
-    layers: [Lr(1, `<g filter="url(#fgBlur)">${bgSvg}</g>` + nightWash('#1c2a6a', 0.28)), Lr(1, `<g>${clara}</g>${atP(R, -120, 472, sofaFront(430, '#a8506a'))}${warmSpot(fx.x + 40, fx.y, 300 * p.k * 1.5, 0.3)}`), Lr(1.25, motes(T, 700, 300, 520, 700, 24, 13))] };
+    layers: [Lr(1, `<g filter="url(#fgBlur)">${bgSvg}</g>` + nightWash('#1c2a6a', 0.28)), Lr(1, `${atP(R, -120, 490, sofaBack(430, '#a8506a'))}${atP(R, -120, 482, sofaFront(430, '#a8506a'))}<g>${clara}</g>${atP(R, -120, 481, manta(160, -124))}${warmSpot(fx.x + 40, fx.y, 300 * p.k * 1.5, 0.3)}`), Lr(1.25, motes(T, 700, 300, 520, 700, 24, 13))] };
 };
 SHOTS.push({ t0: 66.5, xf: 0.15, draw(t, T) { return claraClose(T, t, 3.3, 3.95, 66.5, 82.6); } });
 const claraWristShot = (t0) => ({ t0, xf: 0.15, draw(t, T) {

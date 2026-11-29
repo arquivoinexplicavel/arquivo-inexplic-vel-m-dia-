@@ -194,7 +194,7 @@ function chairBack(col = '#a8683a') {
   <rect x="-58" y="-340" width="116" height="26" rx="10" fill="${col}" stroke="${OL}" stroke-width="6"/><rect x="-54" y="-290" width="108" height="20" rx="8" fill="${shade(col, 0.1)}" stroke="${OL}" stroke-width="5"/></g>`;
 }
 function pendantLamp(T, k = 1, lit = 1) {
-  return `<g transform="scale(${k})"><path d="M 0 0 V 150" stroke="${OL}" stroke-width="5"/><path d="M -46 210 Q -46 150 0 148 Q 46 150 46 210 Z" fill="#e8b03a" stroke="${OL}" stroke-width="6"/><ellipse cx="0" cy="210" rx="46" ry="9" fill="#fff0b0" stroke="${OL}" stroke-width="4"/>${lit ? `<ellipse cx="0" cy="260" rx="120" ry="90" fill="#ffe2a0" opacity="0.22"/>` : ''}</g>`;
+  return `<g transform="scale(${k})"><path d="M 0 0 V 40" stroke="${OL}" stroke-width="5"/><path d="M -46 100 Q -46 40 0 38 Q 46 40 46 100 Z" fill="#e8b03a" stroke="${OL}" stroke-width="6"/><ellipse cx="0" cy="100" rx="46" ry="9" fill="#fff0b0" stroke="${OL}" stroke-width="4"/>${lit ? `<ellipse cx="0" cy="150" rx="120" ry="90" fill="#ffe2a0" opacity="0.22"/>` : ''}</g>`;
 }
 function counterBack(R, X, w, T) {   // balcão do fundo (parede do fundo) com máquina de café e vitrine
   const P = R.P, a = P(X - w / 2, 190, R.Dw), k = a.k, W = w * k, H = 190 * k;
@@ -250,4 +250,16 @@ function parkGround(R, T, o = {}) {
   for (let i = 0; i < 70; i++) { const g = r() < 0.5 ? -1 : 1, x = g * (Wp + 40 + r() * 1300), d = -300 + r() * 2800, p = P(x, 0, d), c = ['#f07aa8', '#fff0a8', '#ffffff', '#f6a43a'][i % 4]; s += `<g transform="translate(${f2(p.x)} ${f2(p.y)}) scale(${f2(p.k)})"><circle r="5" cx="0" cy="-8" fill="${c}" stroke="${OL}" stroke-width="1.6"/><path d="M 0 -3 V 4" stroke="#8a5a34" stroke-width="2"/></g>`; }
   for (let i = 0; i < 40; i++) { const g = r() < 0.5 ? -1 : 1, x = g * (Wp + 30 + r() * 1100), d = -300 + r() * 2600, p = P(x, 0, d); s += `<path d="M ${f2(p.x - 14 * p.k)} ${f2(p.y)} q ${f2(6 * p.k)} ${f2(-26 * p.k)} ${f2(10 * p.k)} ${f2(-4 * p.k)} M ${f2(p.x)} ${f2(p.y)} q ${f2(-2 * p.k)} ${f2(-34 * p.k)} ${f2(8 * p.k)} ${f2(-6 * p.k)}" stroke="#a87a3a" stroke-width="${f2(3 * p.k + 0.5)}" fill="none" stroke-linecap="round" opacity="0.7"/>`; }
   return s;
+}
+
+// manta xadrez sobre o colo (esconde as pernas de quem está sentado; sofá fica ATRÁS da pessoa). Origem no chão, centro x=0.
+function manta(w = 170, topY = -126) {
+  const hw = w / 2, bw = hw + 22;
+  let s = `<g>${SH(bw * 1.05, 12, 0.22)}<path d="M ${-hw} ${topY} Q 0 ${topY - 14} ${hw} ${topY} L ${bw} -8 Q 0 6 ${-bw} -8 Z" fill="#e8c46a" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/>`;
+  s += `<clipPath id="cmt"><path d="M ${-hw} ${topY} Q 0 ${topY - 14} ${hw} ${topY} L ${bw} -8 Q 0 6 ${-bw} -8 Z"/></clipPath><g clip-path="url(#cmt)">`;
+  for (let i = -4; i <= 4; i++) s += `<path d="M ${i * 24} ${topY - 20} L ${i * 30} 10" stroke="#c8443c" stroke-width="10" opacity="0.55"/>`;
+  for (let y = topY + 20; y < -10; y += 28) s += `<path d="M ${-bw} ${y} H ${bw}" stroke="#c8443c" stroke-width="6" opacity="0.4"/>`;
+  s += `<rect x="${-bw}" y="${topY - 20}" width="${bw * 2}" height="150" fill="url(#pFabric)"/><path d="M ${-hw + 20} ${topY + 6} Q ${-hw + 30} -60 ${-bw + 18} -14" stroke="#fff" stroke-width="8" opacity="0.28" fill="none" stroke-linecap="round"/></g>`;
+  for (let x = -bw + 8; x < bw; x += 14) s += `<path d="M ${x} -6 v 12" stroke="#c8a24a" stroke-width="4" stroke-linecap="round"/>`;
+  return s + '</g>';
 }

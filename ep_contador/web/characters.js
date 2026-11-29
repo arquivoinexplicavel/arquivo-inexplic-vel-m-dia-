@@ -83,6 +83,7 @@ function face9(d, P, fx) {
   // mouth
   const mx = fx * 0.95, my = HY + 42, m = clamp(d.mouth);
   if (e === 'surprised' || e === 'o') s += `<ellipse cx="${f2(mx)}" cy="${my + 2}" rx="${f2(8 + m * 3)}" ry="${f2(10 + m * 5)}" fill="#7a2230" stroke="${INK9}" stroke-width="3.5"/>`;
+  else if (d.tense && m > 0.05) s += `<ellipse cx="${f2(mx)}" cy="${my + 4}" rx="${f2(8 + m * 2)}" ry="${f2(4 + m * 7)}" fill="#7a2230" stroke="${INK9}" stroke-width="3.5"/>`;
   else if (e === 'laugh' || e === 'joy' || m > 0.05) {
     const op = e === 'laugh' || e === 'joy' ? Math.max(m, 0.75) : m;
     s += `<path d="M ${f2(mx - 18)} ${my - 3} Q ${f2(mx)} ${f2(my + 4 + op * 22)} ${f2(mx + 18)} ${my - 3} Z" fill="#7a2230" stroke="${INK9}" stroke-width="3.5" stroke-linejoin="round"/>`;

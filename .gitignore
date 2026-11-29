@@ -64,3 +64,5 @@ ep_contador/work/bench/
 ep_contador/work/*.jpg
 ep_contador/work/transcribe*.log
 ep_contador/frames_old_v1/
+ep_contador/frames_old_v2/
+ep_contador/frames_old_v2_ref/
