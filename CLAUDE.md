@@ -23,6 +23,10 @@ Repositório de produção das animações verticais (TikTok/Reels/Shorts) do ca
 bash padrao/novo_episodio.sh N nome_curto caminho/narracao.wav
 ```
 
+## CIDADE DO POLO (decisão do usuário em 29/11/2026)
+
+Biblioteca de cenários 2.5D em `padrao/web/cidade/` (guia: `padrao/web/cidade/LEIAME.md`). **Substitui a cidade v3 do ep. 3 em diante**; o ep. 2 **não** é re-renderizado. Regras: **sem contorno preto grosso nos cenários** (contorno = cor 15% mais escura; o traço preto é só do Polo), 3 camadas de paralaxe (20/60/100%), `timeOfDay` `'dia' | 'entardecer' | 'noite'` (noite azul-escuro + luz quente de poste/janela/abajur, nunca overlay cinza), sombra de contato em tudo que toca o chão e **zero verde** (folhagem ocre/coral/vinho). Locais v1: `rua`, `praca`, `cafe`, `apartamento`, `beco`. Locais v2 (branch `feat/cidade-v2`): `hospital`, `escola`, `metro`, `escritorio`, `mercado`. Previews em `padrao/previews_cidade/`. Testes: `python3 padrao/tools/testar_cidade.py` (0 pixel verde, determinismo, paralaxe ±500 px, compatibilidade com `CIDADE.layers()`); rode antes de qualquer commit na cidade e **olhe os previews** (os testes não pegam camada coberta por outra).
+
 ## Estado atual
 
 | Episódio | Pasta | Status |
@@ -56,7 +60,7 @@ bash padrao/novo_episodio.sh N nome_curto caminho/narracao.wav
 ## Mapa do motor (`padrao/web/` = `ep2/web/`, igual a `video/web9/` + cidade)
 
 - `lib.js`: easing, `kf`, `mix`, `rng`, câmera `layerT` (camadas com parallax).
-- `characters2.js`: `person(id, opções)`, com vista de frente, `side: true`, `back: true`, expressões, mãos (`fist`, `open`, `point`), `hat`, `pale`, `tears` e `fade`. Também `CAST2` (elenco), objetos (`wallet`, `noteNamed`, `suitcase`, `dog`, `fedoraProp`), `povHands` e `steeringWheel`.
+- `characters2.js`: `person(id, opções)`, com vista de frente, `side: true`, `back: true`, **sentado** (`sit: 1`, `sitH`; só de frente, ver `padrao/web/cidade/LEIAME.md`), expressões, mãos (`fist`, `open`, `point`), `hat`, `pale`, `tears` e `fade`. Também `CAST2` (elenco), objetos (`wallet`, `noteNamed`, `suitcase`, `dog`, `fedoraProp`), `povHands` e `steeringWheel`.
 - `characters.js`: `face9` (rosto do Polo) e `emote()` (símbolos de emoção). `characters_v1.js`: `note10()` e `bread()`.
 - `environments.js`: casas, padaria, ônibus (`door`, `emptySeat`), torre do relógio, céu, ruas.
 - `city.js`: `cityRow`, `cityBack`, `perspStreet` + `onStreet`, `cityAerial`, `lampLight`.

@@ -319,6 +319,27 @@ function legs2(P, lA, rA, dir, fb) {
   return s;
 }
 
+// Pose SENTADA (vista frontal): coxa encurtada vindo em direção à câmera, canela vertical, tênis no chão.
+// hipSit = altura do quadril em unidades do Polo (a s=1); o tronco desce junto (ver person: d.sit / d.sitH).
+function legsSit2(P, hipSit, k) {
+  const dress = P.topType === 'dress', col = dress || P.shorts ? P.skin : P.bottom;
+  const hipY = -hipSit, kneeY = hipY + 26 * k, ankleY = -16;
+  let s = '';
+  for (const sx of [-1, 1]) {
+    const x = sx * 24 * (P.w || 1) * 0.8, kx = x * 1.14;
+    // canela (atrás) e depois a coxa (mais larga: está mais perto da câmera)
+    s += `<path d="M ${f2(kx)} ${f2(kneeY)} L ${f2(x)} ${ankleY}" stroke="${OL}" stroke-width="34" stroke-linecap="round"/><path d="M ${f2(kx)} ${f2(kneeY)} L ${f2(x)} ${ankleY}" stroke="${col}" stroke-width="22" stroke-linecap="round"/>`;
+    if (P.jeans) s += `<path d="M ${f2(kx)} ${f2(kneeY)} L ${f2(x)} ${ankleY}" stroke="url(#pDenim)" stroke-width="20" stroke-linecap="round"/>`;
+    s += `<path d="M ${f2(x)} ${f2(hipY)} L ${f2(kx)} ${f2(kneeY)}" stroke="${OL}" stroke-width="48" stroke-linecap="round"/><path d="M ${f2(x)} ${f2(hipY)} L ${f2(kx)} ${f2(kneeY)}" stroke="${col}" stroke-width="36" stroke-linecap="round"/>`;
+    if (P.jeans) s += `<path d="M ${f2(x)} ${f2(hipY)} L ${f2(kx)} ${f2(kneeY)}" stroke="url(#pDenim)" stroke-width="34" stroke-linecap="round"/>`;
+    s += `<ellipse cx="${f2(kx - 6)}" cy="${f2(kneeY - 3)}" rx="9" ry="6" fill="#fff" opacity="0.18"/>`;
+    s += `<path d="M ${f2(x - 22)} -2 Q ${f2(x - 24)} -26 ${f2(x)} -26 Q ${f2(x + 24)} -26 ${f2(x + 22)} -2 Q ${f2(x + 20)} 8 ${f2(x)} 8 Q ${f2(x - 20)} 8 ${f2(x - 22)} -2 Z" fill="${P.shoes}" stroke="${OL}" stroke-width="${LW - 1}"/>`;
+    if (P.sneakers) s += `<path d="M ${f2(x - 21)} 2 Q ${f2(x)} 10 ${f2(x + 21)} 2" stroke="#b8b4ac" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M ${f2(x - 8)} -18 l 16 0 M ${f2(x - 8)} -12 l 16 0" stroke="#8a8680" stroke-width="2.5"/>`;
+    s += `<ellipse cx="${f2(x - 7)}" cy="-16" rx="7" ry="4" fill="#fff" opacity="0.3"/>`;
+  }
+  return s;
+}
+
 function person(id, o = {}) {
   const key = id === 'padeira' && o.old ? 'padeiraV' : id;
   let P = CAST2[key] || CAST2.viz1;
@@ -330,6 +351,8 @@ function person(id, o = {}) {
   if (d.back) return personBack2(P, d, s);
   const dir = d.face >= 0 ? 1 : -1, fx = d.face * 24;
   const breath = Math.sin(d.t * 2.3 + P.seed) * 2.2;
+  // sentado: d.sit (0 = em pé … 1 = sentado), d.sitH = altura do assento acima do chão (unidades do Polo a s=1, padrão 84).
+  const sit = clamp(d.sit || 0), hipSit = sit ? lerp(110, (d.sitH != null ? d.sitH : 84) + 12, sit) : 110, dySit = 110 - hipSit;
   let bob = 0, lA = 0, rA = 0;
   if (d.walk != null) { bob = -Math.abs(Math.sin(d.walk)) * 10; lA = Math.sin(d.walk) * 20; rA = -lA; }
   const shortS = P.topType === 'tee' || P.topType === 'dress';
@@ -337,17 +360,17 @@ function person(id, o = {}) {
   let g = '';
   if (d.shadow) g += `<ellipse cx="0" cy="4" rx="${f2(84 * (P.w || 1) * (1 - d.jump / 400))}" ry="15" fill="#1b1424" opacity="0.24"/>`;
   g += `<g transform="translate(0 ${f2(bob - d.jump)}) rotate(${f2(d.tilt)} 0 -100) scale(${f2(1 - d.squash * 0.5)} ${f2(1 + d.squash)})">`;
-  g += legs2(P, lA, rA, dir, 'front');
+  g += sit ? legsSit2(P, hipSit, sit) : legs2(P, lA, rA, dir, 'front');
   const aL = limb2(P, -1, d.armL, d.bendL, shortS, poseOf(d.armL, d.handL), d.holdL, dir);
   const aR = limb2(P, 1, d.armR, d.bendR, shortS, poseOf(d.armR, d.handR), d.holdR, dir);
-  g += `<g transform="translate(0 ${f2(breath * 0.4)})">`;
+  g += `<g transform="translate(0 ${f2(breath * 0.4 + dySit)})">`;
   const backL = d.armL < 20 && !d.holdL, backR = d.armR < 20 && !d.holdR;
   if (backL) g += aL.svg; if (backR) g += aR.svg;
   g += torso2(P, d).svg;
   if (!backL) g += aL.svg; if (!backR) g += aR.svg;
   if (P.cane) g += `<path d="M ${f2(aR.hx)} ${f2(aR.hy)} L ${f2(aR.hx + 12)} 0" stroke="${OL}" stroke-width="15" stroke-linecap="round"/><path d="M ${f2(aR.hx)} ${f2(aR.hy)} L ${f2(aR.hx + 12)} 0" stroke="#8a5a34" stroke-width="8" stroke-linecap="round"/>`;
   g += '</g>';
-  g += `<g transform="translate(0 ${f2(breath)}) rotate(${f2(d.headTilt)} 0 ${H2 + 70})">${head2(P, d, fx, dir, false)}</g>`;
+  g += `<g transform="translate(0 ${f2(breath + dySit)}) rotate(${f2(d.headTilt)} 0 ${H2 + 70})">${head2(P, d, fx, dir, false)}</g>`;
   g += '</g>';
   return `<g transform="translate(${f2(d.x)} ${f2(d.y)}) scale(${f2(s * (d.flip ? -1 : 1) * (1 - 0.45 * (d.turn || 0)))} ${f2(s)})"${d.fade != null ? ` opacity="${f2(d.fade)}"` : ''}>${g}</g>`;
 }

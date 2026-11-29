@@ -28,6 +28,7 @@ Aprovado pelo usuário em 22/11/2026 como o padrão de animação do canal **Arq
 
 | Arquivo | Função |
 |---|---|
+| `web/cidade/` | **Cidade do Polo** (a partir do ep. 3, substitui a cidade v3): 5 locais 2.5D (rua, praça, café, apartamento, beco), 3 camadas de paralaxe e dia/entardecer/noite, sem contorno preto nos cenários. Guia: `web/cidade/LEIAME.md`. Previews: `previews_cidade/`; gerar com `node padrao/tools/export_cidade.js`. |
 | `web/` | Motor completo (igual ao `ep2/web/`). `shots.js` traz os cenários padrão (`nightSet`, `duskSet`, `morningSet`, `plazaSetV2`, `hookNote`, céus) e 5 cenas de exemplo para trocar. |
 | `ep.conf` | `SLUG` (nome dos arquivos de saída), `DUR` (duração da narração) e `FRAMES` (DUR × 30). |
 | `novo_episodio.sh` | Cria `epN/` com tudo copiado, a narração em modo somente leitura, `ep.conf` preenchido e o `.gitignore` atualizado. |
