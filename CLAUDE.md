@@ -60,7 +60,7 @@ Biblioteca de cenários 2.5D em `padrao/web/cidade/` (guia: `padrao/web/cidade/L
 ## Mapa do motor (`padrao/web/` = `ep2/web/`, igual a `video/web9/` + cidade)
 
 - `lib.js`: easing, `kf`, `mix`, `rng`, câmera `layerT` (camadas com parallax).
-- `characters2.js`: `person(id, opções)`, com vista de frente, `side: true`, `back: true`, expressões, mãos (`fist`, `open`, `point`), `hat`, `pale`, `tears` e `fade`. Também `CAST2` (elenco), objetos (`wallet`, `noteNamed`, `suitcase`, `dog`, `fedoraProp`), `povHands` e `steeringWheel`.
+- `characters2.js`: `person(id, opções)`, com vista de frente, `side: true`, `back: true`, **sentado** (`sit: 1`, `sitH`; só de frente, ver `padrao/web/cidade/LEIAME.md`), expressões, mãos (`fist`, `open`, `point`), `hat`, `pale`, `tears` e `fade`. Também `CAST2` (elenco), objetos (`wallet`, `noteNamed`, `suitcase`, `dog`, `fedoraProp`), `povHands` e `steeringWheel`.
 - `characters.js`: `face9` (rosto do Polo) e `emote()` (símbolos de emoção). `characters_v1.js`: `note10()` e `bread()`.
 - `environments.js`: casas, padaria, ônibus (`door`, `emptySeat`), torre do relógio, céu, ruas.
 - `city.js`: `cityRow`, `cityBack`, `perspStreet` + `onStreet`, `cityAerial`, `lampLight`.

@@ -20,13 +20,18 @@ html,body{margin:0;padding:0;background:#000;overflow:hidden}#stage{width:1080px
 <script>
 // ?local=rua&tod=dia&camX=0&polo=1  → window.desenhar() monta o quadro 9:16 (o Polo entra só para conferir escala e recorte)
 const q = new URLSearchParams(location.search);
-window.desenhar = function (local, tod, camX = 0, polo = true, t = 0) {
+window.desenhar = function (local, tod, camX = 0, polo = true, t = 0, variante = '') {
   const m = CIDADE[local], v = m.vista, ctx = { timeOfDay: tod, t };
-  let actors = '';
-  if (polo) actors = person('polo', Object.assign({ hat: 'fedora', pocketNote: true, x: v.actorX + camX * 0, y: v.actorY, s: m.P.poloS(v.actorY), t }, v.pose));
+  const vs = variante === 'sentado' && m.vistaSentado;            // Polo sentado (sofá do apartamento, cadeira do café)
+  let actors = '', fg = { actorY: v.actorY };
+  if (polo) {
+    const o = vs ? vs.person : Object.assign({ x: v.actorX, y: v.actorY, s: m.P.poloS(v.actorY) }, v.pose);
+    actors = person('polo', Object.assign({ hat: 'fedora', pocketNote: true, t }, o));
+    fg = Object.assign({ actors, actorY: o.y, actorX: o.x }, vs ? vs.fg : {});
+  }
   document.getElementById('stage').innerHTML =
-    `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920"><rect width="1080" height="1920" fill="#000"/>${CIDADE.render(local, ctx, camX, { actors, actorY: v.actorY })}</svg>`;
+    `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920"><rect width="1080" height="1920" fill="#000"/>${CIDADE.render(local, ctx, camX, fg)}</svg>`;
 };
-if (q.get('local')) window.desenhar(q.get('local'), q.get('tod') || 'dia', +(q.get('camX') || 0), q.get('polo') !== '0');
+if (q.get('local')) window.desenhar(q.get('local'), q.get('tod') || 'dia', +(q.get('camX') || 0), q.get('polo') !== '0', 0, q.get('variante') || '');
 </script>
 </body></html>

@@ -140,20 +140,40 @@ CIDADE.kit = (function () {
     return s;
   };
 
-  // ---------- carro de lado (sem contorno preto) ----------
+  // ---------- carro de lado (sem contorno preto): reflexos nos vidros, farol, grade, retrovisor, vão das rodas e sombra forte ----------
   K.car = function (L, x, y, ppm, col, o = {}) {
     const d = o.dir || 1, len = 4.2 * ppm, hh = 1.45 * ppm, bx = x - len / 2; let s = '';
     const X = u => bx + (d > 0 ? u : 1 - u) * len, Y = v => y - v * hh;
-    s += K.contact(L, x, y + 2, len * 1.04, ppm * 0.42) + K.cast(L, x, y, len * 0.9, hh * 0.9, { op: 0.9 });
+    const R = (u0, u1) => { const a = X(u0), b = X(u1); return [Math.min(a, b), Math.abs(b - a)]; };   // faixa horizontal [x, largura]
+    // sombra: contato largo + contato curto + núcleo escuro sob a carroceria + sombra projetada
+    s += K.contact(L, x, y + 2, len * 1.1, ppm * 0.55) + K.contact(L, x, y + 1, len * 0.98, ppm * 0.32) + K.cast(L, x, y, len * 0.9, hh * 0.9, { op: 0.9 });
+    const [ux, uw] = R(0.07, 0.93);
+    s += `<rect x="${f2(ux)}" y="${f2(Y(0.26))}" width="${f2(uw)}" height="${f2(hh * 0.26 + 3)}" rx="${f2(hh * 0.1)}" fill="${L.night ? '#05061a' : '#14102a'}" opacity="0.5"/>`;
     s += K.path(L, `M ${f2(X(0.02))} ${f2(Y(0.18))} Q ${f2(X(0))} ${f2(Y(0.42))} ${f2(X(0.06))} ${f2(Y(0.5))} L ${f2(X(0.20))} ${f2(Y(0.56))} L ${f2(X(0.31))} ${f2(Y(0.93))} Q ${f2(X(0.34))} ${f2(Y(1))} ${f2(X(0.42))} ${f2(Y(1))} L ${f2(X(0.66))} ${f2(Y(1))} Q ${f2(X(0.72))} ${f2(Y(0.98))} ${f2(X(0.78))} ${f2(Y(0.62))} L ${f2(X(0.95))} ${f2(Y(0.55))} Q ${f2(X(1))} ${f2(Y(0.42))} ${f2(X(0.98))} ${f2(Y(0.18))} Z`, col, { shade: 'v' });
-    s += K.path(L, `M ${f2(X(0.325))} ${f2(Y(0.88))} L ${f2(X(0.37))} ${f2(Y(0.96))} L ${f2(X(0.645))} ${f2(Y(0.96))} L ${f2(X(0.725))} ${f2(Y(0.66))} L ${f2(X(0.33))} ${f2(Y(0.66))} Z`, '#9fcdee', { raw: true, edge: true, shade: false });
-    s += `<path d="M ${f2(X(0.325))} ${f2(Y(0.88))} L ${f2(X(0.37))} ${f2(Y(0.96))} L ${f2(X(0.645))} ${f2(Y(0.96))} L ${f2(X(0.725))} ${f2(Y(0.66))} L ${f2(X(0.33))} ${f2(Y(0.66))} Z" fill="url(#cgGlass)"/>`;
-    s += `<line x1="${f2(X(0.50))}" y1="${f2(Y(0.96))}" x2="${f2(X(0.50))}" y2="${f2(Y(0.66))}" stroke="${L.edge(col)}" stroke-width="2.2"/>`;
-    for (const wx of [0.22, 0.78]) { s += K.circ(L, X(wx), Y(0.16), ppm * 0.34, '#2c2a38', { shade: false, edge: false }) + K.circ(L, X(wx), Y(0.16), ppm * 0.17, '#a9a6b8', { shade: 'v' }); }
-    const hl = L.night || L.dusk * 0.5 > 0.2;
-    s += K.rect(L, X(d > 0 ? 0.95 : 0.0) - 0.03 * len, Y(0.40), 0.05 * len, 0.1 * hh, hl ? '#fff2c0' : '#f4efe0', { raw: true, shade: false, edge: false, rx: 3 });
-    s += K.rect(L, X(d > 0 ? 0.0 : 0.95) - 0.01 * len, Y(0.40), 0.04 * len, 0.1 * hh, '#d8453a', { shade: false, edge: false, rx: 3 });
-    if (L.night) s += K.glow(L, X(d > 0 ? 1.02 : -0.02), Y(0.34), ppm * 0.9, ppm * 0.45, 0.8);   // farol aceso
+    // faixa lateral clara (reflexo da calçada) e linha da porta com maçaneta
+    s += `<path d="M ${f2(X(0.07))} ${f2(Y(0.47))} L ${f2(X(0.93))} ${f2(Y(0.5))}" stroke="#fff" stroke-width="${f2(ppm * 0.05)}" opacity="0.22" stroke-linecap="round"/>`;
+    s += `<path d="M ${f2(X(0.5))} ${f2(Y(0.66))} L ${f2(X(0.5))} ${f2(Y(0.2))}" stroke="${L.edge(col)}" stroke-width="2.4"/>`;
+    const [hx, hw] = R(0.43, 0.48); s += K.rect(L, hx, Y(0.56), hw, ppm * 0.05, col, { shade: 'v', rx: 3 });
+    // vidros: gradiente + dois reflexos diagonais
+    const win = `M ${f2(X(0.325))} ${f2(Y(0.88))} L ${f2(X(0.37))} ${f2(Y(0.96))} L ${f2(X(0.645))} ${f2(Y(0.96))} L ${f2(X(0.725))} ${f2(Y(0.66))} L ${f2(X(0.33))} ${f2(Y(0.66))} Z`;
+    s += `<path d="${win}" fill="url(#cgGlass)" stroke="${L.edge(col)}" stroke-width="2"/>`;
+    s += `<polygon points="${f2(X(0.39))},${f2(Y(0.96))} ${f2(X(0.47))},${f2(Y(0.96))} ${f2(X(0.41))},${f2(Y(0.66))} ${f2(X(0.345))},${f2(Y(0.66))}" fill="#fff" opacity="${L.night ? 0.16 : 0.42}"/>`;
+    s += `<polygon points="${f2(X(0.54))},${f2(Y(0.96))} ${f2(X(0.57))},${f2(Y(0.96))} ${f2(X(0.51))},${f2(Y(0.66))} ${f2(X(0.48))},${f2(Y(0.66))}" fill="#fff" opacity="${L.night ? 0.12 : 0.3}"/>`;
+    s += `<line x1="${f2(X(0.50))}" y1="${f2(Y(0.96))}" x2="${f2(X(0.50))}" y2="${f2(Y(0.66))}" stroke="${L.edge(col)}" stroke-width="3"/>`;
+    s += K.ell(L, X(0.745), Y(0.66), ppm * 0.09, ppm * 0.06, col, { shade: 'v' });                                          // retrovisor
+    // rodas com vão (cavidade escura), pneu, aro e raios
+    for (const wx of [0.22, 0.78]) {
+      s += K.circ(L, X(wx), Y(0.16), ppm * 0.41, '#1b1830', { shade: false, edge: false });
+      s += K.circ(L, X(wx), Y(0.16), ppm * 0.34, '#2c2a38', { shade: false, edge: false }) + K.circ(L, X(wx), Y(0.16), ppm * 0.19, '#b4b1c4', { shade: 'v' }) + K.circ(L, X(wx), Y(0.16), ppm * 0.06, '#6a6780', { shade: false, edge: false });
+      for (let q = 0; q < 5; q++) { const a = q * 1.2566 + 0.3; s += `<line x1="${f2(X(wx))}" y1="${f2(Y(0.16))}" x2="${f2(X(wx) + Math.cos(a) * ppm * 0.17)}" y2="${f2(Y(0.16) + Math.sin(a) * ppm * 0.17)}" stroke="#6a6780" stroke-width="3" opacity="0.7"/>`; }
+    }
+    // frente: farol (aro + lente + brilho) e grade com frisos; trás: lanterna e para-choque
+    const hl = L.night || L.dusk * 0.5 > 0.2, [fx, fw] = R(0.925, 0.972), [gx, gw] = R(0.948, 0.978), [tx, tw] = R(0.0, 0.035);
+    s += K.rect(L, fx, Y(0.46), fw, hh * 0.13, hl ? '#fff2c0' : '#f4efe0', { raw: true, rx: 5, shade: false }) + `<rect x="${f2(fx + fw * 0.2)}" y="${f2(Y(0.455))}" width="${f2(fw * 0.35)}" height="${f2(hh * 0.05)}" rx="2" fill="#fff" opacity="0.8"/>`;
+    s += K.rect(L, gx, Y(0.32), gw, hh * 0.14, '#2c2a38', { rx: 3, shade: false }) + [0.37, 0.41, 0.45].map(v => `<line x1="${f2(gx)}" y1="${f2(Y(v - 0.02))}" x2="${f2(gx + gw)}" y2="${f2(Y(v - 0.02))}" stroke="#9a97ac" stroke-width="2" opacity="0.8"/>`).join('');
+    s += K.rect(L, tx, Y(0.46), tw + 6, hh * 0.13, '#d8453a', { shade: false, rx: 3 });
+    const [px, pw] = R(0.0, 1.0); s += `<rect x="${f2(px + len * 0.02)}" y="${f2(Y(0.2))}" width="${f2(pw - len * 0.04)}" height="${f2(hh * 0.045)}" rx="3" fill="${L.c('#3a3646')}" opacity="0.6"/>`;
+    if (L.night) s += K.glow(L, X(d > 0 ? 1.03 : -0.03), Y(0.40), ppm * 0.95, ppm * 0.5, 0.85);
     return s;
   };
 
@@ -190,13 +210,16 @@ CIDADE.kit = (function () {
     for (let i = 0; i < n; i++) {
       const a = (-70 + i * (140 / (n - 1))) * Math.PI / 180, len = h * (0.50 + r() * 0.35), bx = x, by = y - h * 0.26, tx = bx + Math.sin(a) * len * 0.7, ty = by - Math.cos(a) * len;
       s += `<path d="M ${f2(bx)} ${f2(by)} Q ${f2(bx + Math.sin(a) * len * 0.15)} ${f2(by - len * 0.6)} ${f2(tx)} ${f2(ty)}" stroke="${L.c('#7a4a2e')}" stroke-width="${f2(h * 0.012 + 1.5)}" fill="none"/>`;
-      s += `<ellipse cx="${f2(tx)}" cy="${f2(ty)}" rx="${f2(h * 0.075)}" ry="${f2(h * 0.145)}" transform="rotate(${f2(a * 57.3)} ${f2(tx)} ${f2(ty)})" fill="${L.c(pal[i % 2 ? 0 : 1])}" stroke="${L.edge(pal[i % 2 ? 0 : 1])}" stroke-width="1.2"/>`;
+      s += `<ellipse cx="${f2(tx)}" cy="${f2(ty)}" rx="${f2(h * 0.075 * (o.leaf || 1))}" ry="${f2(h * 0.145 * (o.leaf || 1))}" transform="rotate(${f2(a * 57.3)} ${f2(tx)} ${f2(ty)})" fill="${L.c(pal[i % 2 ? 0 : 1])}" stroke="${L.edge(pal[i % 2 ? 0 : 1])}" stroke-width="1.2"/>`;
       s += `<ellipse cx="${f2(tx - 3)}" cy="${f2(ty - 6)}" rx="${f2(h * 0.03)}" ry="${f2(h * 0.08)}" transform="rotate(${f2(a * 57.3)} ${f2(tx)} ${f2(ty)})" fill="${L.c(pal[2])}" opacity="0.3"/>`;
     }
     s += K.path(L, `M ${f2(x - pw)} ${f2(y - h * 0.27)} L ${f2(x + pw)} ${f2(y - h * 0.27)} L ${f2(x + pw * 0.72)} ${f2(y)} L ${f2(x - pw * 0.72)} ${f2(y)} Z`, '#c8604a', { shade: 'h', tex: 'Grain' });
     s += K.rect(L, x - pw * 1.08, y - h * 0.31, pw * 2.16, h * 0.06, '#d97a5e', { rx: 4, shade: 'v' });
     return s;
   };
+
+  // opções do person() para o Polo sentado: pés em yFeet, topo do assento em seatTopY (px de tela), centro em x
+  K.sentar = function (P, x, yFeet, seatTopY) { const s = P.poloS(yFeet); return { x, y: yFeet, s, sit: 1, sitH: (yFeet - seatTopY) / s }; };
 
   K.pick = pick;
   return K;

@@ -6,6 +6,8 @@ CIDADE.apartamento = (function () {
   const K = CIDADE.kit, P = K.persp(-800, 1560, 215);
   const X0 = -900, X1 = 2000, WALL = 1060, WIN = { x: 560, y: 250, w: 420, h: 590 };
   const SOFA = { x: 330, y: 1405, w: 440 };                       // sofá de 2,2 m
+  const SEAT_K = 0.36;                                            // topo do assento = 36% da altura do sofá (proporção do Polo)
+  const LAMP = { x: 650, y: 1380 };                               // mesinha com abajur, junto ao braço direito do sofá
   const vista = { actorX: 740, actorY: 1570, pose: { expr: 'neutral' } };
 
   function renderBackground(ctx, camX = 0) {                      // a cidade vista pela janela
@@ -74,12 +76,13 @@ CIDADE.apartamento = (function () {
     back += K.contact(L, x, y + 4, w * 1.12, ppm * 0.26) + K.cast(L, x, y, w * 0.9, H, { op: 0.9 });
     back += K.rect(L, x - w / 2 + 20, y - H, w - 40, H * 0.72, col, { rx: 30, shade: 'v', tex: 'Rug', texOp: 0.6 });                // encosto
     for (const sg of [-1, 1]) back += K.rect(L, x + sg * (w * 0.25) - w * 0.21, y - H * 0.88, w * 0.42, H * 0.5, mix(col, '#ffffff', 0.08), { rx: 22, shade: 'v', tex: 'Rug', texOp: 0.5 }); // almofadas das costas
-    back += K.rect(L, x - w / 2 + 40, y - H * 0.4, w - 80, H * 0.34, dark, { rx: 16, shade: 'v', tex: 'Rug', texOp: 0.6 });         // assento
+    back += K.rect(L, x - w / 2 + 40, y - H * SEAT_K, w - 80, H * (SEAT_K - 0.06), dark, { rx: 16, shade: 'v', tex: 'Rug', texOp: 0.6 });  // assento
     for (const sg of [-1, 1]) back += K.rect(L, x + sg * (w / 2 - 30) - 30, y - H * 0.78, 60, H * 0.7, dark, { rx: 24, shade: 'h', tex: 'Rug', texOp: 0.6 });  // braços (atrás)
     for (const sg of [-1, 1]) back += K.rect(L, x + sg * (w / 2 - 50) - 6, y - 0.12 * ppm, 12, 0.12 * ppm, '#3f3b50', { rx: 3, shade: 'h' });          // pés
-    front += K.rect(L, x - w / 2 + 40, y - H * 0.16, w - 80, H * 0.16, mix(col, '#000000', 0.08), { rx: 10, shade: 'v', tex: 'Rug', texOp: 0.6 }); // frente do assento
+    back += K.rect(L, x - w / 2 + 40, y - H * 0.16, w - 80, H * 0.16, mix(col, '#000000', 0.08), { rx: 10, shade: 'v', tex: 'Rug', texOp: 0.6 });   // frente do assento (as canelas do Polo passam por cima)
     for (const sg of [-1, 1]) front += K.rect(L, x + sg * (w / 2 - 30) - 34, y - H * 0.7, 68, H * 0.62, col, { rx: 26, shade: 'h', tex: 'Rug', texOp: 0.6 });  // braços (na frente)
-    front += K.rect(L, x - w / 2 + 62, y - H * 0.5, 78, 82, '#e8c860', { rx: 14, shade: 'v' }) + `<path d="M ${x - w / 2 + 70} ${y - H * 0.5 + 24} h 62 M ${x - w / 2 + 70} ${y - H * 0.5 + 44} h 62" stroke="#fff" stroke-width="5" opacity="0.4"/>`;
+    // almofada no assento, ao lado direito do Polo (atrás dos braços dele: fica na camada de trás para nunca cobrir o personagem)
+    back += `<g transform="rotate(-8 ${x + 138} ${y - H * 0.5})">` + K.rect(L, x + 100, y - H * 0.5 - 6, 76, 70, '#f2c765', { rx: 20, shade: 'v', tex: 'Rug', texOp: 0.5 }) + `<path d="M ${x + 112} ${y - H * 0.5 + 18} h 52 M ${x + 112} ${y - H * 0.5 + 36} h 52" stroke="#e0735a" stroke-width="5" opacity="0.8" stroke-linecap="round"/></g>`;
     return { back, front };
   }
 
@@ -87,7 +90,7 @@ CIDADE.apartamento = (function () {
     const on = L.night ? 1 : 0, tabH = 0.55 * ppm, tw = 0.5 * ppm, sh = y - tabH - 0.62 * ppm;
     let luz = '', corpo = K.contact(L, x, y + 3, tw * 1.3, ppm * 0.14) + K.cast(L, x, y, tw * 0.8, tabH, { op: 0.9 });
     if (on) {
-      luz += K.glow(L, x, sh + 30, 520, 470, 0.85) + K.glow(L, x, sh + 40, 260, 240, 0.6) + K.cone(L, x, sh + 100, 150, 520, y - sh - 80, 0.9) + K.cone(L, x, sh + 4, 150, 330, 420, 0.95, true) + K.glow(L, x - 40, y + 70, 300, 70, 0.85);
+      luz += K.glow(L, x, sh + 30, 520, 470, 0.85) + K.glow(L, x, sh + 40, 260, 240, 0.6) + K.cone(L, x, sh + 100, 150, 520, y - sh - 80, 0.9) + K.cone(L, x, sh + 4, 150, 330, 420, 0.95, true) + K.glow(L, x - 40, y + 70, 300, 70, 0.85) + K.glow(L, x - 90, 1500, 720, 210, 0.95) + K.glow(L, x - 150, 1450, 520, 130, 1) + K.glow(L, x - 120, 1600, 560, 150, 0.7);   // halo no tapete e no chão em volta dos pés
     }
     corpo += K.rect(L, x - tw / 2, y - tabH, tw, 0.06 * ppm, '#b9703c', { rx: 4, tex: 'Wood' }) + K.rect(L, x - tw / 2 + 8, y - tabH + 0.06 * ppm, 0.045 * ppm, tabH - 0.06 * ppm, '#8a5a3a', { shade: 'h' }) + K.rect(L, x + tw / 2 - 8 - 0.045 * ppm, y - tabH + 0.06 * ppm, 0.045 * ppm, tabH - 0.06 * ppm, '#8a5a3a', { shade: 'h' });
     corpo += K.rect(L, x - 7, sh + 70, 14, y - tabH - sh - 66, '#3f3b50', { rx: 4, shade: 'h' }) + K.ell(L, x, y - tabH - 4, 34, 10, '#3f3b50', { shade: 'v' });
@@ -103,7 +106,7 @@ CIDADE.apartamento = (function () {
     s += K.floor(L, P, { y0: WALL, yMax: 1960, colW: 34, a: 0.05, colors: ['#b98355', '#a9744a', '#c08a5c', '#b07a4e'], mode: 'plank', seed: 5 });
     if (L.beam) s += K.beam(L, 600, 1070, 260, 600, L.dusk ? -420 : -300, 1) + K.beam(L, 880, 1070, 150, 600, L.dusk ? -420 : -300, 0.8);   // feixe da janela
     s += tapete(L);
-    const sf = sofa(L), ab = abajur(L, 930, 1380, P.ppm(1380));
+    const sf = sofa(L), ab = abajur(L, LAMP.x, LAMP.y, P.ppm(LAMP.y));
     s += ab.luz;
     // sofá: em pé na frente/atrás dele, ou `sentado:true` (encosto ANTES do personagem, braços e almofada DEPOIS)
     const sentado = !!o.sentado;
@@ -114,8 +117,12 @@ CIDADE.apartamento = (function () {
     s += actors;
     for (const e of it) if (e.y > ay) s += e.svg;
     if (sentado) s += sf.front;
+    if (L.night && o.actorX != null) s += K.glow(L, o.actorX + 60, ay - 150, 210, 300, 0.22);      // a luz do abajur também bate no Polo
     return CIDADE.fator(CIDADE.PARALAXE.acao, camX, s);
   }
 
-  return { P, vista, SOFA, renderBackground, renderMidground, renderForeground };
+  // Polo sentado no sofá (centro): pés em y=1412 (à frente do sofá), quadril no topo do assento
+  const seatTop = SOFA.y - 0.85 * P.ppm(SOFA.y) * SEAT_K;
+  const vistaSentado = { person: Object.assign(K.sentar(P, SOFA.x, 1412, seatTop), { expr: 'neutral' }), fg: { sentado: true, actorY: 1412 } };
+  return { P, vista, vistaSentado, SOFA, renderBackground, renderMidground, renderForeground };
 })();

@@ -47,8 +47,15 @@ Cada local usa um ponto de fuga (`K.persp(Hy, yRef, ppm)`): escala em y = `(y �
 
 `lighting.js` (horários, defs, céu) · `kit.js` (formas sem contorno preto, sombras, piso em perspectiva, árvore, poste, banco, carro, janela, planta) · `rua.js` · `praca.js` · `cafe.js` · `apartamento.js` · `beco.js` · `index.js` (compositor) · `preview.html` (`?local=rua&tod=dia&camX=0`).
 
+## Polo sentado
+
+`person('polo', { sit: 1, sitH })` (vista **frontal**; `side` e `back` ignoram `sit`): `sit` vai de 0 (em pé) a 1 (sentado) e `sitH` é a altura do assento acima do chão em unidades do Polo (a s=1; padrão 84). O tronco, os braços e a cabeça descem junto, e a coxa vem em direção à câmera com a canela vertical.
+Como as pernas do Polo são curtas (quadril a 110 unidades), o móvel precisa ter assento baixo: sofá a 36% da altura, cadeira do café a 0,30 m, mesa a 0,62 m. Use `CIDADE.kit.sentar(P, x, yFeet, seatTopY)`, que calcula `s`, `sit` e `sitH` certos para um assento na tela.
+Prontos: `CIDADE.apartamento.vistaSentado` (sofá, com `sentado: true`: encosto e almofada atrás, braços na frente) e `CIDADE.cafe.vistaSentado` (cadeira esquerda da mesa da direita). Cada um traz `person` (opções do `person()`) e `fg` (opções do `renderForeground`). No preview: `preview.html?local=apartamento&tod=noite&variante=sentado`.
+
 ## Limites conhecidos
 
-- O `person()` **não tem pose sentada**. O sofá já separa as camadas (`sentado: true` = encosto antes do Polo, braços/almofada depois), mas o Polo só senta de verdade quando existir a pose.
-- Cada local tem um enquadramento principal. Câmera com paralaxe vale até ±500 px sem buracos (testado); zoom ou rotação de câmera ainda não foram testados com esta biblioteca.
+- A pose sentada só existe de frente. De lado e de costas o Polo continua em pé.
+- Cada local tem um enquadramento principal. Câmera com paralaxe vale até ±500 px sem buracos (testado nos 5 locais e nos 3 horários); zoom ou rotação de câmera ainda não foram testados com esta biblioteca.
 - Sem pessoas ou trânsito animado: é só cenário; carros e pedestres entram como `actors`.
+- O render é determinístico (mesmo `ctx` e `camX` geram o mesmo SVG), então não pisca entre quadros.

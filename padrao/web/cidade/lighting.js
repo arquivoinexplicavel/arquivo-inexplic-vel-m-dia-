@@ -95,6 +95,7 @@ const FOLHAGEM = [
   <radialGradient id="cgShadow"><stop offset="0" stop-color="${L.shadow.col}" stop-opacity="0.55"/><stop offset="0.6" stop-color="${L.shadow.col}" stop-opacity="0.25"/><stop offset="1" stop-color="${L.shadow.col}" stop-opacity="0"/></radialGradient>
   <linearGradient id="cgCast" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${L.shadow.col}" stop-opacity="${L.night ? 0.30 : 0.9}"/><stop offset="1" stop-color="${L.shadow.col}" stop-opacity="0"/></linearGradient>
   <linearGradient id="cgCastL" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="${L.shadow.col}" stop-opacity="${L.night ? 0.30 : 0.9}"/><stop offset="1" stop-color="${L.shadow.col}" stop-opacity="0"/></linearGradient>
+  <linearGradient id="cgAOUp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${L.shadow.col}" stop-opacity="0"/><stop offset="1" stop-color="${L.shadow.col}" stop-opacity="${L.night ? 0.5 : 0.34}"/></linearGradient>
   <linearGradient id="cgAO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${L.shadow.col}" stop-opacity="${L.night ? 0.5 : 0.38}"/><stop offset="1" stop-color="${L.shadow.col}" stop-opacity="0"/></linearGradient>
   <linearGradient id="cgGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${L.glass[0]}"/><stop offset="1" stop-color="${L.glass[1]}"/></linearGradient>
   <linearGradient id="cgGlassLit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6a8"/><stop offset="1" stop-color="#ffb866"/></linearGradient>

@@ -8,11 +8,16 @@ CIDADE.rua = (function () {
   const vista = { actorX: 540, actorY: 1190, pose: { side: true, face: 1, walk: 0.6, expr: 'neutral' } };
   const lighter = c => mix(c, '#ffffff', 0.35), darker = (c, k = 0.18) => mix(c, '#3a2a40', k);
 
-  // janelinha leve para prédios distantes
+  // janelinha leve para prédios distantes; a variação vem de um hash da posição (não mexe no sorteio do layout)
   function mw(L, x, y, w, h, lit) {
+    const v = (Math.floor(x) * 31 + Math.floor(y) * 17 + Math.floor(x / 7) * 5) % 23, V = v < 0 ? v + 23 : v;
     let s = '';
     if (lit && L.winLit > 0.1) s += `<rect x="${f2(x)}" y="${f2(y)}" width="${w}" height="${h}" rx="2" fill="url(#cgGlassLit)" opacity="${f2(Math.max(0.6, L.winLit))}"/>`;
     else s += `<rect x="${f2(x)}" y="${f2(y)}" width="${w}" height="${h}" rx="2" fill="url(#cgGlass)" opacity="0.9"/>`;
+    if (V < 2) s += `<rect x="${f2(x)}" y="${f2(y)}" width="${f2(w * 0.58)}" height="${h}" rx="2" fill="${L.c('#f3d6dc')}" opacity="0.9"/><rect x="${f2(x + w * 0.74)}" y="${f2(y)}" width="${f2(w * 0.26)}" height="${h}" rx="2" fill="${L.c('#f3d6dc')}" opacity="0.7"/>`;   // cortina rosa
+    else if (V === 2 || V === 3) { s += `<rect x="${f2(x)}" y="${f2(y)}" width="${w}" height="${h}" rx="2" fill="${L.c('#c89a6a')}"/>`; for (let q = 1; q < 6; q++) s += `<line x1="${f2(x)}" y1="${f2(y + q * h / 6)}" x2="${f2(x + w)}" y2="${f2(y + q * h / 6)}" stroke="#000" stroke-width="1.6" opacity="0.18"/>`; }   // persiana fechada
+    else if (V === 4 || V === 5) s += `<rect x="${f2(x)}" y="${f2(y)}" width="${w}" height="${h}" rx="2" fill="${L.c('#6f9fcf')}" opacity="0.55"/>`;                                                        // vidro de outro tom
+    else if (V === 6) s += `<rect x="${f2(x + w * 0.1)}" y="${f2(y + h * 0.55)}" width="${f2(w * 0.8)}" height="${f2(h * 0.45)}" rx="2" fill="${L.c('#e8c9a0')}" opacity="0.8"/>`;                         // parapeito/roupa no varal
     return s;
   }
 
@@ -50,6 +55,7 @@ CIDADE.rua = (function () {
   }
 
   // uma loja/casa da fileira principal (plano da parede: 152 px/m)
+  let nomeSeq = 0;
   function loja(L, x, w, r, fix) {
     const pm = P.ppm(WALL), story = 2.9 * pm, col = PAL[Math.floor(r() * PAL.length)], rc = r(), rs = r(), casa = fix ? fix[0] === 'casa' : rc < 0.24, stories = fix ? fix[1] : (casa ? 1 : (rs < 0.55 ? 2 : 1));
     const top = WALL - stories * story; let s = '';
@@ -66,8 +72,8 @@ CIDADE.rua = (function () {
     s += K.rect(L, x - 8, top - 24, w + 16, 26, lighter(col), { shade: 'v' });      // platibanda
     s += K.rect(L, x - 8, top - 4, w + 16, 8, darker(col, 0.15), { edge: false, shade: false, op: 0.6 });
     // térreo: placa, toldo, vitrine, porta
-    const gTop = WALL - story, nome = SHOPS[Math.floor(r() * SHOPS.length)], c1 = ['#d8584a', '#3c6aa8', '#e8a53a', '#a8487a'][Math.floor(r() * 4)];
-    s += K.rect(L, x + 18, gTop + 16, w - 36, 46, mix(c1, '#2a2233', 0.35), { rx: 8 }) + K.text(L, x + w / 2, gTop + 50, nome, Math.min(40, (w - 60) / (nome.length * 0.62)), '#fff6e0', { ls: 3 });
+    const gTop = WALL - story, rn = Math.floor(r() * SHOPS.length), nome = (fix && fix[2]) || SHOPS[(rn + 3 * (++nomeSeq)) % SHOPS.length], c1 = ['#d8584a', '#3c6aa8', '#e8a53a', '#a8487a'][Math.floor(r() * 4)];
+    s += K.rect(L, x + 18, gTop + 16, w - 36, 46, mix(c1, '#2a2233', 0.35), { rx: 8 }) + K.text(L, x + w * ((fix && fix[3]) || 0.5), gTop + 50, nome, Math.min(40, (w - 60) / (nome.length * 0.62)), '#fff6e0', { ls: 3 });
     const dw = 138, ww = w - dw - 76, wx = x + dw + 50;
     s += K.win(L, wx, WALL - 310, ww, 210, { lit: r() < 0.7, frame: '#f4eadc', bars: ww > 150 });
     s += K.awning(L, wx - 12, WALL - 372, ww + 24, 52, c1, '#fff6e8');
@@ -84,13 +90,15 @@ CIDADE.rua = (function () {
 
   function renderForeground(ctx, camX = 0, o = {}) {
     const L = CIDADE.light(ctx), actors = o.actors || '', ay = o.actorY != null ? o.actorY : vista.actorY, r = rng(33);
+    nomeSeq = 0;                                   // determinístico: o mesmo quadro sempre gera os mesmos nomes
     let s = CIDADE.defs(L), x = X0 - 200;
-    const ORDEM = [['loja', 2], ['loja', 1], ['casa', 1]];   // o que aparece no enquadramento padrão (x ≈ 0–1080)
+    const ORDEM = [['loja', 2, 'PADARIA', 0.70], ['loja', 1, 'LIVRARIA'], ['casa', 1]];   // o que aparece no enquadramento padrão (x ≈ 0–1080)
     let i = 0;
     for (x = -30 - 380 * 3; x < -30; i++) { const w = 330 + r() * 110; s += loja(L, x, w, r, i % 3 === 0 ? ['casa', 1] : null); x += w + 2; }   // lado esquerdo, fora do quadro
     x = -30; i = 0;
     while (x < X1) { const w = i < 3 ? [420, 330, 330][i] : 330 + r() * 110; s += loja(L, x, w, r, i < 3 ? ORDEM[i] : null); x += w + 2; i++; }
-    s += `<rect x="${X0 - 200}" y="${WALL - 4}" width="${X1 - X0 + 400}" height="46" fill="url(#cgAO)"/>`;
+    s += `<rect x="${X0 - 200}" y="${WALL - 90}" width="${X1 - X0 + 400}" height="90" fill="url(#cgAOUp)"/>`;       // pé da fachada
+    s += `<rect x="${X0 - 200}" y="${WALL - 2}" width="${X1 - X0 + 400}" height="84" fill="url(#cgAO)"/>`;         // calçada junto à parede
     // calçada (lajotas em perspectiva) + meio-fio + asfalto
     s += `<g>${K.floor(L, P, { y0: WALL, yMax: CURB, colW: 150, a: 0.12, colors: ['#e7ddd0', '#dfd4c5'], mode: 'check', grout: '#b8ab9a', seed: 5 })}</g>`;
     s += K.rect(L, X0 - 200, CURB, X1 - X0 + 400, ROAD - CURB, '#d3c9bb', { shade: 'v', edge: false });
@@ -104,7 +112,7 @@ CIDADE.rua = (function () {
     if (L.beam) for (const bx of [-120, 330, 790]) s += K.beam(L, bx, WALL, 120, CURB - WALL, L.dusk ? -260 : 230, 1);
     // objetos do meio-fio
     const itens = [];
-    const l1 = K.lamp(L, 96, 1218, 560, { arm: 1 }), l2 = K.lamp(L, 984, 1218, 560, { arm: -1 });
+    const l1 = K.lamp(L, 58, 1218, 560, { arm: 1 }), l2 = K.lamp(L, 984, 1218, 560, { arm: -1 });
     s += l1.luz + l2.luz;
     itens.push({ y: 1218, svg: l1.corpo }, { y: 1218, svg: l2.corpo });
     itens.push({ y: 1226, svg: K.tree(L, 905, 1226, 640, { pal: 1, seed: 4 }) });

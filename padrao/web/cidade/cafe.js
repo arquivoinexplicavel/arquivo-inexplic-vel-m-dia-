@@ -59,28 +59,30 @@ CIDADE.cafe = (function () {
     return CIDADE.fator(CIDADE.PARALAXE.meio, camX, s);
   }
 
+  // Mesa e cadeiras em escala do Polo (pernas curtas): assento a 0,30 m, mesa a 0,62 m. Sombras de contato reforçadas.
+  const SEAT = 0.30, TABLE = 0.62;
   function mesa(L, x, y, ppm) {
-    const dia = 0.72 * ppm, top = y - 0.75 * ppm;
-    let s = K.cast(L, x, y, dia * 0.3, 0.75 * ppm, { op: 0.9 }) + K.castBlob(L, x, y, dia * 0.5, ppm * 0.07, 0.75 * ppm) + K.contact(L, x, y + 2, dia * 0.7, ppm * 0.14);
-    for (const sg of [-1, 1]) { const cx = x + sg * 0.62 * ppm, cy = y - 0.06 * ppm; s += cadeira(L, cx, cy, ppm, sg); }   // cadeiras ao lado
-    s += K.rect(L, x - 0.035 * ppm, top, 0.07 * ppm, 0.75 * ppm, '#3f3b50', { shade: 'h' });
+    const dia = 0.72 * ppm, top = y - TABLE * ppm;
+    let s = K.cast(L, x, y, dia * 0.3, TABLE * ppm, { op: 0.9 }) + K.castBlob(L, x, y, dia * 0.55, ppm * 0.08, TABLE * ppm) + K.contact(L, x, y + 2, dia * 1.05, ppm * 0.22) + K.contact(L, x, y + 1, dia * 0.6, ppm * 0.14);
+    for (const sg of [-1, 1]) s += cadeira(L, x + sg * 0.66 * ppm, y - 0.06 * ppm, ppm);   // cadeiras ao lado
+    s += K.rect(L, x - 0.035 * ppm, top, 0.07 * ppm, TABLE * ppm, '#3f3b50', { shade: 'h' });
     s += K.ell(L, x, y - 0.02 * ppm, dia * 0.28, ppm * 0.05, '#3f3b50', { shade: 'v' });
     s += K.ell(L, x, top + ppm * 0.02, dia / 2, dia * 0.13, '#e8c9a0', { tex: 'Wood', texOp: 0.8 });
-    s += K.rect(L, x - dia / 2, top + dia * 0.13 - 3, dia, 10, '#c08a5c', { rx: 4, shade: 'v', edge: false, op: 0.0 });
     s += K.rect(L, x - 0.07 * ppm, top - 0.12 * ppm, 0.14 * ppm, 0.12 * ppm, '#f6ead6', { rx: 6 }) + `<ellipse cx="${f2(x)}" cy="${f2(top - 0.12 * ppm)}" rx="${f2(0.07 * ppm)}" ry="${f2(0.02 * ppm)}" fill="${L.c('#6a3a22')}"/>`;
     s += K.rect(L, x + 0.2 * ppm, top - 0.17 * ppm, 0.045 * ppm, 0.17 * ppm, '#f6ead6', { rx: 3 }) + K.circ(L, x + 0.222 * ppm, top - 0.2 * ppm, 0.07 * ppm, '#e0735a') + K.circ(L, x + 0.19 * ppm, top - 0.17 * ppm, 0.05 * ppm, '#f59a82');
     return s;
   }
-  function cadeira(L, x, y, ppm, sg) {                 // cadeira de bistrô de frente: encosto, assento e pernas
-    const w = 0.42 * ppm, seat = y - 0.45 * ppm;
-    let s = K.contact(L, x, y + 2, w * 1.2, ppm * 0.12);
-    for (const dx of [-0.42, 0.42]) s += K.rect(L, x + dx * w - 0.02 * ppm, seat, 0.04 * ppm, 0.45 * ppm, '#3f3b50', { shade: 'h', rx: 2 });
-    s += K.rect(L, x - w / 2, seat - 0.45 * ppm, w, 0.4 * ppm, '#c8604a', { rx: 0.1 * ppm, shade: 'v' });
-    s += K.rect(L, x - w / 2 - 3, seat - 0.05 * ppm, w + 6, 0.07 * ppm, '#b9703c', { rx: 5, tex: 'Wood' });
+  function cadeira(L, x, y, ppm) {                      // cadeira de bistrô de frente (larga o bastante para o Polo sentar: o encosto aparece dos dois lados)
+    const w = 0.74 * ppm, seat = y - SEAT * ppm;
+    let s = K.contact(L, x, y + 2, w * 1.35, ppm * 0.2) + K.contact(L, x, y + 1, w * 0.9, ppm * 0.12);
+    for (const dx of [-0.43, 0.43]) s += K.rect(L, x + dx * w - 0.025 * ppm, seat, 0.05 * ppm, SEAT * ppm, '#3f3b50', { shade: 'h', rx: 2 });
+    s += K.rect(L, x - w / 2, seat - 0.5 * ppm, w, 0.46 * ppm, '#c8604a', { rx: 0.12 * ppm, shade: 'v' });
+    s += K.rect(L, x - w / 2 + 0.07 * ppm, seat - 0.44 * ppm, w - 0.14 * ppm, 0.32 * ppm, '#d9735c', { rx: 0.09 * ppm, shade: false, edge: false, op: 0.6 });
+    s += K.rect(L, x - w / 2 - 3, seat - 0.06 * ppm, w + 6, 0.09 * ppm, '#b9703c', { rx: 6, tex: 'Wood' });
     return s;
   }
   function banco(L, x, y, ppm) {                        // banco alto do balcão
-    let s = K.contact(L, x, y + 2, 0.5 * ppm, ppm * 0.12) + K.cast(L, x, y, 0.08 * ppm, 0.7 * ppm, { op: 0.8 });
+    let s = K.contact(L, x, y + 2, 0.8 * ppm, ppm * 0.2) + K.contact(L, x, y + 1, 0.5 * ppm, ppm * 0.12) + K.cast(L, x, y, 0.08 * ppm, 0.7 * ppm, { op: 0.8 });
     s += K.rect(L, x - 0.025 * ppm, y - 0.68 * ppm, 0.05 * ppm, 0.68 * ppm, '#3f3b50', { shade: 'h' });
     s += K.rect(L, x - 0.22 * ppm, y - 0.05 * ppm, 0.44 * ppm, 0.04 * ppm, '#3f3b50', { rx: 2, shade: 'v' });
     s += K.ell(L, x, y - 0.68 * ppm, 0.24 * ppm, 0.06 * ppm, '#e0735a', { shade: 'v' });
@@ -101,7 +103,8 @@ CIDADE.cafe = (function () {
   function renderForeground(ctx, camX = 0, o = {}) {
     const L = CIDADE.light(ctx), actors = o.actors || '', ay = o.actorY != null ? o.actorY : vista.actorY;
     let s = CIDADE.defs(L);
-    s += `<rect x="${X0}" y="${WALL - 8}" width="${X1 - X0}" height="60" fill="url(#cgAO)"/>`;
+    s += `<rect x="${X0}" y="${WALL - 110}" width="${X1 - X0}" height="110" fill="url(#cgAOUp)"/>`;      // degradê de sombra no pé da parede
+    s += `<rect x="${X0}" y="${WALL - 4}" width="${X1 - X0}" height="100" fill="url(#cgAO)"/>`;
     s += K.floor(L, P, { y0: WALL, yMax: 1960, colW: 100, a: 0.05, colors: ['#f1e6d2', '#b5543f'], mode: 'check', seed: 9 });
     s += K.rect(L, X0, WALL - 2, X1 - X0, 14, '#f6ead6', { shade: 'v', edge: false });           // rodapé
     if (L.beam) { s += K.beam(L, 520, 1010, 220, 520, L.dusk ? -380 : -260, 1) + K.beam(L, 760, 1010, 150, 520, L.dusk ? -380 : -260, 0.8); }
@@ -110,7 +113,7 @@ CIDADE.cafe = (function () {
     for (const bx of [60, 190, 330, 440]) it.push({ y: 1130, svg: banco(L, bx, 1130, P.ppm(1130)) });
     it.push({ y: 1290, svg: mesa(L, 790, 1290, P.ppm(1290)) });
     it.push({ y: 1700, svg: mesa(L, 130, 1700, P.ppm(1700)) });
-    it.push({ y: 1940, svg: K.planta(L, 980, 1940, 560, { pal: 1, seed: 21 }) });
+    it.push({ y: 1940, svg: K.planta(L, 1000, 1945, 300, { pal: 1, seed: 21, n: 5, leaf: 0.8 }) });
     it.sort((a, b) => a.y - b.y);
     for (const e of it) if (e.y <= ay) s += e.svg;
     s += actors;
@@ -118,5 +121,8 @@ CIDADE.cafe = (function () {
     return CIDADE.fator(CIDADE.PARALAXE.acao, camX, s);
   }
 
-  return { P, vista, renderBackground, renderMidground, renderForeground };
+  // Polo sentado na cadeira esquerda da mesa da direita (pés em y=1292: a mesa e a cadeira já foram desenhadas atrás dele)
+  const MESA = { x: 790, y: 1290 }, ppmM = P.ppm(MESA.y);
+  const vistaSentado = { person: Object.assign(K.sentar(P, MESA.x - 0.66 * ppmM, 1292, (MESA.y - 0.06 * ppmM) - SEAT * ppmM), { expr: 'neutral' }), fg: { actorY: 1292 } };
+  return { P, vista, vistaSentado, renderBackground, renderMidground, renderForeground };
 })();
