@@ -107,7 +107,7 @@ export function construir({ scene, kit, L }) {
 
   // ------------------------------------------------------------------ a cidade atrás das árvores (na névoa)
   const fundo = new THREE.Group(); scene.add(fundo);
-  fila(kit, L, fundo, { n: 10, larg: [8, 14], alt: [14, 30], y0: 0, seed: 700, z: -55, x0: -70, prof: 14, acesas: 0.4, jitterZ: 6 });
-  fila(kit, L, fundo, { n: 8, larg: [10, 16], alt: [34, 62], y0: 0, seed: 800, z: -95, x0: -90, prof: 16, acesas: 0.3, jitterZ: 10 });
+  fila(kit, L, fundo, { n: 10, larg: [8, 14], alt: [14, 30], y0: 0, seed: 700, z: -55, x0: -70, prof: 14, acesas: 0.4, jitterZ: 6, corNaTextura: L.dia });
+  fila(kit, L, fundo, { n: 8, larg: [10, 16], alt: [34, 62], y0: 0, seed: 800, z: -95, x0: -90, prof: 16, acesas: 0.3, jitterZ: 10, corNaTextura: L.dia });
   return { luzes };
 }

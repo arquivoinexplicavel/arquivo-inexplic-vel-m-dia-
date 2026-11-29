@@ -1,0 +1,57 @@
+{
+  "nome": "Preview Escritorio 3D",
+  "cena": "escritorio",
+  "timeOfDay": "noite",
+  "fps": 30,
+  "duracao": 2,
+  "shots": [
+    {
+      "id": "preview_escritorio",
+      "t0": 0.0,
+      "t1": 2.0,
+      "descricao": "Câmera a 50 cm do piso, diagonal de 28° à esquerda: mesa com a luminária acesa (cone quente real), quadro de cortiça com fios vermelhos, arquivo metálico e a persiana riscando o piso",
+      "cameraStart": {
+        "orbita": {
+          "az": -22,
+          "dist": 3.3,
+          "y": 0.7
+        },
+        "fov": 64,
+        "roll": 3
+      },
+      "cameraEnd": {
+        "orbita": {
+          "az": -17,
+          "dist": 3.0,
+          "y": 0.8
+        },
+        "fov": 62,
+        "roll": 2
+      },
+      "lookAt": {
+        "start": [
+          -0.6,
+          1.1,
+          -0.4
+        ],
+        "end": [
+          -0.6,
+          1.15,
+          -0.4
+        ]
+      },
+      "ease": "out",
+      "shake": {
+        "amp": 0.0,
+        "decaimento": 0.2
+      },
+      "pose": {
+        "tipo": "heroi",
+        "leanMax": 12
+      },
+      "face": {
+        "expr": "happy"
+      }
+    }
+  ]
+}

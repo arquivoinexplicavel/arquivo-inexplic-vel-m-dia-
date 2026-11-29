@@ -310,3 +310,74 @@ export const metalTex = () => canvasTex(128, 128, (g, w, h) => {
 
 // roupa no varal / bandeirinhas (listras coloridas), multiplica
 export const listrasTex = (cores) => canvasTex(128, 64, (g, w, h) => { const n = cores.length; cores.forEach((c, i) => { g.fillStyle = c; g.fillRect(i * w / n, 0, w / n + 1, h); }); g.fillStyle = 'rgba(255,255,255,.12)'; g.fillRect(0, 0, w, 6); }, { repeat: true });
+
+// =====================================================================================================
+// Texturas do Pacote 2 (metrô, hospital, mercado, escritório, escola). Sem G dominante.
+// =====================================================================================================
+// placa/letreiro genérico: fundo + texto Fredoka + seta opcional ('esq' | 'dir')
+export const placaTex = (texto, { bg = '#2e3a78', fg = '#fff6e8', w = 512, h = 128, seta = null, borda = '#f0c46a', sub = null, size = 0 } = {}) => canvasTex(w, h, (g) => {
+  g.fillStyle = bg; g.fillRect(0, 0, w, h); g.strokeStyle = borda; g.lineWidth = Math.max(4, h / 22); g.strokeRect(h / 12, h / 12, w - h / 6, h - h / 6);
+  g.fillStyle = fg; g.textBaseline = 'middle'; g.textAlign = 'center';
+  const fs = size || (sub ? h * 0.42 : h * 0.5); g.font = `700 ${fs}px Fredoka, sans-serif`;
+  const off = seta ? h * 0.35 * (seta === 'esq' ? 1 : -1) : 0;
+  g.fillText(texto, w / 2 + off, sub ? h * 0.37 : h / 2 + 3);
+  if (sub) { g.font = `700 ${h * 0.24}px Fredoka, sans-serif`; g.fillStyle = borda; g.fillText(sub, w / 2 + off, h * 0.75); }
+  if (seta) { const x = seta === 'esq' ? h * 0.42 : w - h * 0.42, d = seta === 'esq' ? -1 : 1; g.fillStyle = borda; g.beginPath(); g.moveTo(x + d * h * 0.26, h / 2); g.lineTo(x - d * h * 0.1, h / 2 - h * 0.28); g.lineTo(x - d * h * 0.1, h / 2 - h * 0.1); g.lineTo(x - d * h * 0.3, h / 2 - h * 0.1); g.lineTo(x - d * h * 0.3, h / 2 + h * 0.1); g.lineTo(x - d * h * 0.1, h / 2 + h * 0.1); g.lineTo(x - d * h * 0.1, h / 2 + h * 0.28); g.fill(); }
+});
+
+// piso de plataforma / saguão: lajotas cinza-azuladas largas com rejunte
+export const pisoCinzaTex = () => canvasTex(512, 512, (g, w, h) => {
+  const r = mulberry(41); g.fillStyle = '#6a6478'; g.fillRect(0, 0, w, h); const n = 4, s = w / n;
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const v = 0.92 + r() * 0.14; g.fillStyle = `rgb(${cl(206 * v)},${cl(200 * v)},${cl(214 * v)})`; g.fillRect(i * s + 3, j * s + 3, s - 6, s - 6);
+    for (let k = 0; k < 14; k++) { g.fillStyle = `rgba(${r() < .5 ? '255,255,255' : '70,60,90'},${0.05 + r() * 0.07})`; g.beginPath(); g.ellipse(i * s + 10 + r() * (s - 20), j * s + 10 + r() * (s - 20), 4 + r() * 12, 3 + r() * 8, r() * 3, 0, 7); g.fill(); } }
+}, { repeat: true });
+
+// brita / leito dos trilhos
+export const britaTex = () => canvasTex(256, 256, (g, w, h) => {
+  const r = mulberry(52); g.fillStyle = '#4a4254'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 1400; i++) { const v = 70 + r() * 110 | 0; g.fillStyle = `rgba(${v + 14},${v},${v + 18},${0.4 + r() * 0.5})`; g.beginPath(); g.ellipse(r() * w, r() * h, 1.5 + r() * 4, 1 + r() * 3, r() * 3, 0, 7); g.fill(); }
+}, { repeat: true });
+
+// linóleo de hospital/escola: salpicado claro (cor-base multiplicada pelo material)
+export const linoleoTex = (c = '#e9e1da') => canvasTex(256, 256, (g, w, h) => {
+  const r = mulberry(23); g.fillStyle = c; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 1500; i++) { g.fillStyle = `rgba(${r() < .5 ? '255,255,255' : '120,100,110'},${0.05 + r() * 0.09})`; g.fillRect(r() * w, r() * h, 1 + r() * 4, 1 + r() * 3); }
+  g.strokeStyle = 'rgba(90,70,90,0.28)'; g.lineWidth = 2; g.strokeRect(1, 1, w - 2, h - 2);
+}, { repeat: true });
+
+// cortiça (quadro de pistas)
+export const corticaTex = () => canvasTex(512, 320, (g, w, h) => {
+  const r = mulberry(35); g.fillStyle = '#c89560'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 2600; i++) { const v = r(); g.fillStyle = v < 0.5 ? `rgba(120,76,44,${0.12 + r() * 0.2})` : `rgba(240,200,150,${0.1 + r() * 0.2})`; g.beginPath(); g.ellipse(r() * w, r() * h, 1 + r() * 4, 1 + r() * 3, r() * 3, 0, 7); g.fill(); }
+}, { repeat: false });
+
+// tela de monitor cardíaco: traçado ÂMBAR, números VERMELHOS (nunca verde), fundo quase preto
+export const monitorTex = () => canvasTex(256, 160, (g, w, h) => {
+  g.fillStyle = '#140a10'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(255,176,32,0.12)'; g.lineWidth = 1;
+  for (let x = 0; x < w; x += 16) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); } for (let y = 0; y < h; y += 16) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+  const trace = (y0, amp, col, lw) => { g.strokeStyle = col; g.lineWidth = lw; g.lineJoin = 'round'; g.beginPath(); for (let x = 0; x < 170; x++) { const ph = (x % 42) / 42; let y = 0; if (ph > 0.12 && ph < 0.2) y = -amp * 0.18 * Math.sin((ph - 0.12) / 0.08 * Math.PI); else if (ph > 0.3 && ph < 0.34) y = amp * 0.22; else if (ph >= 0.34 && ph < 0.4) y = -amp * Math.sin((ph - 0.34) / 0.06 * Math.PI) * 1.0; else if (ph >= 0.4 && ph < 0.44) y = amp * 0.35 * Math.sin((ph - 0.4) / 0.04 * Math.PI); else if (ph > 0.55 && ph < 0.7) y = -amp * 0.28 * Math.sin((ph - 0.55) / 0.15 * Math.PI); x ? g.lineTo(x, y0 + y) : g.moveTo(x, y0 + y); } g.stroke(); };
+  trace(44, 30, '#ffb020', 3); trace(104, 18, '#ff6a4a', 2.5);
+  g.fillStyle = '#ffb020'; g.font = '700 14px Fredoka, sans-serif'; g.textAlign = 'left'; g.fillText('ECG', 6, 14); g.fillStyle = '#ff6a4a'; g.fillText('SpO2', 6, 78);
+  g.fillStyle = '#ff4a3a'; g.font = '700 46px Fredoka, sans-serif'; g.textAlign = 'right'; g.fillText('72', w - 8, 52); g.font = '700 13px Fredoka, sans-serif'; g.fillText('bpm', w - 8, 70);
+  g.fillStyle = '#ffb020'; g.font = '700 38px Fredoka, sans-serif'; g.fillText('97', w - 8, 118); g.font = '700 12px Fredoka, sans-serif'; g.fillText('%', w - 8, 134);
+}, { aniso: 4 });
+
+// quadro-negro de sala de aula (ARDÓSIA AZUL-MARINHO, giz branco/amarelo/coral — nunca verde)
+export const quadroNegroTex = () => canvasTex(1024, 360, (g, w, h) => {
+  const r = mulberry(76); g.fillStyle = '#232a44'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 700; i++) { g.fillStyle = `rgba(255,255,255,${r() * 0.045})`; g.fillRect(r() * w, r() * h, 3 + r() * 60, 1 + r() * 4); }
+  g.fillStyle = 'rgba(255,255,255,.05)'; g.beginPath(); g.ellipse(300, 170, 220, 90, 0.2, 0, 7); g.fill(); g.beginPath(); g.ellipse(760, 240, 190, 70, -0.1, 0, 7); g.fill();     // rastros de apagador
+  g.textAlign = 'left'; g.fillStyle = '#f6ecdc'; g.font = '700 74px Fredoka, sans-serif'; g.fillText('AULA DE HOJE', 60, 100);
+  g.fillStyle = '#f0c46a'; g.font = '700 60px Fredoka, sans-serif'; g.fillText('12 + 8 = 20', 60, 190); g.fillStyle = '#f6ecdc'; g.fillText('7 x 6 = 42', 60, 270);
+  g.strokeStyle = '#e8785a'; g.lineWidth = 7; g.lineJoin = 'round'; const hx = 790, hy = 250; g.beginPath(); g.moveTo(hx - 90, hy); g.lineTo(hx - 90, hy - 90); g.lineTo(hx, hy - 160); g.lineTo(hx + 90, hy - 90); g.lineTo(hx + 90, hy); g.closePath(); g.stroke();
+  g.strokeRect(hx - 22, hy - 70, 44, 70); g.strokeRect(hx + 36, hy - 75, 36, 34); g.fillStyle = '#e8785a'; g.font = '700 38px Fredoka, sans-serif'; g.textAlign = 'center'; g.fillText('CASA', hx, hy + 50);
+});
+
+// capa de livro / pasta de arquivo / foto de mural (retângulo colorido com detalhe), multiplica
+export const papelTex = (cor = '#f6ecdc') => canvasTex(64, 64, (g, w, h) => { g.fillStyle = cor; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(40,30,50,.35)'; for (let y = 12; y < h - 8; y += 9) g.fillRect(8, y, w - 16 - ((y * 7) % 18), 2.5); });
+
+// mural de fotos do mural de pistas: "foto" escura com silhueta
+export const fotoTex = (seed = 1) => canvasTex(64, 80, (g, w, h) => {
+  const r = mulberry(seed * 11); g.fillStyle = '#f6ecdc'; g.fillRect(0, 0, w, h); g.fillStyle = ['#3a3050', '#6a3a48', '#2e3a60', '#7a5a48'][seed % 4]; g.fillRect(5, 5, w - 10, h - 22);
+  g.fillStyle = 'rgba(255,255,255,.35)'; g.beginPath(); g.arc(w / 2, 26 + r() * 6, 11, 0, 7); g.fill(); g.beginPath(); g.ellipse(w / 2, 52, 18, 14, 0, 0, 7); g.fill();
+});

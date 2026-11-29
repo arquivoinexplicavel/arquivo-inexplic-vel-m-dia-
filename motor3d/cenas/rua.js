@@ -189,8 +189,9 @@ export function construir({ scene, kit, L }) {
   const paleta = ['#d8a090', '#b8788a', '#c89a6a', '#9a7aa8', '#e0b090', '#a86a7a', '#8a8ac0', '#d0a8a0', '#c0805a'];
   function filler(x0, x1, h, cor, seed, z0 = ZF, zb = -14, cols = 0, acesas = 0.35, base = true) {
     const w = x1 - x0, nc = cols || Math.max(2, Math.round(w / 1.8)), nr = Math.max(2, Math.round((h - 3.4) / 2.6));
-    const { map, emissiveMap } = TX.fachadaTex(seed, { cols: nc, rows: nr, parede: '#f2e8ec', acesas: acesas * L.janelas, vidro: L.vidro, brilho: L.vidroBrilho });
-    const front = new THREE.MeshToonMaterial({ color: cor, gradientMap: grad, map, emissive: 0xffffff, emissiveMap, emissiveIntensity: 1 });
+    const { map, emissiveMap } = TX.fachadaTex(seed, { cols: nc, rows: nr, parede: L.dia ? cor : '#f2e8ec', acesas: acesas * L.janelas, vidro: L.vidro, brilho: L.vidroBrilho });
+    const front = new THREE.MeshToonMaterial({ color: L.dia ? '#ffffff' : cor, gradientMap: grad, map,   // de dia a cor vai para a parede da textura: vidro azul x prédio ocre dava oliva (verde)
+      emissive: 0xffffff, emissiveMap, emissiveIntensity: 1 });
     const side = wallTex(cor), top = T('#4a3a58');
     // andares: textura de janelas ocupa só a parte de cima; térreo = loja fechada
     B(mundo, x0, x1, 3.4 + FY, h, zb, z0, [side, side, top, top, front, side]);
@@ -208,8 +209,8 @@ export function construir({ scene, kit, L }) {
   // skyline distante (vira silhueta na névoa)
   for (let k = 0; k < 18; k++) {
     const w = 6 + R() * 8, xx = -80 + k * 9 + R() * 4, h = 16 + R() * 26, zz = -26 - R() * 24;
-    const { map, emissiveMap } = TX.fachadaTex(300 + k, { cols: Math.round(w / 1.6), rows: Math.round(h / 2.6), parede: '#d8cce4', acesas: 0.28 * L.janelas, vidro: L.vidro, brilho: L.vidroBrilho });
-    const fm = new THREE.MeshToonMaterial({ color: paleta[(k * 5) % paleta.length], gradientMap: grad, map, emissive: 0xffffff, emissiveMap, emissiveIntensity: 1 }), sm = T('#6a5a8a');
+    const { map, emissiveMap } = TX.fachadaTex(300 + k, { cols: Math.round(w / 1.6), rows: Math.round(h / 2.6), parede: L.dia ? paleta[(k * 5) % paleta.length] : '#d8cce4', acesas: 0.28 * L.janelas, vidro: L.vidro, brilho: L.vidroBrilho });
+    const fm = new THREE.MeshToonMaterial({ color: L.dia ? '#ffffff' : paleta[(k * 5) % paleta.length], gradientMap: grad, map, emissive: 0xffffff, emissiveMap, emissiveIntensity: 1 }), sm = T('#6a5a8a');
     B(mundo, xx, xx + w, 0, h, zz - 14, zz, [sm, sm, sm, sm, fm, sm], { cast: false, recv: false });
   }
 

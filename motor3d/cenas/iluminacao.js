@@ -8,7 +8,8 @@ export const HORAS = ['dia', 'entardecer', 'noite'];
 
 export const PRESETS = {
   dia: {
-    ceu: { top: '#2a6fd0', mid: '#5aa4ea', hor: '#c4e2f6' },
+    // azul um pouco mais ultramarino (G-R <= 54): misturado por antialiasing com ocre/amarelo não vira G dominante (cinza-oliva de 1 px)
+    ceu: { top: '#3668d4', mid: '#6aa0ec', hor: '#c4e2f6' },
     nuvens: { cobertura: 0.46, luz: '#ffffff', sombra: '#b4c8e6' },
     sol: { cor: '#fff0d8', int: 2.5, brilho: 0.55, disco: 1, dir: [-0.38, 0.78, 0.5], sombra: true },
     hemi: { ceu: '#dcecff', chao: '#dcb490', int: 1.15 },

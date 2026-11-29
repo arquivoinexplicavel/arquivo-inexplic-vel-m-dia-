@@ -4,7 +4,7 @@
 # Uso: bash motor3d/tools/validar_cenas.sh [pasta_saida=/tmp/validar_cenas] [cenas...]   (W=540 por padrão: rápido)
 set -u
 OUT="${1:-/tmp/validar_cenas}"; shift || true
-CENAS=("$@"); [ ${#CENAS[@]} -eq 0 ] && CENAS=(rua apartamento cafe praca beco)
+CENAS=("$@"); [ ${#CENAS[@]} -eq 0 ] && CENAS=(rua apartamento cafe praca beco metro hospital mercado escritorio escola)   # os 10 locais = 30 combinações
 cd "$(dirname "$0")/../.."; mkdir -p "$OUT"; ruim=0
 for n in "${CENAS[@]}"; do for h in dia entardecer noite; do
   TESTE=previews/$n CENA=$n HORA=$h W="${W:-540}" node motor3d/tools/render3d.js "$OUT/${n}_$h" 0,27,55 >/dev/null 2>"$OUT/${n}_$h.log"; rc=$?
