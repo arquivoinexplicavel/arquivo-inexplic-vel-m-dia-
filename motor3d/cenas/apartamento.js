@@ -142,10 +142,11 @@ export function construir({ scene, kit, L }) {
 
   // ------------------------------------------------------------------ porta (parede esquerda) com almofadas, guarnição e maçaneta
   const pm = T('#a86848', { map: TX.madeiraTex() }), pm2 = T('#8a5238');
-  B(g, X0 + 0.03, X0 + 0.09, 0, DH, DZ0 + 0.02, DZ1 - 0.02, pm);
-  for (const [za, zb, ya, yb] of [[0.1, 0.4, 1.15, 2.0], [0.55, 0.85, 1.15, 2.0], [0.1, 0.4, 0.15, 1.0], [0.55, 0.85, 0.15, 1.0]]) B(g, X0 + 0.09, X0 + 0.115, ya, yb, DZ0 + 0.02 + za, DZ0 + 0.02 + zb, pm2, { cast: false });
+  const porta = new THREE.Group(); g.add(porta); scene.userData.porta = { grupo: porta, pivo: [X0 + 0.06, DZ0 + 0.02] };   // folha + almofadas + maçaneta: o Ep. 4 pode abrir a porta (gira em torno da dobradiça); fechada = render idêntico
+  B(porta, X0 + 0.03, X0 + 0.09, 0, DH, DZ0 + 0.02, DZ1 - 0.02, pm);
+  for (const [za, zb, ya, yb] of [[0.1, 0.4, 1.15, 2.0], [0.55, 0.85, 1.15, 2.0], [0.1, 0.4, 0.15, 1.0], [0.55, 0.85, 0.15, 1.0]]) B(porta, X0 + 0.09, X0 + 0.115, ya, yb, DZ0 + 0.02 + za, DZ0 + 0.02 + zb, pm2, { cast: false });
   for (const [a, b] of [[DZ0 - 0.09, DZ0], [DZ1, DZ1 + 0.09]]) B(g, X0, X0 + 0.035, 0, DH + 0.09, a, b, branco, { cast: false }); B(g, X0, X0 + 0.035, DH, DH + 0.09, DZ0 - 0.09, DZ1 + 0.09, branco, { cast: false });
-  esf(g, 0.035, T('#d8a84a'), X0 + 0.15, 1.02, DZ1 - 0.1); B(g, X0 + 0.11, X0 + 0.15, 1.0, 1.04, DZ1 - 0.1, DZ1 - 0.28, T('#d8a84a'), { cast: false });
+  esf(porta, 0.035, T('#d8a84a'), X0 + 0.15, 1.02, DZ1 - 0.1); B(porta, X0 + 0.11, X0 + 0.15, 1.0, 1.04, DZ1 - 0.1, DZ1 - 0.28, T('#d8a84a'), { cast: false });
   // capacho
   B(g, X0 + 0.04, X0 + 0.72, 0.003, 0.02, DZ0 + 0.1, DZ1 - 0.1, T('#b8486a'), { cast: false });
 

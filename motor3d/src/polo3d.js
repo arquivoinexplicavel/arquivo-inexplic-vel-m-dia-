@@ -33,6 +33,8 @@ export class Polo3D {
 
   async init(opts = {}) {
     this.box = opts.box || BOX; this.px = opts.px || PX;
+    this.id = opts.id || 'polo';                                                   // personagem do CAST2 (Ep. 4: 'pai')
+    this.defaults = opts.defaults || { hat: 'fedora', pocketNote: true };          // padrão do Polo; outros personagens passam os seus
     _cache = _cache || { defs: await carregarPadroes(), font: await _fontB64() };
     this.defs = _cache.defs; this.font = _cache.font;
     this.canvas = document.createElement('canvas');
@@ -69,7 +71,7 @@ export class Polo3D {
 
   // Desenha uma pose do Polo (opções do person()) na textura. Assíncrono: o decode do SVG é assíncrono.
   async desenhar(d, extra = '') {
-    const body = person('polo', Object.assign({ hat: 'fedora', pocketNote: true, shadow: false, x: 0, y: 0, s: 1 }, d));
+    const body = person(this.id, Object.assign({ shadow: false, x: 0, y: 0, s: 1 }, this.defaults, d));
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${this.box.w * this.px}" height="${this.box.h * this.px}" viewBox="${this.box.x0} ${this.box.y0} ${this.box.w} ${this.box.h}">` +
       `<defs><style>@font-face{font-family:'Fredoka';font-weight:700;src:url(data:font/woff2;base64,${this.font}) format('woff2')}</style>${this.defs}</defs>${body}${extra}</svg>`;
     const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
