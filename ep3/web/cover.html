@@ -1,20 +1,39 @@
 <!doctype html><html><head><meta charset="utf-8">
-<style>@font-face{font-family:'Fredoka';font-weight:700;src:url(fonts/fredoka-latin-700-normal.woff2)}html,body{margin:0;background:#000}#stage{width:1080px;height:1920px;overflow:hidden}</style></head><body><div id="stage"></div>
-<script src="lib.js"></script><script src="words.js"></script><script src="characters_v1.js"></script><script src="characters.js"></script><script src="characters2.js"></script><script src="environments.js"></script>
+<style>@font-face{font-family:'Fredoka';font-weight:700;src:url(fonts/fredoka-latin-700-normal.woff2) format('woff2')}html,body{margin:0;background:#000}#stage{width:1080px;height:1920px;overflow:hidden}</style></head><body><div id="stage"></div>
+<script src="lib.js"></script>
+<script src="words.js"></script>
+<script src="characters_v1.js"></script>
+<script src="characters.js"></script>
+<script src="characters2.js"></script>
+<script src="environments.js"></script>
 <script src="city.js"></script>
-<script src="city2.js"></script><script src="scenes.js"></script><script src="shots.js"></script><script src="main.js"></script>
+<script src="city2.js"></script>
+<script src="cidade/lighting.js"></script>
+<script src="cidade/kit.js"></script>
+<script src="cidade/rua.js"></script>
+<script src="cidade/praca.js"></script>
+<script src="cidade/cafe.js"></script>
+<script src="cidade/apartamento.js"></script>
+<script src="cidade/beco.js"></script>
+<script src="cidade/hospital.js"></script>
+<script src="cidade/escola.js"></script>
+<script src="cidade/metro.js"></script>
+<script src="cidade/escritorio.js"></script>
+<script src="cidade/mercado.js"></script>
+<script src="cidade/index.js"></script>
+<script src="scenes.js"></script>
+<script src="ep3_fx.js"></script>
+<script src="shots.js"></script>
+<script src="main.js"></script>
 <script>
+// Capa do ep. 3: Polo tenso no mercado, esfera saindo rumo ao caixa, contador MEMÓRIAS visível. Título no topo, rosto livre.
 window.renderCover = () => {
-  const T = 3, t = 1;
-  const cam = frameG(700, 905, 1.62, 1600);
-  const polo = person('polo', { x: 680, y: 905, s: 0.68, t: 0.4, face: 0.25, expr: 'smug', wink: true, hat: 'fedora', armR: 95, bendR: 10, holdR: noteNamed('?', 1, { s: 0.5 }) });
-  const man = person('terno', { x: 905, y: 905, s: 0.62, t: 0.4, face: -0.4, lx: -1, expr: 'smug', fade: 0.6 });
-  const layers = nightSet(T, t, man + lampLight(760, 940, 1.0) + polo);
+  const T = 1.0, z = 1.55, cam = CAM(500, 1400, z, 1230);
+  const actors = mercadoActors(T, { expr: 'worried', armR: 62, handR: 'open' });
+  const layers = [...sc('mercado', 'entardecer', T, actors, { actorY: 1560 }), fx(orbFlight(T, -0.2, 1.9, { x: 520, y: 1120 }, { x: 1000, y: 1000 }, { r: 40, arc: -60 }))];
   let body = ''; for (const L of layers) body += `<g transform="${layerT(cam, L.d)}">${L.svg}</g>`;
-  body += `<rect width="1080" height="1920" fill="#3a4a8a" opacity="0.22" style="mix-blend-mode:multiply"/>`;
-  const title = (txt, y, size, fill) => `<text x="540" y="${y}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${size}" fill="${fill}" stroke="#211c26" stroke-width="22" stroke-linejoin="round" paint-order="stroke">${txt}</text>`;
-  const head = `<g transform="rotate(-4 540 560)">${title('QUEM DEVOLVE', 470, 100, '#ffffff')}${title('A NOTA VIRA', 575, 100, '#ffffff')}${title('O COBRADOR!', 700, 128, '#ffd23f')}</g>`;
-  const part = `<g transform="translate(820 340) rotate(8)"><rect x="-150" y="-50" width="300" height="100" rx="24" fill="#ff7a45" stroke="#211c26" stroke-width="10"/><text x="0" y="22" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="64" fill="#fff">PARTE 2</text></g>`;
-  document.getElementById('stage').innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}${body}<rect width="1080" height="1920" fill="url(#gGlow)"/><rect width="1080" height="1920" fill="url(#gVig)"/><image href="paper.png" width="1080" height="1920" opacity="0.5" style="mix-blend-mode:multiply"/>${head}${part}${badge()}</svg>`;
+  const line = (txt, y, size, fill) => `<text x="540" y="${y}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${size}" fill="${fill}" stroke="#2a1608" stroke-width="${size * 0.22}" stroke-linejoin="round" paint-order="stroke">${txt}</text>`;
+  const head = `<g transform="rotate(-3 540 470)">${line('A CIDADE ONDE', 360, 92, '#ffffff')}${line('TUDO SE PAGA', 460, 92, '#ffffff')}${line('COM MEMÓRIAS', 590, 124, '#ffc14a')}</g>`;
+  document.getElementById('stage').innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}${ORB_DEFS}${body}${orb(790, 1010, 44, { t: 1 })}<circle cx="735" cy="1025" r="20" fill="#ffc14a" opacity=".35"/><circle cx="690" cy="1040" r="13" fill="#ffc14a" opacity=".22"/><rect width="1080" height="1920" fill="url(#gGlow)"/><rect width="1080" height="1920" fill="url(#gVig)"/><image href="paper.png" width="1080" height="1920" opacity="0.5" style="mix-blend-mode:multiply"/>${head}${counterPill(T, 760, 214)}${badge()}</svg>`;
 };
 </script></body></html>

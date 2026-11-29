@@ -63,11 +63,11 @@ SHOTS.push(
   } },
   { t0: 14.7, draw(t, T) {                                                      // plano fechado: gente atrás segura esferas perto do peito
     const px = 330 + 150 * t, off = -90 * (1 - E.out(clamp(t / 1.0)));
-    const ids = ['viz3', 'moca', 'viz1', 'senhora'], bk = ids.map((id, i) => { const x = px + 620 - i * 330 - 120 * t; return person(id, { x, y: 1135, s: 0.56, t: T + i, face: -1, side: true, walk: T * 6.5 + i, expr: 'neutral' }) + orb(x - 22, 1135 - 150 * 0.56, 14, { t: T, ph: i }); });
+    const ids = ['viz3', 'moca', 'viz1', 'senhora'], bk = ids.map((id, i) => { const x = px + [620, 480, -220, -400][i] - 120 * t; return person(id, { x, y: 1135, s: 0.56, t: T + i, face: -1, side: true, walk: T * 6.5 + i, expr: 'neutral' }) + orb(x - 22, 1135 - 150 * 0.56, 14, { t: T, ph: i }); });
     return { cam: ruaCam(px, 2.1, off, 1060), layers: [...scr('dia', T, bk.join('') + ruaPolo(T, px, { expr: 'neutral' })), fx('')] };
   } },
   { t0: 17.0, draw(t, T) {                                                      // Polo de frente olha sério; pessoas passam atrás com as esferas
-    const ids = ['viz2', 'mulher', 'npc5', 'moca'], bk = ids.map((id, i) => { const x = 1300 - ((t * 190 + i * 340) % 1500); return person(id, { x, y: 1140, s: 0.56, t: T + i, face: -1, side: true, walk: T * 6.5 + i, expr: 'neutral' }) + orb(x - 22, 1140 - 150 * 0.56, 14, { t: T, ph: i }); });
+    const ids = ['viz2', 'mulher', 'npc5', 'moca'], bk = ids.map((id, i) => { const x = [820, 980, 280, 120][i] - 60 * t; return person(id, { x, y: 1140, s: 0.56, t: T + i, face: -1, side: true, walk: T * 6.5 + i, expr: 'neutral' }) + orb(x - 22, 1140 - 150 * 0.56, 14, { t: T, ph: i }); });
     return { cam: CAM(540, 1040, 2.6 + 0.2 * t / 2.3, 1000), layers: scr('dia', T, bk.join('') + person('polo', POLO({ x: 540, y: RUA_Y, s: CIDADE.poloEscala('rua', RUA_Y), t: T, face: 0, expr: 'neutral' }))) };
   } },
 );
