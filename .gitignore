@@ -66,3 +66,5 @@ ep_contador/work/transcribe*.log
 ep_contador/frames_old_v1/
 ep_contador/frames_old_v2/
 ep_contador/frames_old_v2_ref/
+ep_contador/work/rev/
+ep_contador/work/*.jpg
