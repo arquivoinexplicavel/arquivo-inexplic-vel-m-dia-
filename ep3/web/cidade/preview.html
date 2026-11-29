@@ -1,0 +1,42 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Fredoka';font-weight:700;src:url(../fonts/fredoka-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Fredoka';font-weight:600;src:url(../fonts/fredoka-latin-600-normal.woff2) format('woff2')}
+html,body{margin:0;padding:0;background:#000;overflow:hidden}#stage{width:1080px;height:1920px;position:relative;overflow:hidden}svg{display:block}
+</style></head><body><div id="stage"></div>
+<script src="../lib.js"></script>
+<script src="../characters_v1.js"></script>
+<script src="../characters.js"></script>
+<script src="../characters2.js"></script>
+<script src="lighting.js"></script>
+<script src="kit.js"></script>
+<script src="rua.js"></script>
+<script src="praca.js"></script>
+<script src="cafe.js"></script>
+<script src="apartamento.js"></script>
+<script src="beco.js"></script>
+<script src="hospital.js"></script>
+<script src="escola.js"></script>
+<script src="metro.js"></script>
+<script src="escritorio.js"></script>
+<script src="mercado.js"></script>
+<script src="index.js"></script>
+<script>
+// ?local=rua&tod=dia&camX=0&polo=1  → window.desenhar() monta o quadro 9:16 (o Polo entra só para conferir escala e recorte)
+const q = new URLSearchParams(location.search);
+window.desenhar = function (local, tod, camX = 0, polo = true, t = 0, variante = '') {
+  const m = CIDADE[local], v = m.vista, ctx = { timeOfDay: tod, t };
+  const vs = variante === 'sentado' && m.vistaSentado;            // Polo sentado (sofá do apartamento, cadeira do café)
+  let actors = '', fg = { actorY: v.actorY };
+  if (polo) {
+    const o = vs ? vs.person : Object.assign({ x: v.actorX, y: v.actorY, s: m.P.poloS(v.actorY) }, v.pose);
+    actors = person('polo', Object.assign({ hat: 'fedora', pocketNote: true, t }, o));
+    fg = Object.assign({ actors, actorY: o.y, actorX: o.x }, vs ? vs.fg : {});
+  }
+  document.getElementById('stage').innerHTML =
+    `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920"><rect width="1080" height="1920" fill="#000"/>${CIDADE.render(local, ctx, camX, fg)}</svg>`;
+};
+if (q.get('local')) window.desenhar(q.get('local'), q.get('tod') || 'dia', +(q.get('camX') || 0), q.get('polo') !== '0', 0, q.get('variante') || '');
+</script>
+</body></html>

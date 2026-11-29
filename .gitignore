@@ -51,3 +51,12 @@ ep_santaclara/audio/*.wav
 !ep_santaclara/audio/sfx_stem.wav
 ep_santaclara/*_v1_antigo/
 ep_santaclara/work/preview*/
+ep3/frames/
+ep3/frames_ref/
+ep3/frames_body/
+ep3/frames_ovl/
+ep3/renders/
+ep3/work/preview/
+ep3/audio/*.wav
+!ep3/audio/sfx_stem.wav
+ep3/work/*/
