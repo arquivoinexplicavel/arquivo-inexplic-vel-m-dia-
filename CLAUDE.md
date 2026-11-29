@@ -23,6 +23,10 @@ Repositório de produção das animações verticais (TikTok/Reels/Shorts) do ca
 bash padrao/novo_episodio.sh N nome_curto caminho/narracao.wav
 ```
 
+## CIDADE DO POLO (decisão do usuário em 29/11/2026)
+
+Biblioteca de cenários 2.5D em `padrao/web/cidade/` (guia: `padrao/web/cidade/LEIAME.md`). **Substitui a cidade v3 do ep. 3 em diante**; o ep. 2 **não** é re-renderizado. Regras: **sem contorno preto grosso nos cenários** (contorno = cor 15% mais escura; o traço preto é só do Polo), 3 camadas de paralaxe (20/60/100%), `timeOfDay` `'dia' | 'entardecer' | 'noite'` (noite azul-escuro + luz quente de poste/janela/abajur, nunca overlay cinza), sombra de contato em tudo que toca o chão e **zero verde** (folhagem ocre/coral/vinho). Locais: `rua`, `praca`, `cafe`, `apartamento`, `beco`. Previews em `padrao/previews_cidade/`, **aguardando aprovação do usuário** antes de expandir a cidade.
+
 ## Estado atual
 
 | Episódio | Pasta | Status |
