@@ -51,3 +51,8 @@ ep_santaclara/audio/*.wav
 !ep_santaclara/audio/sfx_stem.wav
 ep_santaclara/*_v1_antigo/
 ep_santaclara/work/preview*/
+
+# motor3d (protótipo Three.js): quadros intermediários não vão para o git
+motor3d/frames/
+motor3d/work/
+motor3d/frames_rc/

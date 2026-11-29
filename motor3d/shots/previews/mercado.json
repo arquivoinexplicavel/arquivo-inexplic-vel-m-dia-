@@ -1,0 +1,57 @@
+{
+  "nome": "Preview Mercado 3D — contra-plongée diagonal entre gôndolas, geladeiras ao fundo",
+  "cena": "mercado",
+  "timeOfDay": "entardecer",
+  "fps": 30,
+  "duracao": 2,
+  "shots": [
+    {
+      "id": "preview_mercado",
+      "t0": 0.0,
+      "t1": 2.0,
+      "descricao": "Câmera a 45 cm do piso, diagonal de 22° à esquerda: corredor central largo, gôndolas com produtos coloridos, placas de setor no teto e as geladeiras iluminadas ao fundo; sol baixo entra pelas janelas altas",
+      "cameraStart": {
+        "orbita": {
+          "az": -20,
+          "dist": 5.2,
+          "y": 0.75
+        },
+        "fov": 58,
+        "roll": 3
+      },
+      "cameraEnd": {
+        "orbita": {
+          "az": -15,
+          "dist": 4.8,
+          "y": 0.85
+        },
+        "fov": 56,
+        "roll": 2
+      },
+      "lookAt": {
+        "start": [
+          0.0,
+          1.0,
+          0.3
+        ],
+        "end": [
+          0.0,
+          1.05,
+          0.3
+        ]
+      },
+      "ease": "out",
+      "shake": {
+        "amp": 0.0,
+        "decaimento": 0.2
+      },
+      "pose": {
+        "tipo": "heroi",
+        "leanMax": 12
+      },
+      "face": {
+        "expr": "happy"
+      }
+    }
+  ]
+}

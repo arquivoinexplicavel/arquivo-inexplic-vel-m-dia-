@@ -1,0 +1,57 @@
+{
+  "nome": "Preview Metrô 3D — contra-plongée diagonal, plataforma em fuga até a boca do túnel com o farol",
+  "cena": "metro",
+  "timeOfDay": "noite",
+  "fps": 30,
+  "duracao": 2,
+  "shots": [
+    {
+      "id": "preview_metro",
+      "t0": 0.0,
+      "t1": 2.0,
+      "descricao": "Câmera a 25 cm do piso, diagonal de 18° à esquerda, olhando para cima: faixa amarela em relevo, colunas e fluorescentes em fuga; ao fundo a boca do túnel com o farol do trem",
+      "cameraStart": {
+        "orbita": {
+          "az": -20,
+          "dist": 3.6,
+          "y": 0.4
+        },
+        "fov": 66,
+        "roll": 3
+      },
+      "cameraEnd": {
+        "orbita": {
+          "az": -16,
+          "dist": 3.3,
+          "y": 0.45
+        },
+        "fov": 64,
+        "roll": 2
+      },
+      "lookAt": {
+        "start": [
+          -0.4,
+          1.05,
+          0.0
+        ],
+        "end": [
+          -0.4,
+          1.1,
+          0.0
+        ]
+      },
+      "ease": "out",
+      "shake": {
+        "amp": 0.0,
+        "decaimento": 0.2
+      },
+      "pose": {
+        "tipo": "heroi",
+        "leanMax": 12
+      },
+      "face": {
+        "expr": "happy"
+      }
+    }
+  ]
+}

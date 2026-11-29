@@ -1,0 +1,57 @@
+{
+  "nome": "Preview Apartamento 3D — diagonal baixa para a janela, abajur e sofá",
+  "cena": "apartamento",
+  "timeOfDay": "noite",
+  "fps": 30,
+  "duracao": 2,
+  "shots": [
+    {
+      "id": "preview_apartamento",
+      "t0": 0.0,
+      "t1": 2.0,
+      "descricao": "Câmera a 40 cm do piso, diagonal de 38° à esquerda: janela com a cidade, abajur aceso, sofá e quadros em perspectiva atrás do Polo",
+      "cameraStart": {
+        "orbita": {
+          "az": -38,
+          "dist": 3.5,
+          "y": 0.45
+        },
+        "fov": 64,
+        "roll": 3
+      },
+      "cameraEnd": {
+        "orbita": {
+          "az": -32,
+          "dist": 3.2,
+          "y": 0.55
+        },
+        "fov": 62,
+        "roll": 2
+      },
+      "lookAt": {
+        "start": [
+          0.2,
+          0.95,
+          0.0
+        ],
+        "end": [
+          0.2,
+          1.0,
+          0.0
+        ]
+      },
+      "ease": "out",
+      "shake": {
+        "amp": 0.0,
+        "decaimento": 0.2
+      },
+      "pose": {
+        "tipo": "heroi",
+        "leanMax": 12
+      },
+      "face": {
+        "expr": "happy"
+      }
+    }
+  ]
+}

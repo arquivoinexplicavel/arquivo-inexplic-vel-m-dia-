@@ -1,0 +1,57 @@
+{
+  "nome": "Preview Praça 3D — contra-plongée diagonal sob as copas, coreto ao fundo",
+  "cena": "praca",
+  "timeOfDay": "entardecer",
+  "fps": 30,
+  "duracao": 2,
+  "shots": [
+    {
+      "id": "preview_praca",
+      "t0": 0.0,
+      "t1": 2.0,
+      "descricao": "Câmera a 30 cm do chão, diagonal de 28° à esquerda, olhando para cima: copas em ocre/coral/vinho sobre o caminho, postes e o coreto ao fundo; sol baixo desenhando sombras longas",
+      "cameraStart": {
+        "orbita": {
+          "az": -15,
+          "dist": 4.6,
+          "y": 0.3
+        },
+        "fov": 66,
+        "roll": 3
+      },
+      "cameraEnd": {
+        "orbita": {
+          "az": -11,
+          "dist": 4.2,
+          "y": 0.4
+        },
+        "fov": 64,
+        "roll": 2
+      },
+      "lookAt": {
+        "start": [
+          0.0,
+          1.8,
+          0.0
+        ],
+        "end": [
+          0.0,
+          1.85,
+          0.0
+        ]
+      },
+      "ease": "out",
+      "shake": {
+        "amp": 0.0,
+        "decaimento": 0.2
+      },
+      "pose": {
+        "tipo": "heroi",
+        "leanMax": 12
+      },
+      "face": {
+        "expr": "happy"
+      }
+    }
+  ]
+}

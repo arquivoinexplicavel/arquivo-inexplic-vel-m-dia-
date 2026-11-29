@@ -1,0 +1,57 @@
+{
+  "nome": "Preview Hospital 3D — diagonal baixa: cama, soro, monitor e janela atrás do Polo",
+  "cena": "hospital",
+  "timeOfDay": "dia",
+  "fps": 30,
+  "duracao": 2,
+  "shots": [
+    {
+      "id": "preview_hospital",
+      "t0": 0.0,
+      "t1": 2.0,
+      "descricao": "Câmera a 70 cm do piso, diagonal de 12° à esquerda: cortina azul em primeiro plano; à direita do Polo a cama, o suporte de soro e o monitor âmbar; janela com a cidade atrás",
+      "cameraStart": {
+        "orbita": {
+          "az": -12,
+          "dist": 3.7,
+          "y": 0.85
+        },
+        "fov": 62,
+        "roll": 3
+      },
+      "cameraEnd": {
+        "orbita": {
+          "az": -8,
+          "dist": 3.4,
+          "y": 0.9
+        },
+        "fov": 60,
+        "roll": 2
+      },
+      "lookAt": {
+        "start": [
+          0.0,
+          1.0,
+          -0.4
+        ],
+        "end": [
+          0.0,
+          1.05,
+          -0.4
+        ]
+      },
+      "ease": "out",
+      "shake": {
+        "amp": 0.0,
+        "decaimento": 0.2
+      },
+      "pose": {
+        "tipo": "heroi",
+        "leanMax": 12
+      },
+      "face": {
+        "expr": "happy"
+      }
+    }
+  ]
+}

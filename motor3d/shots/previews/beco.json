@@ -1,0 +1,58 @@
+{
+  "nome": "Preview Beco 3D — contra-plongée diagonal, poças, lampiões e porta de luz ao fundo",
+  "cena": "beco",
+  "timeOfDay": "noite",
+  "fps": 30,
+  "duracao": 2,
+  "shots": [
+    {
+      "id": "preview_beco",
+      "t0": 0.0,
+      "t1": 2.0,
+      "descricao": "Câmera rente ao chão molhado (20 cm), diagonal de 24° à esquerda, olhando para cima: paredes de tijolo em fuga, varal, escada de incêndio, lampiões quentes, poças refletindo o Polo e a fresta de luz da porta ao fundo",
+      "cameraStart": {
+        "orbita": {
+          "az": -16,
+          "dist": 3.7,
+          "y": 0.22
+        },
+        "fov": 68,
+        "roll": 3
+      },
+      "cameraEnd": {
+        "orbita": {
+          "az": -12,
+          "dist": 3.4,
+          "y": 0.3
+        },
+        "fov": 66,
+        "roll": 2
+      },
+      "lookAt": {
+        "start": [
+          0.65,
+          1.9,
+          0.0
+        ],
+        "end": [
+          0.65,
+          1.95,
+          0.0
+        ]
+      },
+      "ease": "out",
+      "shake": {
+        "amp": 0.0,
+        "decaimento": 0.2
+      },
+      "pose": {
+        "tipo": "heroi",
+        "leanMax": 12,
+        "x": 0.65
+      },
+      "face": {
+        "expr": "happy"
+      }
+    }
+  ]
+}

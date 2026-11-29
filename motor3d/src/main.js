@@ -1,0 +1,105 @@
+// Motor 3D — Cidade do Polo 3D. Expõe window.renderFrame(n) (determinístico) para o render quadro a quadro.
+//   index.html                                → teste original de 5 s (Rua à noite, roteiro fixo em polo3d.js/camera.js)
+//   index.html?teste=rickclips                → teste de 6 s guiado por shots/rickclips.json (3 cortes, câmera agressiva)
+//   index.html?teste=previews/cafe&hora=noite → qualquer shots/*.json, com cena/horário trocados por query (?cena=&hora=)
+// O JSON de shots manda em tudo: { cena, timeOfDay, fps, duracao, shots:[{ t0,t1, cena?, timeOfDay?, cameraStart, cameraEnd, lookAt, pose, face, ... }] }.
+// Um shot pode trocar de cena/horário (corte entre locais). pose.x / pose.z omitidos = palco da cena (cena.palco).
+import * as THREE from 'three';
+import { criarCena3D, auditarVerde } from '../cenas/index.js';
+import { Polo3D, poloEstado, ATO } from './polo3d.js';
+import { camAt } from './camera.js';
+import { poseShot } from './atuacao.js';
+import { camShot, shotEm } from './camshots.js';
+
+const Q = new URLSearchParams(location.search);
+const W = +(Q.get('w') || 1080), H = Math.round(W * 16 / 9);
+const CFG = Q.get('teste') ? await (await fetch(`./shots/${Q.get('teste')}.json`)).json() : null;
+const FPS = CFG ? CFG.fps : 30;
+const CENA_PADRAO = Q.get('cena') || CFG?.cena || 'rua', HORA_PADRAO = Q.get('hora') || CFG?.timeOfDay || 'noite';
+await document.fonts.load('700 100px Fredoka');
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NeutralToneMapping;   // comprime só os realces: luz quente não estoura R+G (evita verde-limão no 4:2:0)
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+document.body.appendChild(renderer.domElement);
+
+// cenas sob demanda (cache por nome+horário): um mesmo episódio pode cortar entre locais
+const cenas = new Map(), ruins = [];
+function obterCena(nome, hora) {
+  const k = nome + '/' + hora; if (cenas.has(k)) return cenas.get(k);
+  const c = criarCena3D(nome, hora); cenas.set(k, c);
+  for (const v of c.verde) ruins.push(`${k}: ${v}`);
+  return c;
+}
+const cena0 = obterCena(CENA_PADRAO, HORA_PADRAO);
+const polo = await Polo3D.criar({ emissivo: CFG ? cena0.emissivoPolo : 0.08 });   // corpo inteiro, 3 px/unid.
+// macro: só o rosto (chapéu + cabeça + gola) em 7 px/unid. para o push-in a ~1 m não ficar borrado
+const poloMacro = CFG ? await Polo3D.criar({ box: { x0: -150, y0: -475, w: 300, h: 265 }, px: 7, sombra: false, emissivo: cena0.emissivoPolo }) : null;
+const fill = new THREE.PointLight(0xffb070, 0, 9, 2);   // preenchimento quente (só no macro)
+const camera = new THREE.PerspectiveCamera(58, W / H, 0.2, 900);
+const stats = { svg: [], render: [] };
+let cenaAtiva = null;
+
+function ativar(cena) {
+  if (cenaAtiva === cena) return;
+  cenaAtiva = cena; const S = cena.scene;
+  S.add(polo.group, fill); if (poloMacro) { S.add(poloMacro.group); poloMacro.group.visible = false; }
+  renderer.toneMappingExposure = cena.exposicao;
+  const e = CFG ? cena.emissivoPolo : 0.08;
+  polo.mesh.material.emissiveIntensity = e; if (poloMacro) poloMacro.mesh.material.emissiveIntensity = e;
+}
+
+function colocar(p, st, cena) {
+  const g = p.group;
+  g.position.set(st.x, cena.chao + st.hop, st.z);
+  const yawCam = Math.atan2(camera.position.x - st.x, camera.position.z - st.z);
+  g.rotation.set(0, yawCam * 0.82 + st.yaw, 0);                 // billboard "suave": 82 % do giro da câmera
+  p.pivot.rotation.set(st.lean || 0, 0, st.roll);               // lean = inclinar o tronco para a câmera (pitch 3D)
+  p.pivot.scale.set(st.sx, st.sy, 1);
+}
+
+async function poseia(t) {
+  let st, cena = cena0;
+  if (CFG) {
+    const shot = shotEm(CFG.shots, t);
+    cena = obterCena(Q.get('cena') || shot.cena || CENA_PADRAO, Q.get('hora') || shot.timeOfDay || HORA_PADRAO); ativar(cena);
+    if (shot.pose.x === undefined && shot.pose.x0 === undefined) shot.pose.x = cena.palco.x;   // omitido = palco da cena
+    if (shot.pose.z === undefined) shot.pose.z = cena.palco.z;
+    st = poseShot(shot, t);
+    camShot(shot, t, camera, st); camera.updateMatrixWorld();
+    polo.group.visible = true; poloMacro.group.visible = !!st.macro;
+    fill.intensity = shot.luzFill || 0; fill.position.set(camera.position.x + 0.25, camera.position.y + 0.2, camera.position.z + 0.1);
+    if (cena.spot) cena.spot.target.position.set(0.8, 0.7, -3.0);   // rua: o cone fica no ponto do poste, o Polo entra e sai dele
+  } else {
+    ativar(cena);
+    st = poloEstado(t); camAt(t, camera); camera.updateMatrixWorld();
+    cena.spot.target.position.set(THREE.MathUtils.lerp(st.x, ATO.xStop, 0.7) + 0.1, 0.75, st.z);
+  }
+  const t0 = performance.now();
+  if (st.macro) {
+    // macro: corpo inteiro (3 px/unid.) + overlay só do rosto em 7 px/unid., 3 cm à frente do card do corpo
+    await polo.desenhar(st.d); colocar(polo, st, cena);
+    await poloMacro.desenhar(st.d, st.extra || ''); colocar(poloMacro, st, cena); poloMacro.mesh.position.z = 0.03;
+  } else { await polo.desenhar(st.d, st.extra || ''); colocar(polo, st, cena); }
+  stats.svg.push(performance.now() - t0);
+  const k = 1 - Math.min(0.45, st.hop * 1.6);
+  cena.contato.position.set(st.x - 0.05, cena.chao + 0.004, st.z + 0.03); cena.contato.scale.set(0.95 * k, 0.5 * k, 1);
+  return cena;
+}
+
+window.renderFrame = async (n) => {
+  const cena = await poseia(n / FPS);
+  const t0 = performance.now();
+  renderer.render(cena.scene, camera);
+  renderer.getContext().finish();
+  stats.render.push(performance.now() - t0);
+  return n;
+};
+window.motorInfo = () => ({
+  w: W, h: H, verde: ruins, cena: cenaAtiva && `${cenaAtiva.nome}/${cenaAtiva.timeOfDay}`, frames: CFG ? Math.round(CFG.duracao * FPS) : 150,
+  gpu: (() => { const gl = renderer.getContext(), e = gl.getExtension('WEBGL_debug_renderer_info'); return e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : '?'; })(),
+  info: { calls: renderer.info.render.calls, tris: renderer.info.render.triangles, geos: renderer.info.memory.geometries, tex: renderer.info.memory.textures }, stats,
+});
+window.pronto = true;
