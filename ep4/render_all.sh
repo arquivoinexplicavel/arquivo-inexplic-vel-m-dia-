@@ -7,6 +7,7 @@ for p in "${pids[@]}"; do wait $p || { c=$?; [ $c = 2 ] || exit $c; }; done     
 pids=(); for w in 0 1 2; do node ep4/tools/compor.js ep4/work/frames_3d ep4/work/frames "$FR" $w 3 & pids+=($!); done
 for p in "${pids[@]}"; do wait $p || { c=$?; [ $c = 2 ] || exit $c; }; done
 python3 motor3d/tools/guarda_verde.py ep4/work/frames ep4/work/frames_guard
+python3 ep4/tools/guarda_escuro.py ep4/work/frames_guard ep4/work/frames_guard      # pretos quentes: o croma 4:2:0 deixa de criar verde nas bordas escuras
 python3 motor3d/tools/varredura_verde.py ep4/work/frames_guard           # 1ª camada: PNGs
 python3 ep4/qa_movimento.py ep4/work/frames_guard                         # nenhum shot congelado
 bash ep4/mix.sh                                                           # áudio −14 LUFS

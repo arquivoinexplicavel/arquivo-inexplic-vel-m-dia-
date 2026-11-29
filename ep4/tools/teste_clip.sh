@@ -12,6 +12,7 @@ for i,f in enumerate(fs):                                   # guarda_verde (pré
     a=np.asarray(Image.open(f).convert('RGB')).copy(); r,g,b=(a[...,k].astype(np.int16) for k in range(3)); m=(r>=150)&(r-g<MARGEM)&(g>=b)
     a[...,1][m]=np.clip(r[m]-MARGEM,0,255).astype(np.uint8); Image.fromarray(a).save('$D/seq/f%05d.png'%i,compress_level=1)
 PY
+python3 ep4/tools/guarda_escuro.py $D/seq $D/seq
 echo "PNG: $(python3 motor3d/tools/varredura_verde.py $D/seq | tail -1)"
 VF="scale=1080:1920:out_color_matrix=bt709:out_range=tv:flags=lanczos+accurate_rnd+full_chroma_int,format=yuv420p"
 for volta in 1 2 3 4 5 6; do
