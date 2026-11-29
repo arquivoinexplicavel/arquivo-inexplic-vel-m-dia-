@@ -9,12 +9,12 @@ Revise o código e os frames PNG de preview checando RIGOROSAMENTE os itens abai
 
 ## 1. Travas Técnicas Críticas
 - **Chroma key (0 pixel verde):** rodar varredura automática garantindo zero pixel verde em todos os frames, objetos, ícones e textos.
-- **Motor e determinismo:** conferir se os cenários vêm do kit da cidade (`padrao/web/city.js` e `padrao/web/city2.js`), sem buracos de paralaxe e sem variação aleatória de nomes/elementos entre frames (usar `rng(seed)` de `lib.js`, nunca `Math.random`).
-- **Sem contorno preto no cenário:** confirmar que apenas personagens usam `INK`/contorno preto; fundos e móveis seguem sem contorno grosso.
+- **Motor e determinismo:** conferir se os cenários vêm de `padrao/web/cidade/` via `CIDADE.layers()`, sem buracos de paralaxe e sem variação aleatória de nomes/elementos entre frames (usar `rng(seed)` de `lib.js`, nunca `Math.random`).
+- **Sem contorno preto no cenário:** confirmar que apenas personagens usam `INK`/contorno preto; fundos e móveis seguem sem contorno grosso (contorno = a própria cor 15% mais escura). Rodar também `python3 padrao/tools/testar_cidade.py` e olhar os previews, pois os testes não pegam camada coberta por outra.
 
 ## 2. Camadas (Z-Index), Recortes e Escala
 - **Zero clipping:** nenhum móvel (sofá, cadeira, mesa, muro, porta) pode atravessar ou ficar na frente de personagens que deveriam estar sentados ou em primeiro plano.
-- **Corpo completo:** personagens em pé devem mostrar pernas e sapatos tocando o chão (com sombra de contato); personagens sentados devem estar corretamente assentados no móvel (`bench()` em `environments.js`), com a ordem das camadas conferida.
+- **Corpo completo:** personagens em pé devem mostrar pernas e sapatos tocando o chão (com sombra de contato); personagens sentados devem usar `CIDADE.kit.sentar(P, x, yFeet, seatTopY)`, com a ordem das camadas conferida.
 - **Escala real:** conferir proporção do Polo e figurantes em relação a portas, carros, mesas e luminárias (nada de personagem gigante nem luminária encostando na cabeça).
 
 ## 3. UI, Legendas e Textos

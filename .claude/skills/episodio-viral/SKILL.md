@@ -19,13 +19,13 @@ Ao criar ou revisar qualquer episódio, aplique estas regras na ordem abaixo ant
 - **Final sem aviso de encerramento:** entregar o payoff nos últimos 5–10 segundos sem baixar a energia cedo demais. Fechar com o Polo em plano do peito pra cima, expressão calma/reflexiva e pergunta curta no topo para gerar comentários.
 
 ## 3. Motor Visual e Fluidez (Padrão do Repositório)
-- **Cenários:** importar exclusivamente do kit da cidade em `padrao/web/city.js` e `padrao/web/city2.js` (`cityRow`, `cityBack`, `perspStreet` + `onStreet`, `cityAerial`, `street3D`, `sideStreet`, `lampLight`), sem redesenhar fundos do zero. Para personagem sentado em sofá, banco ou cadeira, usar `bench()` (`padrao/web/environments.js`) e conferir a ordem das camadas para o móvel não cobrir o personagem.
-- **Separação de estilo:** personagens mantêm contorno preto (`INK`); cenários e props NÃO usam contorno preto grosso.
+- **Cenários:** importar exclusivamente da biblioteca `padrao/web/cidade/` via `CIDADE.layers(local, { timeOfDay, t }, { actors, actorY })` (locais: `rua`, `praca`, `cafe`, `apartamento`, `beco`; guia em `padrao/web/cidade/LEIAME.md`), sem redesenhar fundos do zero. Usar `CIDADE.poloEscala(local, y)` para a escala do Polo e `CIDADE.kit.sentar(P, x, yFeet, seatTopY)` sempre que o personagem estiver em sofá, banco ou cadeira (ou `CIDADE.apartamento.vistaSentado` / `CIDADE.cafe.vistaSentado`). Vale do ep. 3 em diante; o ep. 2 não é re-renderizado.
+- **Separação de estilo:** personagens mantêm contorno preto (`INK`); cenários e props NÃO usam contorno preto grosso (contorno = a própria cor 15% mais escura, `L.edge`).
 - **Chroma key (CRÍTICO):** ZERO pixel verde em qualquer cena, objeto, ícone ou texto.
 - **Fluidez:** zero interpolação linear (usar `E.inOut` em câmera/caminhada e `E.back` em pop-ups/balões, de `padrao/web/lib.js`). Todo personagem deve ter *idle* contínuo (respiração, piscar natural com `autoBlink` e micro-gestos ao falar) e sombra de contato no chão.
 - **Legendas:** fonte branca com contorno preto espesso, fixas no terço inferior (acima da área de botões do TikTok), em blocos de 2–3 palavras nas falas emocionais. Proibido sobrepor rostos ou duplicar balões.
 
 ## 4. Fluxo de Entrega (Economia de Cota)
 1. Antes de rodar o render completo (30 FPS), gerar previews PNG dos momentos críticos: **0:00 (gancho)**, **re-hook (meio)**, **clímax** e **frame final do Polo**.
-2. Rodar a verificação automática de **0 pixel verde** e checar camadas/z-index (zero clipping de móveis, braços ou textos sobre rostos).
+2. Rodar `python3 padrao/tools/testar_cidade.py` (0 pixel verde, determinismo, paralaxe) e a verificação de **0 pixel verde** nos frames e checar camadas/z-index (zero clipping de móveis, braços ou textos sobre rostos).
 3. Só iniciar o render final após aprovação dos previews.
