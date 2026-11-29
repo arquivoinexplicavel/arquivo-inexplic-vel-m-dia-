@@ -25,7 +25,7 @@ SHOTS.push(
   { t0: 0.0, draw(t, T) {                                                       // já em ação: a esfera sai da cabeça rumo ao caixa; zoom-in rápido
     const z = lerp(1.55, 2.0, E.out(clamp(t / 1.6)));
     return { cam: CAM(640, 1400, z, 1200), layers: [...sc('mercado', 'entardecer', T, mercadoActors(T), { actorY: 1560 }),
-      fx(orbFlight(T, -0.5, 1.9, { x: 500, y: 1120 }, { x: 960, y: 1180 }, { r: 34, arc: -120 }))] };
+      fx(orbFlight(T, -0.5, 1.9, { x: 500, y: 1120 }, { x: 960, y: 1260 }, { r: 34, arc: 30 }))] };
   } },
   { t0: 2.9, draw(t, T) {                                                       // close no Polo tenso; três esferas "sobrando" aparecem em "três"
     const z = lerp(2.3, 2.55, E.inOut(clamp(t / 3)));

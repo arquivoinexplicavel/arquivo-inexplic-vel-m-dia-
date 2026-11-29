@@ -76,8 +76,8 @@ function dissolve(T, t0, dur, x, y, s, icon, o = {}) {
 }
 
 // ---------- HUD: título de gancho, contador MEMÓRIAS e título final ----------
-const COUNT_DROPS = [24.9, 59.4, 60.54];                    // 3→2 ("contador caiu"), 2→1 ("um"), 1→0 ("zero")
-const countAt = T => 3 - COUNT_DROPS.filter(d => T >= d).length;
+const COUNT_DROPS = [0.35, 24.9, 59.4, 60.54];              // 4→3 (esfera sai do Polo no mercado), 3→2 ("contador caiu"), 2→1 ("um"), 1→0 ("zero")
+const countAt = T => 4 - COUNT_DROPS.filter(d => T >= d).length;
 function counterPill(T, ox, oy) {
   const n = countAt(T), last = COUNT_DROPS.filter(d => T >= d).pop();
   const dt = last != null ? T - last : 9, pop = dt < 0.5 ? E.back(clamp(dt / 0.35)) : 1;
@@ -97,13 +97,12 @@ function titleText(lines, x, y, size, a, sc = 1) {
 function HUD(T) {
   let s = ORB_DEFS;
   // gancho: "RESTAM 3 MEMÓRIAS" no topo; a partir de 4.3 s encolhe e vira o contador (o texto nunca aparece junto com o contador)
-  if (T < 5.3) {
-    const q = E.inOut(inv(4.3, 5.2, T)), pop = E.back(clamp(T / 0.25));
-    s += titleText(['RESTAM 3', 'MEMÓRIAS'], lerp(540, 700, q), lerp(300, 214, q), 104, 1 - q, (0.9 + 0.1 * pop) * lerp(1, 0.42, q));
-    if (q > 0) s += `<g opacity="${f2(q)}">${counterPill(T, 700, 214)}</g>`;
+  s += counterPill(T, 700, 214);                       // o contador existe desde o quadro 1: 4 → 3 quando a esfera sai
+  if (T < 5.3) {                                       // gancho: "RESTAM 3 MEMÓRIAS" (aparece depois da queda 4→3) some em 4,3–5,2 s
+    const q = E.inOut(inv(4.3, 5.2, T)), pp = E.back(clamp((T - 1.3) / 0.25));
+    s += titleText(['RESTAM 3', 'MEMÓRIAS'], 540, 330, 104, (1 - q) * clamp((T - 1.3) / 0.15), 0.9 + 0.1 * pp);
     return s;
   }
-  s += counterPill(T, 700, 214);
   if (T >= 78.3) s += titleText(['QUAL VOCÊ', 'GUARDARIA?'], 540, 330, 76, E.out(clamp((T - 78.3) / 0.35)), 0.85 + 0.15 * E.back(clamp((T - 78.3) / 0.35)));
   return s;
 }

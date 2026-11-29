@@ -55,11 +55,28 @@ _cuts = [float(x) for x in re.findall(r'\{ t0: ([0-9.]+), draw', _src)]
 _xf = set(float(x) for x in re.findall(r'\{ t0: ([0-9.]+), xf:', _src))
 for i, c in enumerate(_cuts):
     if c > 0.5 and c not in _xf: add(c - 0.08, whoosh(0.22, 0.07), 'whoosh de corte' if i == 1 else None, 'borrão de movimento em cada corte')
-# ---------- CUES do episódio (exemplos — trocar) ----------
-add(0.0, shimmer(1.2), 'brilho', 'objeto estranho do gancho')
-add(2.4, impact(), 'impacto', 'revelação')
-steps(2.5, 5.0, 7, 0.12, 'passos', 'Polo anda na rua')
-add(DUR - 0.65, whoosh(0.6, 0.1), 'whoosh', 'loop para o início')
+# ---------- CUES do episódio 3 (cada som ligado a uma ação visível) ----------
+add(0.0, shimmer(1.0, 0.07), 'brilho', 'esfera sai do Polo rumo ao caixa')
+add(0.35, click(0.22), 'clique do contador', 'contador 4 -> 3')
+for k, tt in enumerate([4.66, 4.88, 5.10]): add(tt, tick(0.16), 'tique' if k == 0 else None, 'três esferas aparecem')
+add(6.3, click(0.16), 'clique', 'copo pop no café'); add(6.75, shimmer(0.9, 0.06), 'brilho', 'esfera da figurante vira fumaça')
+add(9.35, chime(1760, 0.07), 'sino', 'bolo aparece'); add(10.0, hiss(0.7, 0.08), 'chiado', 'bolo vira partículas')
+add(12.0, shimmer(1.2, 0.05), 'brilho', 'lembrança sai da cabeça')
+add(21.0, shimmer(1.6, 0.07), 'brilho', 'esfera do Polo sobe no metrô')
+add(24.9, impact(0.3), 'impacto', 'contador 3 -> 2'); add(24.9, click(0.22))
+add(26.0, chime(1320, 0.06), 'sino', 'balão do amigo'); add(28.3, hiss(1.0, 0.08), 'chiado', 'amigo apaga')
+add(32.8, tick(0.16), 'tique', 'as duas esferas'); add(33.0, tick(0.16))
+add(35.6, engine(1.9, 0.12), 'trem', 'trem chegando'); add(37.45, flutter(1.2, 0.16), 'vibração', 'celular vibra'); add(37.5, click(0.2))
+t = 39.9
+while t < 60.4: add(t, tick(0.07), 'monitor' if t == 39.9 else None, 'bipe do monitor cardíaco'); t += 0.85
+add(43.3, chime(1568, 0.06), 'sino', 'receita brilha')
+for tt in (44.82, 45.8, 47.05): add(tt, click(0.14))
+add(48.24, chime(1760, 0.06), 'sino', 'esfera da risada'); add(48.94, chime(1320, 0.06), 'sino', 'esfera da xícara')
+add(56.9, impact(0.22), 'impacto suave', 'Polo assente e paga')
+add(59.4, impact(0.3), 'impacto', 'contador 2 -> 1'); add(59.4, click(0.2))
+add(60.54, impact(0.42), 'impacto', 'ZERO'); add(60.54, click(0.24)); add(60.54, whoosh(0.8, 0.08))
+add(61.75, chime(1568, 0.07), 'sino', 'manhã no hospital')
+add(78.35, click(0.18), 'clique', 'título final')
 # ---------- saída ----------
 pk = np.abs(out).max(); print('peak', round(pk, 3))
 os.makedirs('audio', exist_ok=True); os.makedirs('work', exist_ok=True)
