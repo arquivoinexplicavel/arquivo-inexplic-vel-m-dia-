@@ -6,6 +6,7 @@ import * as THREE from 'three';
 // Caixa do desenho em unidades 2D do Polo (origem = pé, y negativo = para cima). Cobre braços abertos e chapéu.
 export const BOX = { x0: -200, y0: -480, w: 400, h: 510 };
 export const M_POR_UNID = 1.75 / 462;   // Polo (com chapéu) ≈ 1,75 m de altura no mundo 3D
+let _cache = null;
 const PX = 3;                            // pixels de textura por unidade 2D (1200 x 1530)
 
 const _fontB64 = async () => {
@@ -27,13 +28,15 @@ async function carregarPadroes() {
 }
 
 export class Polo3D {
-  static async criar() { const p = new Polo3D(); await p.init(); return p; }
+  // opts.box = recorte do desenho em unidades 2D; opts.px = pixels de textura por unidade; opts.sombra = projeta sombra
+  static async criar(opts = {}) { const p = new Polo3D(); await p.init(opts); return p; }
 
-  async init() {
-    this.defs = await carregarPadroes();
-    this.font = await _fontB64();
+  async init(opts = {}) {
+    this.box = opts.box || BOX; this.px = opts.px || PX;
+    _cache = _cache || { defs: await carregarPadroes(), font: await _fontB64() };
+    this.defs = _cache.defs; this.font = _cache.font;
     this.canvas = document.createElement('canvas');
-    this.canvas.width = BOX.w * PX; this.canvas.height = BOX.h * PX;
+    this.canvas.width = this.box.w * this.px; this.canvas.height = this.box.h * this.px;
     this.ctx = this.canvas.getContext('2d');
     this.tex = new THREE.CanvasTexture(this.canvas);
     this.tex.colorSpace = THREE.SRGBColorSpace;
@@ -41,22 +44,22 @@ export class Polo3D {
     this.tex.generateMipmaps = true;
     this.tex.minFilter = THREE.LinearMipmapLinearFilter;
 
-    const k = M_POR_UNID, W = BOX.w * k, H = BOX.h * k;
+    const k = M_POR_UNID, W = this.box.w * k, H = this.box.h * k;
     const geo = new THREE.PlaneGeometry(W, H);
     // origem do 3D = pé do Polo: o plano vai de y=-(30*k) até y=+(480*k)
-    geo.translate(0, H / 2 - (BOX.h + BOX.y0) * k, 0);
+    geo.translate(0, H / 2 - (this.box.h + this.box.y0) * k, 0);
     // normais inclinadas para cima/frente: o card "recebe" luz de poste vindo de cima (truque padrão 2.5D)
     const n = geo.attributes.normal;
     for (let i = 0; i < n.count; i++) n.setXYZ(i, 0, 0.5, 0.866);
 
     const mat = new THREE.MeshLambertMaterial({
       map: this.tex, alphaTest: 0.5, alphaToCoverage: true, side: THREE.DoubleSide,
-      emissive: 0xffffff, emissiveMap: this.tex, emissiveIntensity: 0.08,   // nunca fica ilegível no escuro
+      emissive: 0xffffff, emissiveMap: this.tex, emissiveIntensity: opts.emissivo ?? 0.08,   // nunca fica ilegível no escuro
     });
     // a sombra projetada segue a silhueta do Polo (recorte pelo alpha da textura)
     const depth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: this.tex, alphaTest: 0.5 });
     const mesh = new THREE.Mesh(geo, mat);
-    mesh.castShadow = true; mesh.receiveShadow = false; mesh.customDepthMaterial = depth;
+    mesh.castShadow = opts.sombra !== false; mesh.receiveShadow = false; mesh.customDepthMaterial = depth;
     this.mesh = mesh;
     this.group = new THREE.Group();   // posição no mundo + yaw
     this.pivot = new THREE.Group();   // roll / pulo / flip
@@ -65,10 +68,10 @@ export class Polo3D {
   }
 
   // Desenha uma pose do Polo (opções do person()) na textura. Assíncrono: o decode do SVG é assíncrono.
-  async desenhar(d) {
+  async desenhar(d, extra = '') {
     const body = person('polo', Object.assign({ hat: 'fedora', pocketNote: true, shadow: false, x: 0, y: 0, s: 1 }, d));
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${BOX.w * PX}" height="${BOX.h * PX}" viewBox="${BOX.x0} ${BOX.y0} ${BOX.w} ${BOX.h}">` +
-      `<defs><style>@font-face{font-family:'Fredoka';font-weight:700;src:url(data:font/woff2;base64,${this.font}) format('woff2')}</style>${this.defs}</defs>${body}</svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${this.box.w * this.px}" height="${this.box.h * this.px}" viewBox="${this.box.x0} ${this.box.y0} ${this.box.w} ${this.box.h}">` +
+      `<defs><style>@font-face{font-family:'Fredoka';font-weight:700;src:url(data:font/woff2;base64,${this.font}) format('woff2')}</style>${this.defs}</defs>${body}${extra}</svg>`;
     const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
     const img = this._img; img.src = url;
     await img.decode();

@@ -284,6 +284,26 @@ export function construirMundo() {
     const h2 = new THREE.Sprite(new THREE.SpriteMaterial({ map: TX.brilhoTex('255,176,96'), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0.55 })); h2.position.set(xx, 3.85, -1.98); h2.scale.set(2.6, 2.6, 1); mundo.add(h2);
   }
 
+  // ------------------------------------------------------------------ postes extras + guirlandas + pendentes (paralaxe e bokeh quente)
+  const haloM = new THREE.SpriteMaterial({ map: TX.brilhoTex('255,176,96'), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0.42, fog: false });
+  const bulbM = Basic('#ffcf86');
+  const bulbo = (x, y, z, r = 0.06, halo = 0.6) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 8, 6), bulbM); m.position.set(x, y, z); mundo.add(m); const h = new THREE.Sprite(haloM); h.position.set(x, y, z); h.scale.set(halo, halo, 1); mundo.add(h); };
+  const posteSimples = (xx, luz) => {
+    cil(mundo, 0.2, 0.26, 0.28, ferro, xx, FY + 0.14, -1.98, 12); cil(mundo, 0.12, 0.2, 0.3, ferroC, xx, FY + 0.43, -1.98, 12); cil(mundo, 0.065, 0.085, 3.05, ferroC, xx, FY + 1.95, -1.98, 10);
+    const c = new THREE.CatmullRomCurve3([new THREE.Vector3(xx, 3.5, -1.98), new THREE.Vector3(xx - 0.1, 3.8, -2.02), new THREE.Vector3(xx - 0.5, 3.85, -2.1), new THREE.Vector3(xx - 0.72, 3.66, -2.14)]);
+    const t = new THREE.Mesh(new THREE.TubeGeometry(c, 20, 0.045, 8), ferroC); mundo.add(t);
+    const h = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.18, 6), ferro); h.position.set(xx - 0.75, 3.82, -2.14); mundo.add(h);
+    const g2 = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.17, 0.3, 6), Basic('#ffcf86')); g2.position.set(xx - 0.75, 3.55, -2.14); mundo.add(g2);
+    const hs = new THREE.Sprite(new THREE.SpriteMaterial({ map: TX.brilhoTex('255,176,96'), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0.6, fog: false })); hs.position.set(xx - 0.75, 3.55, -2.14); hs.scale.set(2.6, 2.6, 1); mundo.add(hs);
+    if (luz) { const pl = new THREE.PointLight(0xffb870, 2.2, 7, 2); pl.position.set(xx - 0.75, 3.3, -2.14); mundo.add(pl); }
+  };
+  posteSimples(-5.0, true); posteSimples(7.0, false);
+  // guirlanda de lâmpadas entre os postes (catenária)
+  const festao = (xa, ya, xb, yb, sag, passo = 0.6) => { const n = Math.max(2, Math.round(Math.abs(xb - xa) / passo)); for (let i = 0; i <= n; i++) { const u = i / n; bulbo(xa + (xb - xa) * u, ya + (yb - ya) * u - sag * 4 * u * (1 - u), -1.98, 0.055, 0.55); } };
+  festao(-10.5, 3.8, -5.0, 3.85, 0.4); festao(-5.0, 3.85, 2.55, 3.55, 0.45); festao(2.55, 3.55, 7.0, 3.85, 0.4); festao(7.0, 3.85, 15, 3.8, 0.5);
+  // lâmpadas pendentes sob os toldos (viram bokeh quente atrás do Polo no macro)
+  [[-2.2, 1.7], [-1.5, 2.2], [-1.05, 1.55], [1.1, 1.75], [1.6, 2.25], [2.1, 1.6], [2.7, 2.05], [3.4, 1.7], [4.2, 2.2]].forEach(([x, y]) => { B(mundo, x - 0.006, x + 0.006, y, 3.3, -4.36, -4.34, ferro, { cast: false, recv: false }); bulbo(x, y, -4.35, 0.075, 0.8); });
+
   // ------------------------------------------------------------------ mobiliário urbano
   // banco (ripas de madeira + pés de ferro) encostado na Livraria
   { const g = new THREE.Group(); g.position.set(4.7, FY, -4.35); mundo.add(g); const wm = T('#b8643c', { map: madeira });
@@ -292,7 +312,7 @@ export function construirMundo() {
     for (const sx of [-0.75, 0.75]) { B(g, sx - 0.03, sx + 0.03, 0, 0.45, -0.2, -0.15, ferro); B(g, sx - 0.03, sx + 0.03, 0, 0.45, 0.28, 0.33, ferro); B(g, sx - 0.03, sx + 0.03, 0.44, 0.5, -0.25, 0.34, ferro); B(g, sx - 0.03, sx + 0.03, 0.45, 1.0, -0.28, -0.24, ferro); } }
   // lixeira, hidrante, balizas
   cil(mundo, 0.24, 0.2, 0.7, T('#c8584c'), 3.3, FY + 0.35, -2.2, 14); cil(mundo, 0.26, 0.26, 0.06, ferro, 3.3, FY + 0.72, -2.2, 14);
-  { cil(mundo, 0.13, 0.15, 0.5, T('#c8382c'), -3.7, FY + 0.25, -2.15, 12); cil(mundo, 0.1, 0.1, 0.12, T('#c8382c'), -3.7, FY + 0.56, -2.15, 12); esf(mundo, 0.1, T('#c8382c'), -3.7, FY + 0.66, -2.15); }
+  { cil(mundo, 0.13, 0.15, 0.5, T('#c8382c'), 5.9, FY + 0.25, -2.15, 12); cil(mundo, 0.1, 0.1, 0.12, T('#c8382c'), 5.9, FY + 0.56, -2.15, 12); esf(mundo, 0.1, T('#c8382c'), 5.9, FY + 0.66, -2.15); }
   for (const bx of [-8, -6.2, -1.6, 5.4, 7.2]) { cil(mundo, 0.06, 0.06, 0.62, T('#e8a63a'), bx, FY + 0.31, -2.0, 10); cil(mundo, 0.062, 0.062, 0.08, T('#f6efe4'), bx, FY + 0.5, -2.0, 10); }
   // árvores de rua (copa low-poly em coral / ocre / vinho — nunca verde)
   const arvore = (ax, cores, esc = 1) => {
@@ -308,7 +328,7 @@ export function construirMundo() {
   // ------------------------------------------------------------------ luzes de ambiente
   const hemi = new THREE.HemisphereLight(0x5a60b8, 0x3a2848, 0.85); scene.add(hemi); luzes.hemi = hemi;
   const lua = new THREE.DirectionalLight(0x7a86d8, 0.55); lua.position.set(-6, 9, 9); lua.target.position.set(0, 1, -3); scene.add(lua, lua.target); luzes.lua = lua;
-  const calor = new THREE.PointLight(0xff9e60, 3, 10, 2); calor.position.set(-4.0, 1.6, -2.9); scene.add(calor); luzes.calor = calor;   // reflexo da vitrine da Padaria na calçada
+  const calor = new THREE.PointLight(0xff9e60, 1.3, 10, 2); calor.position.set(-4.0, 1.9, -4.8); scene.add(calor); luzes.calor = calor;   // reflexo da vitrine da Padaria na calçada
 
   // sombra de contato do Polo (AO falso, soma-se à sombra real)
   const contato = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: TX.sombraTex(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));

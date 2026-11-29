@@ -1,5 +1,5 @@
 // Uso: node motor3d/tools/render3d.js <pastaSaida> <quadros: "a-b" | "a,b,c"> [workerIndex workerCount]
-// Env: W=1080 (largura; altura = 16:9 vertical), FMT=png|jpg
+// Env: W=1080 (largura; altura = 16:9 vertical), FMT=png|jpg, TESTE=rickclips (usa shots/<nome>.json)
 // Sobe um servidor estático na raiz do repositório (o Three.js usa ES modules, que não funcionam em file://)
 // e renderiza quadro a quadro no Chromium (WebGL2 via SwiftShader quando não há GPU).
 const { chromium } = require('playwright');
@@ -25,7 +25,7 @@ const servidor = () => new Promise(ok => {
   const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
   const errs = []; page.on('pageerror', e => errs.push(e.message)); page.on('console', m => { if (['error', 'warning'].includes(m.type())) errs.push(m.type() + ': ' + m.text()); });
   const t0 = Date.now();
-  await page.goto(`http://127.0.0.1:${port}/motor3d/index.html?w=${W}`);
+  await page.goto(`http://127.0.0.1:${port}/motor3d/index.html?w=${W}${process.env.TESTE ? '&teste=' + process.env.TESTE : ''}`);
   await page.waitForFunction('window.pronto === true', null, { timeout: 120000 });
   const tInit = Date.now() - t0;
   const tempos = [];

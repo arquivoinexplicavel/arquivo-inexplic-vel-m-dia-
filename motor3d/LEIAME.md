@@ -26,7 +26,24 @@ WebGL2 roda no Chromium do container via SwiftShader (sem GPU) — nenhuma flag 
 | `src/polo3d.js` | `Polo3D`: SVG do `person('polo')` → `<canvas>` → `CanvasTexture` num plano (`alphaTest` + `alphaToCoverage`, `customDepthMaterial` para a sombra seguir a silhueta). `poloEstado(t)`: a atuação (função pura do tempo) |
 | `src/camera.js` | trajetória única em spline (dolly lateral → push-in orbital), sem corte |
 | `src/main.js` | renderer, `window.renderFrame(n)` determinístico, métricas |
-| `tools/` | `render3d.js`, `varredura_verde.py`, `guarda_verde.py` |
+| `src/atuacao.js`, `src/camshots.js` | atuação por pose e câmera por shot (teste RickClips) |
+| `shots/rickclips.json` | roteiro do teste de 6 s |
+| `tools/` | `render3d.js`, `varredura_verde.py`, `guarda_verde.py`, `guarda_mp4.py` |
+
+> `out/teste_3d.mp4` (teste de 5 s) foi renderizado no commit `81049c6`; o cenário ganhou depois postes extras, guirlandas e pendentes, então re-renderizar o teste de 5 s hoje não dá quadros idênticos.
+
+## Teste RickClips (6 s, 180 quadros, 3 cortes secos) — guiado por JSON
+`shots/rickclips.json` manda em tudo: cada shot tem `t0/t1`, `cameraStart`, `cameraEnd`, `lookAt`, `pose`, `face`, `ease`, `shake`.
+```bash
+TESTE=rickclips node motor3d/tools/render3d.js motor3d/frames_rc 0-179 [workerIdx workerCount]
+# depois: guarda_verde.py -> ffmpeg (mesmo comando acima) -> varredura no MP4 decodificado -> guarda_mp4.py se sobrar pixel
+```
+- `cameraX`: `{pos:[x,y,z]}` absoluto **ou** `{orbita:{az,dist,y}}` ao redor do `lookAt`; mais `fov` e `roll`. `lookAt.segue:"polo"` soma a posição do Polo.
+- `ease`: `lin | in | out | inOut` (+ `easeExp`). `shake`: tranco no corte (decai) sobre a respiração de câmera.
+- `pose.tipo`: `andar` (side view, fase do passo presa à distância), `heroi` (de frente, inclina o tronco = pitch 3D do card + tilt 2D, gesticula, fala), `reacao` (macro: olhos arregalados, boca em "o", gota de suor desenhada por cima do `person()`, tremor).
+- Macro: o card do corpo (3 px/unid.) ganha um overlay só do rosto a 7 px/unid. (`Polo3D.criar({box,px})`) para o push-in a ~1 m não ficar borrado.
+- Plano 1: câmera a 22 cm do chão, dolly de 3,2 m/s que ultrapassa o Polo (1,5 m/s); Plano 2: 4,6 m → 2,2 m e órbita de 25°; Plano 3: 3,3 m → 1,1 m acelerando, FOV 62° → 50°, roll até -7°.
+- `tools/guarda_mp4.py`: guarda em malha fechada (decodifica o MP4, dessatura a vizinhança dos pixels que ainda reprovam no quadro-fonte, re-encoda). Nesta entrega foi necessária 0 vez na versão final (e 1 px na primeira).
 
 ## Como o Polo recebe a luz do mundo
 - Card com `MeshLambertMaterial` e **normais inclinadas** (0, .5, .87): recebe o spot do poste (brilho quente) e a hemisfera azulada (sombra fria).
