@@ -60,14 +60,15 @@ Prontos: `CIDADE.apartamento.vistaSentado` (sofá, com `sentado: true`: encosto 
 | Local | Preview | Polo | Onde o Polo senta (`vistaSentado`) | Destaques |
 |---|---|---|---|---|
 | `hospital` | dia | em pé (pés y≈1500, 402 px) | — | cama de lado, suporte de soro (bolsas azul-gelo e âmbar), monitor com linha âmbar e onda coral, cortina azul-clara |
-| `escola` | dia | sentado (pés y=1190, 348 px) | cadeira do professor, atrás da mesa | quadro ardósia cinza-carvão, relógio, janela e porta nas paredes laterais, carteiras em perspectiva |
+| `escola` | dia | sentado (pés y=1190, 348 px) | cadeira do professor, atrás da mesa | enquadramento frontal (nível dos olhos): parede larga, teto baixo com luminárias, quadro ardósia cinza-carvão, relógio, mapa, janela com feixes de luz, carteiras em 2 fileiras |
 | `metro` | noite | sentado (pés y=1486, 400 px) | banco de estação, de costas para os trilhos | arco do túnel (interior na camada de fundo), trilhos, faixa amarela com relevo, painel LED âmbar |
 | `escritorio` | noite | sentado (pés y=1402, 385 px) | cadeira de escritório, atrás da mesa | quadro de cortiça com fios vermelhos, persiana, arquivos, luminária de mesa com cone quente |
-| `mercado` | entardecer | em pé (pés y≈1560, 402 px) | — | corredor em perspectiva, prateleiras de produtos coloridos, geladeira iluminada, placas, piso com reflexo |
+| `mercado` | entardecer | em pé (pés y≈1560, 402 px) | — | enquadramento frontal: parede de geladeiras com faixa do setor, cartazes, 2 gôndolas com silhuetas de produtos (garrafas, latas, caixas, pacotes) e placa presa a cada gôndola |
 
 - **Pose sentada nos locais com mesa:** o Polo só senta de frente, então em `escola` e `escritorio` ele fica **atrás** da mesa (professor/detetive): a cadeira vai na camada de trás (`sentado: true`) e a mesa, na frente, esconde as pernas dele. Na `escola` as carteiras dos alunos ficam de costas para a câmera (olhando o quadro), por isso o assento do Polo é a cadeira do professor.
+- **Escola e mercado usam o mesmo enquadramento frontal do Café e do Apartamento** (parede do fundo larga + piso em perspectiva, teto baixo). Uma 1ª versão com paredes/corredor em ponto de fuga deu efeito de túnel e foi descartada.
 - **Placas e telas com luz própria** (placa azul do metrô, LED, monitor, geladeira, "OFERTAS DO DIA") usam cor crua (`raw`) e não recebem o tom azul da noite.
-- Novas primitivas em `kit.js`: `K.corr(Hy, yRef, ppm, HW)` (corredor em perspectiva: `gy`, `hp`, `wp`, `s`) e `K.parede(L, x0, y0, x1, y1, buracos, cor)` (parede com janelas).
+- Novas primitivas em `kit.js`: `K.parede(L, x0, y0, x1, y1, buracos, cor)` (parede com janelas) e `K.corr(Hy, yRef, ppm, HW)` (corredor em ponto de fuga; hoje só serve para cenas de corredor/túnel, nenhum local da v2 o usa).
 
 ## Testes automatizados
 
