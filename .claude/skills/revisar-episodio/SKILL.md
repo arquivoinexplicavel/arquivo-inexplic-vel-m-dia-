@@ -1,33 +1,44 @@
 ---
 name: revisar-episodio
-description: Use antes de disparar o render final (ou após gerar previews PNG) para auditar e corrigir bugs visuais, de camadas, escala, chroma key e expressões em episódios do Polo.
+description: Use antes de disparar o render final (ou após gerar previews PNG / MP4) para auditar episódios do Polo feitos no motor3d/ (Ep. 4 em diante): zero verde em 2 camadas, movimento, composição a 1 fps, limites do cenário e checagem técnica final. Episódios 1–3 (padrao/) seguem o legado.
 ---
 
-# Auditoria Cirúrgica de Episódio — Canal do Polo
+# QA de Episódio — Canal do Polo (motor 3D)
 
-Revise o código e os frames PNG de preview checando RIGOROSAMENTE os itens abaixo. Não altere roteiro, paleta aprovada ou cenários que já estão funcionando — faça apenas correções cirúrgicas.
+Revise código, PNGs e MP4 checando RIGOROSAMENTE os itens abaixo. Não altere roteiro, paleta aprovada nem cenários validados: só correções cirúrgicas. Episódios do `padrao/` (Eps. 1–3) são legado: para eles vale só o que está na seção 6.
 
-## 1. Travas Técnicas Críticas
-- **Chroma key (0 pixel verde):** rodar varredura automática garantindo zero pixel verde em todos os frames, objetos, ícones e textos.
-- **Motor e determinismo:** conferir se os cenários vêm de `padrao/web/cidade/` via `CIDADE.layers()`, sem buracos de paralaxe e sem variação aleatória de nomes/elementos entre frames (usar `rng(seed)` de `lib.js`, nunca `Math.random`).
-- **Sem contorno preto no cenário:** confirmar que apenas personagens usam `INK`/contorno preto; fundos e móveis seguem sem contorno grosso (contorno = a própria cor 15% mais escura). Rodar também `python3 padrao/tools/testar_cidade.py` e olhar os previews, pois os testes não pegam camada coberta por outra.
+## 1. Zero verde em 2 camadas (OBRIGATÓRIO, nesta ordem)
+1. **PNGs (pré-encode):** `python3 motor3d/tools/guarda_verde.py <frames> <frames_guard>` e depois `python3 motor3d/tools/varredura_verde.py <frames_guard>`. Resultado exigido: **0 px verde** nos 3 critérios.
+2. **MP4 decodificado (4:2:0), em malha fechada:** o H.264 cria verde novo (realce quente quase branco vira verde-limão; ringing em bordas).
+   - Encode (`ffmpeg ... -pix_fmt yuv420p`, comando em `motor3d/LEIAME.md`), decodifique para `f%05d.png` e rode `python3 motor3d/tools/varredura_verde.py <decodificado>`.
+   - Se sobrar pixel: `python3 motor3d/tools/guarda_mp4.py <decodificado> <frames_guard>` (dessatura a vizinhança no quadro-fonte), **re-encode, decodifique e varra de novo**. Repita até **0 px nos critérios A e B** (A: G>R+8 e G>B+8; B: matiz 70–170°, s≥.15, v≥.10). O critério C é só informativo.
+   - `guarda_mp4.py` sai com código 2 enquanto houver reprovados e 0 quando limpo.
+3. Cenário vindo de `criarCena3D()` sai com `cena.verde == []` (`auditarVerde()` em runtime; `render3d.js` sai com código 3 se achar algo). Texto, ícone, contador e luz também entram na varredura (luzes com R ≥ G).
 
-## 2. Camadas (Z-Index), Recortes e Escala
-- **Zero clipping:** nenhum móvel (sofá, cadeira, mesa, muro, porta) pode atravessar ou ficar na frente de personagens que deveriam estar sentados ou em primeiro plano.
-- **Corpo completo:** personagens em pé devem mostrar pernas e sapatos tocando o chão (com sombra de contato); personagens sentados devem usar `CIDADE.kit.sentar(P, x, yFeet, seatTopY)`, com a ordem das camadas conferida.
-- **Escala real:** conferir proporção do Polo e figurantes em relação a portas, carros, mesas e luminárias (nada de personagem gigante nem luminária encostando na cabeça).
+## 2. Check de movimento (nenhum shot congelado)
+- Calcule a **diferença média absoluta entre quadros consecutivos** (ex.: numpy sobre os PNGs em escala reduzida) e agrupe por shot (`t0`/`t1` do JSON). Exceto no quadro do corte (salto esperado), a média de cada shot deve ficar acima de um piso pequeno (ex.: > 0,5/255); shot abaixo do piso, ou trecho de vários quadros com diferença ≈ 0, está **estático/congelado**.
+- Confirme também `freezedetect` do ffmpeg no MP4 (nenhum trecho congelado) e que nenhum shot passa de 4 s.
+- Shot sem movimento 3D visível (zoom de ~3%, câmera parada) reprova: volte ao JSON e dê dolly, push-in firme, contra-plongée, órbita de 20°–30° ou macro.
 
-## 3. UI, Legendas e Textos
-- **Rosto 100% livre:** nenhuma legenda, barra de áudio, contador, balão ou ícone pode encostar no rosto, olhos ou chapéu do Polo e dos demais personagens.
-- **Zero duplicidade:** não repetir o mesmo texto na legenda e em balão/tela ao mesmo tempo, nem mostrar objeto na mão enquanto já existe pop-up dele na tela.
-- **Legenda no terço inferior:** branca com contorno preto espesso, acima da área de botões do TikTok, em blocos de 2–3 palavras nas falas emocionais.
+## 3. Composição, 1 quadro por segundo
+- Gere uma **folha de contato a 1 fps** do vídeo inteiro (`ffmpeg -vf fps=1,scale=270:-1,tile=...`) **e olhe**: os testes automáticos não pegam camada coberta por outra.
+- Em cada quadro confirmar: nenhuma parede, poste, hidrante, móvel ou figurante **tampa o rosto ou o chapéu do Polo**; ele aparece inteiro quando em pé (pernas e tênis tocando o chão, com sombra de contato) e na escala certa para portas, mesas e luminárias.
+- **Câmera dentro de `meta.limites`** do cenário (`x`, `y`, `z` de `motor3d/cenas/<cena>.js`, exposto como `cena.limites`): confira `cameraStart`/`cameraEnd` e as posições de órbita contra esses limites; câmera fora do volume mostra o vazio atrás da parede ou do teto. (Não há verificação automática hoje: conferir por JSON e pela folha de contato.)
+- Legenda (1 a 3 palavras, branca com contorno preto grosso, terço inferior) nunca sobre o rosto; contador/título no terço superior fora do chapéu; sem texto duplicado em legenda e balão.
+- Poses variadas (nada de "posição de sentido" fixa); em `reacao` de olhos arregalados o piscar fica desligado.
+- Coerência emocional com a narração e continuidade de eixo/direção nos cortes.
 
-## 4. Expressões, Continuidade e Ritmo
-- **Coerência emocional:** conferir se olhos e sobrancelhas batem com a narração em cada cena (ex.: nunca sorrir em momento triste/tenso; final do Polo sempre calmo/reflexivo, nunca arregalado).
-- **Continuidade de detalhes:** balões de pensamento saindo da cabeça do personagem certo; cor de manga e tom de pele corretos em closes de mão/pulso.
-- **Ritmo:** cortar tempos mortos (tela parada sem ação) e garantir que nenhum plano fique estático por mais de 3–4 segundos.
+## 4. Check técnico final
+- **1080×1920, 30 FPS** (`ffprobe`), quadros = round(duração × 30).
+- **Duração exata** igual à narração (diferença de no máximo 1 quadro).
+- **Zero quadros pretos** (`blackdetect`) e zero trechos congelados (`freezedetect`).
+- **Loudness −14 LUFS** (`ebur128`), pico ≤ −1 dBFS; voz ~22 dB acima da música; SFX em praticamente todo corte; narração sem alteração de velocidade, tom ou pausas.
+- **Capa** `capa_epX.png` gerada (título e Polo no quadrado central).
 
-## 5. Saída da Auditoria
-1. Liste de forma objetiva apenas os erros encontrados (com timestamp/cena).
+## 5. Saída da auditoria
+1. Liste de forma objetiva só os erros (com timestamp/shot) e os números medidos (px verdes por camada, movimento por shot, LUFS, duração).
 2. Aplique as correções cirúrgicas.
-3. Gere novos previews PNG apenas das cenas corrigidas para aprovação antes do render final.
+3. Gere novos previews PNG apenas dos shots corrigidos e peça aprovação antes do render final (3 processos em paralelo).
+
+## 6. Legado (Eps. 1–3, `padrao/`)
+Se o episódio ainda é do motor SVG: rodar `python3 padrao/tools/testar_cidade.py`, conferir `CIDADE.layers()`, `CIDADE.kit.sentar(...)` e a regra de contorno preto só nos personagens. Também vale a varredura de verde no **MP4 decodificado**, não só nos quadros.

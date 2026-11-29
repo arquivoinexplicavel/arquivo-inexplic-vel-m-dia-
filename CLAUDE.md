@@ -12,20 +12,34 @@ Repositório de produção das animações verticais (TikTok/Reels/Shorts) do ca
 - Legendas: texto do **roteiro do usuário** com o tempo do áudio (o reconhecimento automático erra palavras).
 - Não copiar personagens ou cenas das contas de referência (@orbita.curtas, @aprendendocomvitinho); copiar só o estilo.
 - Antes de mudanças grandes, **analisar, propor e perguntar** ao usuário.
-- Fazer commit e push de tudo na branch `claude/beautiful-keller-qxgio4` (pedido do usuário para continuar em outras janelas).
+- Fazer commit e push de tudo na branch de trabalho indicada pelo usuário (para continuar em outras janelas). Trabalho do `motor3d/`: branch `feat/motor-3d`. (A antiga `claude/beautiful-keller-qxgio4` vale só para o legado `padrao/`.)
 - Respostas ao usuário em **português**.
 
-## PADRÃO DO CANAL (aprovado em 22/11/2026)
+## MOTOR OFICIAL DO EP. 4 EM DIANTE: `motor3d/` (decisão do usuário em 29/11/2026)
 
-**A animação do ep. 2 v4 é o padrão oficial do canal a partir de agora.** Todo episódio novo parte de `padrao/` (motor, cidade v3, Polo oficial, scripts de som, render e codificação). Detalhes e passo a passo: `padrao/LEIAME.md`. Para começar:
+**O `motor3d/` (Three.js, cenário 100% 3D toon + Polo 2D oficial como card + câmera agressiva guiada por shots JSON) é o motor padrão do Ep. 4 em diante.** Os 10 cenários 3D da Cidade do Polo estão aprovados e validados (30/30 combinações com 0 pixel verde, branch `feat/motor-3d`). O `padrao/` **fica intacto, só como legado dos Eps. 1–3** (não alterar, não usar em episódio novo).
+
+- Guias: `motor3d/LEIAME.md` (motor, shots JSON, atuação do Polo, zero verde) e **`motor3d/cenas/LEIAME.md`** (biblioteca de cenários, regras, validação).
+- Uso: `import { criarCena3D } from 'motor3d/cenas/index.js'; criarCena3D(nome, timeOfDay)`. Devolve `scene`, `chao`, `palco`, `limites` (volume seguro da câmera), `exposicao`, `emissivoPolo`, `verde` (`[]` = zero verde) e `luz`.
+- **10 cenários 3D:** `rua`, `apartamento`, `cafe`, `praca`, `beco`, `metro`, `hospital`, `mercado`, `escritorio`, `escola`.
+- **3 horários:** `dia`, `entardecer`, `noite` (30 combinações).
+- Episódio = lista de **shots JSON** em `motor3d/shots/` (`cena`, `timeOfDay`, `cameraStart`, `cameraEnd`, `lookAt`, `pose`, `face`, `sfx`). O renderizador ainda não consome `sfx` (metadado para o script de som).
+- Render: `node motor3d/tools/render3d.js <saida> <quadros> [workerIdx workerCount]`, PNG 1080×1920 a 30 fps, render final com 3 processos em paralelo, **só depois da aprovação dos previews PNG pelo usuário**.
+- Regras de direção (detalhes em `/episodio-viral`): corte seco a cada 2–3 s (máx. 4 s por plano), proibido câmera parada ou zoom tímido de 3% (dolly baixo, contra-plongée, push-in, órbita 20°–30°, macro no rosto), Polo nunca estático, frame 0:00 com ação ou close + conflito, legenda de 1–3 palavras no terço inferior, SFX em quase todo corte, voz ~22 dB acima da música, −14 LUFS.
+- QA (detalhes em `/revisar-episodio`): zero verde em **2 camadas** (`guarda_verde.py` nos PNGs e `guarda_mp4.py` no MP4 decodificado, em malha fechada até 0 px nos critérios A e B), check de movimento por shot, folha de contato a 1 fps, câmera dentro de `meta.limites`, 1080×1920 / 30 fps / duração = narração / sem quadros pretos / −14 LUFS / capa `capa_epX.png`.
+- Lacunas conhecidas do `motor3d/`: legendas, selo, placar, som (`sfx.py`, `duck_music.py`, `mix.sh`) e capa ainda usam as ferramentas do `padrao/`; não há verificação automática de `meta.limites`.
+
+## PADRÃO LEGADO DOS EPS. 1–3 (`padrao/`, aprovado em 22/11/2026)
+
+**A animação do ep. 2 v4 foi o padrão do canal até o Ep. 3.** Vale só para manter ou refazer os Eps. 1–3; para o Ep. 4 em diante use o `motor3d/` acima. Episódio legado parte de `padrao/` (motor, cidade v3, Polo oficial, scripts de som, render e codificação). Detalhes: `padrao/LEIAME.md`. Para começar um episódio legado:
 
 ```bash
 bash padrao/novo_episodio.sh N nome_curto caminho/narracao.wav
 ```
 
-## CIDADE DO POLO (decisão do usuário em 29/11/2026)
+## CIDADE DO POLO 2.5D (legado, `padrao/`; decisão de 29/11/2026)
 
-Biblioteca de cenários 2.5D em `padrao/web/cidade/` (guia: `padrao/web/cidade/LEIAME.md`). **Substitui a cidade v3 do ep. 3 em diante**; o ep. 2 **não** é re-renderizado. Regras: **sem contorno preto grosso nos cenários** (contorno = cor 15% mais escura; o traço preto é só do Polo), 3 camadas de paralaxe (20/60/100%), `timeOfDay` `'dia' | 'entardecer' | 'noite'` (noite azul-escuro + luz quente de poste/janela/abajur, nunca overlay cinza), sombra de contato em tudo que toca o chão e **zero verde** (folhagem ocre/coral/vinho). Locais v1: `rua`, `praca`, `cafe`, `apartamento`, `beco`. Locais v2 (branch `feat/cidade-v2`): `hospital`, `escola`, `metro`, `escritorio`, `mercado`. Previews em `padrao/previews_cidade/`. Testes: `python3 padrao/tools/testar_cidade.py` (0 pixel verde, determinismo, paralaxe ±500 px, compatibilidade com `CIDADE.layers()`); rode antes de qualquer commit na cidade e **olhe os previews** (os testes não pegam camada coberta por outra).
+A Cidade do Polo agora tem a versão 3D oficial em `motor3d/cenas/` (ver seção acima). Esta é a biblioteca 2.5D legada, em `padrao/web/cidade/` (guia: `padrao/web/cidade/LEIAME.md`). Substituiu a cidade v3 no ep. 3; o ep. 2 **não** é re-renderizado. Regras: **sem contorno preto grosso nos cenários** (contorno = cor 15% mais escura; o traço preto é só do Polo), 3 camadas de paralaxe (20/60/100%), `timeOfDay` `'dia' | 'entardecer' | 'noite'` (noite azul-escuro + luz quente de poste/janela/abajur, nunca overlay cinza), sombra de contato em tudo que toca o chão e **zero verde** (folhagem ocre/coral/vinho). Locais v1: `rua`, `praca`, `cafe`, `apartamento`, `beco`. Locais v2 (branch `feat/cidade-v2`): `hospital`, `escola`, `metro`, `escritorio`, `mercado`. Previews em `padrao/previews_cidade/`. Testes: `python3 padrao/tools/testar_cidade.py` (0 pixel verde, determinismo, paralaxe ±500 px, compatibilidade com `CIDADE.layers()`); rode antes de qualquer commit na cidade e **olhe os previews** (os testes não pegam camada coberta por outra).
 
 ## Estado atual
 
@@ -34,6 +48,7 @@ Biblioteca de cenários 2.5D em `padrao/web/cidade/` (guia: `padrao/web/cidade/L
 | 1 — "Já volto" | `video/` (motor em `video/web9/`) | v5 entregue (`video/out/ja_volto_v5_tiktok*.mp4`). **Usa o Polo antigo** (moletom `#F2C230`, sapato preto, sem jeans). Re-renderizar se quiser a série uniforme. |
 | 2 — "Quem devolve a nota vira o cobrador" (parte 2) | `ep2/` | v4: cidade v3 (ruas em 5 camadas, rua em perspectiva, drone), Polo sem barba, placar de notas (HUD em `shots.js`), música com ducking, "whoosh" nos cortes e capa centralizada (`ep2/out/cobrador_ep2_tiktok*.mp4`). |
 | 3 | — | O usuário vai decidir pelos comentários (COBRA ou AVISA). |
+| 4 em diante | `motor3d/` | Motor 3D oficial, 10 cenários x 3 horários validados. Usar `/episodio-viral` e `/revisar-episodio`. |
 | Piloto da cidade v3 | `pilot/` (kit em `video/web9/city2.js`, **aprovado e aplicado no ep. 2**) | Cena-piloto entregue (`pilot/out/piloto_cidade.mp4`): descida de drone, rua da padaria em 5 camadas, rua em perspectiva com quarteirões, carros, fios e pedestres, de dia e de noite. Estilo de cidade escolhido pelo usuário: **misto** (casas e lojas baixas na rua, prédios de 5 a 10 andares atrás). O usuário pediu **ajustes antes de aplicar**; aguardando quais. |
 
 **Estratégia:** `claude/estrategia-viral.md` tem a análise do vídeo "8 etapas pra viralizar" e um **checklist obrigatório** para todo episódio (roteiro e produção). Os pontos principais: gancho sem explicação, placar ou contador, voto só se mudar a história (e mostrar o resultado no episódio seguinte), música a −20 dB da voz subindo nas pausas (`ep2/duck_music.py`), "whoosh" nos cortes e capa com título e Polo no quadrado central.
@@ -44,7 +59,9 @@ Biblioteca de cenários 2.5D em `padrao/web/cidade/` (guia: `padrao/web/cidade/L
 
 `claude/personagens-code.md`: cores, proporções e SVGs (frente, lado, costas, 3 expressões) de 16 personagens + 11 objetos, mais o código (`claude/personagens/codigo/`). Para gerar de novo: `node video/tools/export_fichas.js`.
 
-## Como fazer um episódio novo (receita)
+## Como fazer um episódio (receita legada `padrao/`, Eps. 1–3)
+
+> Para o Ep. 4 em diante siga a seção **MOTOR OFICIAL** e a skill `/episodio-viral`. Os passos de áudio, legendas, codificação e capa abaixo continuam sendo o caminho até o `motor3d/` ter pipeline próprio.
 
 1. Criar `epN/` com `bash padrao/novo_episodio.sh N nome_curto narracao.wav`. Isso copia `padrao/web/` e os scripts (`render_all.sh`, `encode.sh`, `mix.sh`, `sfx.py`, `music.py`, `duck_music.py`) e preenche `ep.conf` com a duração e os quadros.
 2. Áudio: copiar a narração para `epN/input/voiceover_original.wav` (somente leitura). Medir com `ffprobe` e `ebur128`. Quadros = round(duração × 30).
@@ -57,7 +74,7 @@ Biblioteca de cenários 2.5D em `padrao/web/cidade/` (guia: `padrao/web/cidade/L
 9. Verificação: duração = narração, quadros, sem quadros pretos (`blackdetect`) nem trechos congelados (`freezedetect`), loudness. Revisar o vídeo inteiro a 1 quadro por segundo.
 10. Capa: `epN/web/cover.html` → `epN/out/capa_epN.png`.
 
-## Mapa do motor (`padrao/web/` = `ep2/web/`, igual a `video/web9/` + cidade)
+## Mapa do motor legado (`padrao/web/` = `ep2/web/`, igual a `video/web9/` + cidade)
 
 - `lib.js`: easing, `kf`, `mix`, `rng`, câmera `layerT` (camadas com parallax).
 - `characters2.js`: `person(id, opções)`, com vista de frente, `side: true`, `back: true`, **sentado** (`sit: 1`, `sitH`; só de frente, ver `padrao/web/cidade/LEIAME.md`), expressões, mãos (`fist`, `open`, `point`), `hat`, `pale`, `tears` e `fade`. Também `CAST2` (elenco), objetos (`wallet`, `noteNamed`, `suitcase`, `dog`, `fedoraProp`), `povHands` e `steeringWheel`.
