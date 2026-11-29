@@ -37,12 +37,12 @@ SHOTS.push(
 // ============ CENA 2 — A REGRA ============
 const cafeX = 560;
 SHOTS.push(
-  { t0: 5.9, draw(t, T) {                                                       // café: copo, esfera vira fumaça; no fim o pan vai para a direita
-    const p = person('polo', POLO({ x: cafeX, y: 1500, s: CIDADE.poloEscala('cafe', 1500), t: T, face: -0.7, expr: 'neutral' }));
-    const head = { x: cafeX, y: 1500 - 320 * 0.895 };
+  { t0: 5.9, draw(t, T) {                                                       // café: uma figurante paga (esfera vira fumaça); o Polo só observa; no fim o pan vai para a direita
+    const p = person('polo', POLO({ x: cafeX + 40, y: 1500, s: CIDADE.poloEscala('cafe', 1500), t: T, face: -0.8, lx: -1, expr: 'neutral' }));
+    const fx0 = cafeX - 230, fig = person('viz1', { x: fx0, y: 1480, s: CIDADE.poloEscala('cafe', 1480) * 0.95, t: T, face: -0.5, expr: 'neutral', armR: 40, handR: 'open' });
     const pan = 230 * E.in(inv(7.5, 8.45, T));
-    const cup = `<g transform="translate(${cafeX - 150} ${1500 - 150 * 0.9 - 40 * (1 - pop(T, 6.3))}) scale(${f2(1.5 * pop(T, 6.3))})">${orb(0, 0, 36, { t: T, icon: ICO.cup })}</g>`;
-    return { cam: CAM(cafeX - 80 + pan, 1280, 1.45, 1000), layers: [...sc('cafe', 'dia', T, p), fx(cup + orbFlight(T, 6.75, 1.0, { x: head.x + 30, y: 1090 }, { x: 270, y: 930 }, { r: 26, arc: -90 }))] };
+    const cup = `<g transform="translate(${fx0 - 110} ${1480 - 150 * 0.9 - 40 * (1 - pop(T, 6.3))}) scale(${f2(1.5 * pop(T, 6.3))})">${orb(0, 0, 36, { t: T, icon: ICO.cup })}</g>`;
+    return { cam: CAM(cafeX - 110 + pan, 1280, 1.45, 1000), layers: [...sc('cafe', 'dia', T, fig + p), fx(cup + orbFlight(T, 6.75, 1.0, { x: fx0 + 20, y: 1080 }, { x: 200, y: 930 }, { r: 26, arc: -90 }))] };
   } },
 );
 // rua: Polo anda para a direita; o pan chega com a mesma direção do corte anterior
@@ -52,8 +52,8 @@ const ruaCam = (px, z, off, y = 1100) => CAM(px + off, y, z, 960);
 SHOTS.push(
   { t0: 8.45, draw(t, T) {                                                      // aniversário vira partículas
     const px = 420 + 170 * t, off = -120 * (1 - E.out(clamp(t / 1.2)));
-    const ck = `<g transform="translate(${f2(px + 110)} 800) scale(${f2(1.6 * pop(T, 9.35))})">${ICO.cake}</g>`;
-    return { cam: CAM(px + off, 1060, 2.0, 900), layers: [...scr('dia', T, ruaPolo(T, px)), fx((T < 10.0 ? ck : '') + dissolve(T, 10.0, 0.95, px + 110, 800, 1.6, ICO.cake))] };
+    const ck = `<g transform="translate(${f2(px + 165)} 800) scale(${f2(1.6 * pop(T, 9.35))})">${ICO.cake}</g>`, ped = person('viz2', { x: px + 165, y: 1150, s: 0.58, t: T, face: 1, side: true, walk: T * 7, expr: 'neutral' });
+    return { cam: CAM(px + off, 1060, 2.0, 900), layers: [...scr('dia', T, ped + ruaPolo(T, px)), fx((T < 10.0 ? ck : '') + dissolve(T, 10.0, 0.95, px + 165, 800, 1.6, ICO.cake))] };
   } },
   { t0: 11.0, draw(t, T) {                                                      // outra pessoa paga: a lembrança sai e some "para sempre"
     const px = 380 + 150 * t, mx = px + 160 + 20 * t, off = -120 * (1 - E.out(clamp(t / 1.0)));

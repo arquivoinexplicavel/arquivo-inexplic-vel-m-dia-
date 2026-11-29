@@ -7,7 +7,7 @@ Previews de aprovação: `ep3/out/previews/` (0:00 mercado, metrô sentado, hosp
 ## Arquivos
 - `web/shots.js`: 26 cenas, cortes lidos do áudio. `web/ep3_fx.js`: esferas, fumaça, ícones, HUD, avô, caixa do mercado, celular.
 - `web/characters2.js` (cópia do ep3): lágrimas em `#9cc4ff` (azul-periwinkle). Com `#8fd0f0` a borda anti-aliasing sobre o moletom amarelo gerava pixels verde-menta (1 a 111 por quadro nos closes chorando).
-- `work/words.json` + `work/transcript.txt` + `web/words.js`: legendas. **O texto vem do reconhecimento automático, revisado por mim; o roteiro do usuário não foi enviado.** Duas dúvidas: "a lembrança *sai* da sua cabeça" (o áudio foi transcrito como "paga da") e "você *está* aí" (o roteiro do usuário dizia "você tá aí").
+- `work/words.json` + `work/transcript.txt` + `web/words.js`: legendas. **O texto vem do reconhecimento automático, revisado por mim; o roteiro do usuário não foi enviado.** Texto confirmado pelo usuário: "a lembrança apaga da sua cabeça" e "você tá aí".
 
 ## Linha do tempo (T em s, do áudio)
 | T | Cena | Local |
@@ -27,3 +27,8 @@ Previews de aprovação: `ep3/out/previews/` (0:00 mercado, metrô sentado, hosp
 
 ## Pendências antes do render
 Aprovação dos previews, `sfx.py` (CUES), `music.py`, `mix.sh`, `render_all.sh`, `encode.sh`, capa.
+
+## Revisão 29/11
+- Cena 2: figurantes pagam (café e bolo); o Polo só observa. O contador cai só no metrô.
+- Receita: "CUSTO: MEMÓRIAS DO AVÔ". Título final: "QUAL VOCÊ GUARDARIA?".
+- Em aberto: a cena 1 (gancho) ainda mostra o Polo pagando com o contador em 3.

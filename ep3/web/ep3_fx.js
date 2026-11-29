@@ -104,7 +104,7 @@ function HUD(T) {
     return s;
   }
   s += counterPill(T, 700, 214);
-  if (T >= 78.3) s += titleText(['QUAL MEMÓRIA VOCÊ', 'NUNCA VENDERIA?'], 540, 330, 76, E.out(clamp((T - 78.3) / 0.35)), 0.85 + 0.15 * E.back(clamp((T - 78.3) / 0.35)));
+  if (T >= 78.3) s += titleText(['QUAL VOCÊ', 'GUARDARIA?'], 540, 330, 76, E.out(clamp((T - 78.3) / 0.35)), 0.85 + 0.15 * E.back(clamp((T - 78.3) / 0.35)));
   return s;
 }
 
@@ -167,8 +167,7 @@ function receita(T, a) {
    <text y="-322" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="58" fill="#7a3b10">RECEITA URGENTE</text>
    ${[0, 1, 2].map(i => `<rect x="-270" y="${-230 + i * 56}" width="${[470, 380, 430][i]}" height="22" rx="11" fill="#e2cdb0"/>`).join('')}
    <rect x="-290" y="-30" width="580" height="330" rx="22" fill="#2a1608" stroke="#ffb347" stroke-width="5"/>
-   <text y="40" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="52" fill="#ffd27a" opacity="${ln(44.82)}">PREÇO:</text>
-   <text y="120" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="58" fill="#ffb347" opacity="${f2(glow * ln(45.8))}">TODAS AS</text>
-   <text y="190" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="58" fill="#ffb347" opacity="${f2(glow * ln(46.5))}">MEMÓRIAS</text>
-   <text y="260" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="58" fill="#ffb347" opacity="${f2(glow * ln(47.05))}">COM ELE</text></g></g>`;
+   <text y="40" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="52" fill="#ffd27a" opacity="${ln(44.82)}">CUSTO:</text>
+   <text y="120" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="58" fill="#ffb347" opacity="${f2(glow * ln(45.8))}">MEMÓRIAS</text>
+   <text y="190" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="58" fill="#ffb347" opacity="${f2(glow * ln(47.05))}">DO AVÔ</text></g></g>`;
 }
