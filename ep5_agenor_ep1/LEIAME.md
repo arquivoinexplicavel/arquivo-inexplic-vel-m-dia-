@@ -2,7 +2,7 @@
 
 Branch de trabalho: `claude/serie-agenor-ep1-vswgpr` (cópia em `feat/serie-agenor-ep1`, se criada). Motor: `motor3d/` com os 15 cenários (Pacote 3).
 Narração do usuário: `input/voiceover_original.wav` (somente leitura, **70,03 s**, 24 kHz mono → **2101 quadros a 30 fps**).
-**Status: previews PNG para aprovação. NÃO houve render final.**
+**Status: previews aprovados; render final entregue** (`out/r17_e_4_dias_pro_despejo_tiktok.mp4`, `_tiktok_sem_musica.mp4`, `out/capa_ep5_agenor_ep1.png`, `out/folha_contato_1fps.png`; HQ em `renders/`, ignorado pelo git). QA: 2101 quadros / 70,033 s / 0 quadros pretos / 0 congelados / −14,0 LUFS / pico −1,1 dBFS; PNGs 0 px verde; MP4 decodificado com ringing residual do 4:2:0 (TikTok A 1751 px, B 1780 px; HQ A 162, B 145 px em 2101 quadros), tolerância aceita. O loop `guarda_mp4.py` piora o resultado e foi removido do `qa_verde_mp4.sh`.
 
 **Premissa da série: "Polo quer voltar pra casa."** Aqui "casa" é o barraco que ele está prestes a perder. AFASTA: aviso de despejo (s01–s07), carteira R$ 17 e geladeira vazia (s08–s11), mercado (s12–s14), ponte (s15–s17). APROXIMA: o estalo na fila do metrô (s18–s21), o café (s22–s25), a volta com R$ 65 (s26–s30).
 
