@@ -8,15 +8,30 @@ import json, re, unicodedata
 
 ASR = json.load(open('ep4/work/words_medium.json'))
 FALA = json.load(open('ep4/work/fala.json'))
-ROTEIRO = open('ep4/work/transcript.txt', encoding='utf-8').read().split()
+import difflib
+ROTEIRO = [t for t in open('ep4/work/roteiro_usuario.txt', encoding='utf-8').read().split() if t not in ('—', '-', '–')]
+open('ep4/work/transcript.txt', 'w', encoding='utf-8').write(' '.join(ROTEIRO) + '\n')   # transcript.txt = o roteiro do usuário em uma linha
 
 asr = [w for seg in ASR for w in seg['words']]
 norm = lambda s: ''.join(c for c in unicodedata.normalize('NFD', s.lower()) if c.isalnum() and unicodedata.category(c) != 'Mn')
-# 1) casa roteiro x ASR palavra a palavra (mesma contagem; o roteiro corrige "viria"→"virei", "dez"→"10" etc.)
-assert len(asr) == len(ROTEIRO), f'roteiro tem {len(ROTEIRO)} palavras e o ASR {len(asr)}: ajuste ep4/work/transcript.txt'
-palavras = []
-for r, a in zip(ROTEIRO, asr):
-    palavras.append({'w': r, 's': a['s'], 'e': a['e']})
+# 1) alinha o ROTEIRO do usuário (texto) com o ASR (só tempos) por difflib: o texto é sempre o do roteiro; palavras que o ASR ouviu diferente
+#    ("abri"/"abrir", "dez"/"10") recebem o tempo da vizinhança. Palavra do roteiro sem par no ASR é interpolada entre as vizinhas.
+rn, an = [norm(w) for w in ROTEIRO], [norm(w['w']) for w in asr]
+tempo = [None] * len(ROTEIRO)
+for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, rn, an, autojunk=False).get_opcodes():
+    if tag == 'equal':
+        for k in range(i2 - i1): tempo[i1 + k] = (asr[j1 + k]['s'], asr[j1 + k]['e'])
+    elif tag == 'replace' and j2 > j1:
+        a0, a1 = asr[j1]['s'], asr[j2 - 1]['e']; n = i2 - i1
+        for k in range(n): tempo[i1 + k] = (a0 + (a1 - a0) * k / n, a0 + (a1 - a0) * (k + 1) / n)
+for i, t in enumerate(tempo):
+    if t is None:                                                       # interpola entre vizinhas
+        l = next((j for j in range(i - 1, -1, -1) if tempo[j]), None); r = next((j for j in range(i + 1, len(tempo)) if tempo[j]), None)
+        t0 = tempo[l][1] if l is not None else 0.0; t1 = tempo[r][0] if r is not None else t0 + 0.3
+        vazio = [j for j in range(i, len(tempo)) if tempo[j] is None and (r is None or j < r)]; k = vazio.index(i); n = len(vazio)
+        tempo[i] = (t0 + (t1 - t0) * k / n, t0 + (t1 - t0) * (k + 1) / n)
+print('palavras roteiro:', len(ROTEIRO), '| ASR:', len(asr), '| pareadas por texto:', sum(1 for a, b in zip(rn, an) if a == b) if False else 'ver difflib')
+palavras = [{'w': r, 's': t[0], 'e': t[1]} for r, t in zip(ROTEIRO, tempo)]
 
 # 2) prende os tempos à fala medida no áudio: palavra que cai em silêncio é puxada para o próximo trecho falado
 def trecho(t):
@@ -52,7 +67,7 @@ for i, p in enumerate(palavras):
         else: fecha()
 fecha()
 
-COR = {'10': 'vermelho', 'minutos': 'vermelho', 'minutos.': 'vermelho', 'relógio': 'ambar', 'invisível': 'ambar', 'pai': 'ambar', 'vermelha': 'vermelho', 'dois': 'vermelho',
+COR = {'dez': 'vermelho', '10': 'vermelho', 'minutos': 'vermelho', 'minutos.': 'vermelho', 'relógio': 'ambar', 'invisível': 'ambar', 'pai': 'ambar', 'vermelha': 'vermelho', 'dois': 'vermelho',
        'abracei': 'ambar', 'subir': 'ambar', 'desistir': 'ambar', 'zerando': 'vermelho', 'café': 'ambar', 'ocupado.': 'ambar', 'entendi.': 'vermelho'}
 saida = []
 for k, c in enumerate(chunks):
@@ -63,7 +78,7 @@ for k, c in enumerate(chunks):
     for w in c:
         txt = w['w'].upper()
         d = {'w': txt}
-        cor = COR.get(w['w'].lower())
+        cor = COR.get(re.sub(r'[.,?!…]+$', '', w['w'].lower()))
         if cor: d['cor'] = cor
         ws.append(d)
     saida.append({'t0': round(max(0, t0), 3), 't1': round(t1, 3), 'palavras': ws})

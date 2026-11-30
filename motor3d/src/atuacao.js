@@ -8,7 +8,7 @@ const osc = (hz, t, ph = 0) => Math.sin(2 * Math.PI * hz * t + ph);
 // voz(ctx,t) = 0..1 com rampa curta; sil(t) = abre/fecha tipo sílaba. Sem ctx.fala, cada pose usa as janelas fixas do protótipo.
 const voz = (ctx, t) => ctx && ctx.fala ? ctx.fala.reduce((m, [a, b]) => Math.max(m, env(t, a, b, 0.05)), 0) : null;
 const sil = (t) => Math.abs(Math.sin(t * 11.3 + 0.8 * Math.sin(t * 3.1))) * (0.55 + 0.45 * Math.pow(Math.sin(t * 2.7 + 1), 2));
-const boca = (ctx, t, modo, padrao) => { const v = voz(ctx, t); if (modo === 'fechada') return 0; return v === null ? padrao : clamp(v * (0.15 + 0.95 * sil(t))); };
+const boca = (ctx, t, modo, padrao) => { const v = voz(ctx, t); if (modo === 'fechada') return 0; return v === null ? padrao : clamp(v * (0.3 + 0.7 * sil(t))); };
 
 // gota de suor cartunesca (desenhada por cima do Polo, em coordenadas 2D da cabeça: centro (0,-320), r=84)
 function gotaSuor(s, k) {
@@ -52,7 +52,7 @@ export function poseShot(shot, tGlobal, ctx) {
     const armL = kf(sk, [[0, 14], [0.5, 56], [1.2, 40], [1.8, 70], [2.0, 64]]) + 7 * osc(1.4, s, 0.6) * gest;
     const bendL = 22 + 12 * osc(1.4, s, 2) * gest;
     const aponta = sk > 0.45 && sk < 1.0;
-    const blink = [[0.78, 0.92], [1.5, 1.64]].reduce((m, [a, b]) => Math.max(m, sk > a && sk < b ? Math.sin((sk - a) / (b - a) * Math.PI) : 0), 0);
+    const blink = 0;                                                                              // só o piscar automático do person() (0,14 s a cada ~3 s)
     st.d = { face: 0.1 * osc(0.6, s), lx: F.olhar ? F.olhar[0] : 0.2 * osc(0.4, s), ly: F.olhar ? F.olhar[1] : -0.05, t: tGlobal, expr: F.expr || 'happy',
       mouth: boca(ctx, tGlobal, P.boca, clamp(fala * (0.15 + 0.95 * sil(s)))), blink, headTilt: 2.4 * osc(0.8, s) - 4 * env(sk, 0.45, 0.8, 0.15) + 3,
       armL, bendL, armR, bendR, handR: aponta ? 'point' : 'open', handL: 'open', tilt: 6 * smooth(clamp(s / 0.45)) + 1.5 * osc(1.9, s), squash: 0.012 * osc(2.1, s) * gest };

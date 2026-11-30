@@ -15,11 +15,14 @@ const pad = v => String(v).padStart(2, '0');
 
 function contador(t) {
   const c = HUD.contador.find(x => t >= x.t0 && t < x.t1); if (!c) return null;
-  const u = (t - c.t0) / (c.t1 - c.t0); let v, tdeg = null;
-  if (c.tipo === 'fixo') v = c.valor;
-  else if (c.tipo === 'desce') { const n = c.de - c.ate + 1, k = Math.min(n - 1, Math.floor(u * n)); v = c.de - k; tdeg = c.t0 + k / n * (c.t1 - c.t0); }
-  else { const n = c.ate - c.de + 1, k = Math.min(n - 1, Math.floor(u * n)); v = c.de + k; tdeg = c.t0 + k / n * (c.t1 - c.t0); }
-  return { c, v, tdeg, u };
+  const u = (t - c.t0) / (c.t1 - c.t0); let seg, tdeg = null;                           // seg = segundos totais mostrados em mm:ss (10:00 = 600 s)
+  if (c.tipo === 'fixo') seg = c.valor * 60;
+  else {
+    const dir = c.tipo === 'desce' ? -1 : 1, n = Math.abs(c.ate - c.de);                // n minutos percorridos, relógio corrido (os segundos giram)
+    seg = Math.round((c.de + dir * n * u) * 60);
+    const k = Math.floor(n * u + 1e-9); tdeg = c.t0 + k / n * (c.t1 - c.t0);               // pulso a cada minuto cheio
+  }
+  return { c, seg, tdeg, u };
 }
 function vinheta(t) {
   const x = HUD.vinheta.find(v => t >= v.t0 && t < v.t1); if (!x) return;
@@ -30,7 +33,7 @@ function vinheta(t) {
 }
 function desenhaContador(t) {
   const s = contador(t); if (!s) return;
-  const { c, v, tdeg } = s, [hex, rgb] = COR[c.cor];
+  const { c, seg, tdeg } = s, [hex, rgb] = COR[c.cor];
   const fade = (c.t0 === 0 ? 1 : clamp((t - c.t0) / 0.2)) * clamp((c.t1 - t) / 0.2);                // o contador já está lá no quadro 0:00
   // pulso a cada degrau (escala) + brilho respirando
   const pulsoDegrau = tdeg === null ? 0 : Math.max(0, 1 - (t - tdeg) / 0.3);
@@ -43,7 +46,7 @@ function desenhaContador(t) {
   g.lineWidth = 7; g.strokeStyle = hex; g.stroke(); g.shadowBlur = 0;
   g.textAlign = 'center'; g.textBaseline = 'alphabetic';
   g.font = '700 38px Fredoka'; g.fillStyle = 'rgba(255,255,255,0.88)'; g.fillText(HUD.rotulo, 0, -44);
-  g.font = '700 118px Fredoka'; g.shadowColor = `rgba(${rgb},0.9)`; g.shadowBlur = glow * 0.6; g.fillStyle = hex; g.fillText(`00:${pad(v)}`, 0, 52); g.shadowBlur = 0;
+  g.font = '700 118px Fredoka'; g.shadowColor = `rgba(${rgb},0.9)`; g.shadowBlur = glow * 0.6; g.fillStyle = hex; g.fillText(`${pad(Math.floor(seg / 60))}:${pad(seg % 60)}`, 0, 52); g.shadowBlur = 0;
   g.restore();
 }
 function larguraLinha(ws, fs) { g.font = `700 ${fs}px Fredoka`; return ws.reduce((a, w) => a + g.measureText(w.w).width, 0) + g.measureText(' ').width * (ws.length - 1); }

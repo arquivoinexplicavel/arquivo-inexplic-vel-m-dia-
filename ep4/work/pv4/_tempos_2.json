@@ -1,0 +1,23 @@
+{
+ "resumo": {
+  "frames": 1,
+  "init_ms": 1204,
+  "ms_por_frame_total": 2840,
+  "ms_cena_svg_mais_render": 457,
+  "ms_captura_png": 2383,
+  "svg_ms": 35,
+  "render_ms": 346,
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "draw_calls": 175,
+  "triangulos": 131946,
+  "verde_em_materiais": []
+ },
+ "tempos": [
+  {
+   "f": 570,
+   "quadro": 457,
+   "captura": 2383,
+   "total": 2840
+  }
+ ]
+}

@@ -15,7 +15,7 @@ window.capa = async (src) => {
   // contador no topo do quadrado central
   g.save(); g.translate(540, 520); g.shadowColor = 'rgba(255,58,46,0.95)'; g.shadowBlur = 40; g.fillStyle = 'rgba(20,6,10,0.7)'; g.beginPath(); g.roundRect(-190, -88, 380, 176, 44); g.fill();
   g.lineWidth = 7; g.strokeStyle = '#ff4a3c'; g.stroke(); g.shadowBlur = 0; g.font = '700 38px Fredoka'; g.fillStyle = 'rgba(255,255,255,0.88)'; g.fillText('PAI', 0, -44);
-  g.font = '700 118px Fredoka'; g.shadowColor = 'rgba(255,58,46,0.9)'; g.shadowBlur = 26; g.fillStyle = '#ff4a3c'; g.fillText('00:10', 0, 52); g.restore();
+  g.font = '700 118px Fredoka'; g.shadowColor = 'rgba(255,58,46,0.9)'; g.shadowBlur = 26; g.fillStyle = '#ff4a3c'; g.fillText('10:00', 0, 52); g.restore();
   // título
   for (const [txt, y, cor, fs] of [['OS ÚLTIMOS', 1300, BRANCO, 150], ['10 MINUTOS', 1450, '#ffb81f', 168]]) {
     g.font = `700 ${fs}px Fredoka`; g.lineWidth = Math.round(fs * 0.2); g.strokeStyle = PRETO; g.strokeText(txt, 540, y); g.fillStyle = cor; g.fillText(txt, 540, y);

@@ -125,13 +125,13 @@ for i, s in enumerate(SH):
 # contador: um "tick" a cada degrau; estouro no "parou"; notas subindo quando volta a subir
 for c in HUD['contador']:
     if c['tipo'] == 'desce':
-        n = c['de'] - c['ate'] + 1
-        for k in range(n): add(c['t0'] + k / n * (c['t1'] - c['t0']), tick(0.16), 'tick do contador' if k == 0 else None, 'cada degrau do contador')
+        n = c['de'] - c['ate']                                   # n minutos percorridos; um tick a cada minuto cheio (relógio corrido mm:ss)
+        for k in range(n + 1): add(c['t0'] + k / n * (c['t1'] - c['t0']), tick(0.16), 'tick do contador' if k == 0 else None, 'cada minuto cheio do contador')
     elif c['tipo'] == 'sobe':
-        n = c['ate'] - c['de'] + 1
+        n = c['ate'] - c['de']
         for k in range(n): add(c['t0'] + k / n * (c['t1'] - c['t0']), noteb(660 * 2 ** ((k % 12) / 12 * 0 + [0, 2, 4, 7, 9][k % 5] / 12), 0.35, 0.05), 'notas subindo' if k == 0 else None, 'o número volta a subir (âmbar)')
     if c.get('parou'): add(c['parou'], thump(50, 0.7, 0.3), 'parou de descer', 'o contador congela')
-add(0.0, shimmer(1.2, 0.05), 'brilho vermelho', 'gancho: contador 00:10')
+add(0.0, shimmer(1.2, 0.05), 'brilho vermelho', 'gancho: contador 10:00')
 # ---------- saída ----------
 pk = np.abs(out).max(); print('peak', round(pk, 3))
 os.makedirs('audio', exist_ok=True); os.makedirs('work', exist_ok=True)

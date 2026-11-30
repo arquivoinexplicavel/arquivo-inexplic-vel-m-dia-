@@ -1,10 +1,10 @@
 {
   "nome": "HUD do Ep. 4 — contador do pai, vinheta e pergunta final (sem verde: só vermelho, âmbar, branco e preto)",
-  "formato": "hh:mm — 00:10 = 10 minutos; 00:02 = 2 minutos (a narração fala em minutos)",
+  "formato": "mm:ss — 10:00 = 10 minutos; 02:00 = 2 minutos (o relógio corre de verdade: 10:00 → 02:00 em 14,3 s; depois 02:00 → 23:00 subindo)",
   "rotulo": "PAI",
   "contador": [
     { "t0": 0.00,  "t1": 3.95,  "tipo": "fixo",  "valor": 10, "cor": "vermelho", "pulso": 1.4, "descricao": "gancho: acabou de cair para 10 minutos" },
-    { "t0": 23.10, "t1": 37.40, "tipo": "desce", "de": 10, "ate": 2, "cor": "vermelho", "pulso": 1.4, "descricao": "a corrida: cada degrau é um minuto a menos" },
+    { "t0": 23.10, "t1": 37.40, "tipo": "desce", "de": 10, "ate": 2, "cor": "vermelho", "pulso": 1.4, "descricao": "a corrida: relógio corrido de 10:00 a 02:00" },
     { "t0": 37.40, "t1": 52.50, "tipo": "fixo",  "valor": 2, "cor": "vermelho", "pulso": 2.0, "parou": 50.26, "descricao": "faltavam dois minutos; 'parou de descer' em 50,26 s" },
     { "t0": 52.50, "t1": 63.20, "tipo": "sobe",  "de": 2, "ate": 23, "cor": "ambar", "pulso": 0.8, "descricao": "volta a subir, em âmbar" }
   ],

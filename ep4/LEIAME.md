@@ -8,7 +8,7 @@ Branch `feat/ep4-ultimos-10-minutos`. Narração do usuário: `input/voiceover_o
 | Arquivo | Papel |
 |---|---|
 | `../motor3d/shots/ep4.json` | roteiro em 28 shots (câmera, pose, face, props, `sfx`, `fala` = trechos falados medidos no áudio). **Manda em tudo.** |
-| `hud.json` | contador do pai (`00:10` → desce → `00:02` → sobe em âmbar), vinheta e pergunta final |
+| `hud.json` | contador do pai (`10:00` → desce → `02:00` → sobe em âmbar, formato mm:ss), vinheta e pergunta final |
 | `work/transcript.txt` | texto das legendas (roteiro reconstruído do áudio — **confirmar com o roteiro original**) |
 | `work/legendas.json` | gerado por `tools/legendas.py` (1–3 palavras por vez, tempos presos à fala real) |
 | `web/overlay.html/.js`, `tools/compor.js` | camada 2D (contador, vinheta, legendas, pergunta) por cima dos quadros 3D |

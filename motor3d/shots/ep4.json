@@ -501,7 +501,7 @@
    "t1": 15.55,
    "descricao": "Push-in firme no Polo na mesa sob a luminária quente: o celular vibra, ele perde a paciência e recusa (palma aberta, cabeça que não)",
    "cena": "escritorio",
-   "timeOfDay": "noite",
+   "timeOfDay": "dia",
    "cameraStart": {
     "fov": 66,
     "roll": -3,
@@ -568,7 +568,7 @@
    "t1": 17.9,
    "descricao": "Órbita de 27° (az −38° → −11°) com push-in: \"eu disse que tava ocupado\" — gesto impaciente de dispensa",
    "cena": "escritorio",
-   "timeOfDay": "noite",
+   "timeOfDay": "dia",
    "cameraStart": {
     "fov": 62,
     "roll": 3,
@@ -636,7 +636,7 @@
    "t1": 20.4,
    "descricao": "Dolly lateral na plataforma acompanhando o Polo que anda rápido com o celular aceso na mão (notificação); túnel iluminado ao fundo",
    "cena": "metro",
-   "timeOfDay": "noite",
+   "timeOfDay": "dia",
    "cameraStart": {
     "fov": 70,
     "roll": -3,
@@ -706,7 +706,7 @@
    "t1": 23.1,
    "descricao": "Mesmo eixo e sentido, câmera mais perto: ele enfia o celular no bolso do moletom sem ler e acelera",
    "cena": "metro",
-   "timeOfDay": "noite",
+   "timeOfDay": "dia",
    "cameraStart": {
     "fov": 72,
     "roll": 3,
