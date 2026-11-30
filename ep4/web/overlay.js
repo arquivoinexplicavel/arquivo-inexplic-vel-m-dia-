@@ -26,7 +26,8 @@ function contador(t) {
 }
 function vinheta(t) {
   const x = HUD.vinheta.find(v => t >= v.t0 && t < v.t1); if (!x) return;
-  const k = (x.t0 === 0 ? 1 : clamp((t - x.t0) / 0.25)) * clamp((x.t1 - t) / 0.25), p = 0.75 + 0.25 * Math.sin(t * 2 * Math.PI * 1.3);
+  const ant = HUD.vinheta.some(y => y !== x && Math.abs(y.t1 - x.t0) < 1e-6), prox = HUD.vinheta.some(y => y !== x && Math.abs(y.t0 - x.t1) < 1e-6);
+  const k = (x.t0 === 0 || ant ? 1 : clamp((t - x.t0) / 0.25)) * (prox ? 1 : clamp((x.t1 - t) / 0.25)), p = 0.75 + 0.25 * Math.sin(t * 2 * Math.PI * 1.3);
   const gr = g.createRadialGradient(W / 2, H / 2, H * 0.30, W / 2, H / 2, H * 0.70);
   gr.addColorStop(0, `rgba(${COR[x.cor][1]},0)`); gr.addColorStop(1, `rgba(${COR[x.cor][1]},${(x.forca * p * k).toFixed(3)})`);
   g.fillStyle = gr; g.fillRect(0, 0, W, H);
@@ -34,7 +35,8 @@ function vinheta(t) {
 function desenhaContador(t) {
   const s = contador(t); if (!s) return;
   const { c, seg, tdeg } = s, [hex, rgb] = COR[c.cor];
-  const fade = (c.t0 === 0 ? 1 : clamp((t - c.t0) / 0.2)) * clamp((c.t1 - t) / 0.2);                // o contador já está lá no quadro 0:00
+  const ant = HUD.contador.some(x => x !== c && Math.abs(x.t1 - c.t0) < 1e-6), prox = HUD.contador.some(x => x !== c && Math.abs(x.t0 - c.t1) < 1e-6);
+  const fade = (c.t0 === 0 || ant ? 1 : clamp((t - c.t0) / 0.2)) * (prox ? 1 : clamp((c.t1 - t) / 0.2));   // fade só nas pontas: nas emendas (37,4 s e 52,5 s) o contador não pisca
   // pulso a cada degrau (escala) + brilho respirando
   const pulsoDegrau = tdeg === null ? 0 : Math.max(0, 1 - (t - tdeg) / 0.3);
   const parou = c.parou ? Math.max(0, 1 - Math.abs(t - c.parou - 0.15) / 0.5) : 0;                 // "parou de descer": estouro de brilho
