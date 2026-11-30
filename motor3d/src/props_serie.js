@@ -142,16 +142,15 @@ export function criarPropsSerie(cena, kit, S) {
     const m = new THREE.Group(); const pano = T('#d8584a'), pano2 = T('#f6ecdc'), perna = T('#6a4a3a');
     B(m, -0.6, 0.6, 0.76, 0.8, -0.3, 0.3, T('#c8a078')); for (const [x, z] of [[-0.55, -0.25], [0.55, -0.25], [-0.55, 0.25], [0.55, 0.25]]) B(m, x - 0.02, x + 0.02, 0, 0.76, z - 0.02, z + 0.02, perna, { cast: false });
     B(m, -0.64, 0.64, 0.5, 0.8, 0.3, 0.325, pano, { cast: false }); for (let i = -3; i <= 3; i++) B(m, i * 0.17 - 0.05, i * 0.17 + 0.05, 0.5, 0.8, 0.3, 0.326, pano2, { cast: false });   // toalha frontal listrada
-    { const t = new THREE.Group(); t.position.set(-0.52, 0.8, 0.0); m.add(t);                                         // garrafa térmica grande vermelha
+    { const t = new THREE.Group(); t.position.set(0.5, 0.8, -0.05); m.add(t);                                         // garrafa térmica grande vermelha
       cil(t, 0.09, 0.09, 0.34, T('#c8383c'), 0, 0.17, 0, 22); cil(t, 0.092, 0.092, 0.03, T('#b4bccb'), 0, 0.355, 0, 22); cil(t, 0.04, 0.04, 0.05, T('#8a93a4'), 0, 0.395, 0, 14); esf(t, 0.012, T('#8a93a4'), 0.1, 0.25, 0); }
     for (const [x, z, n] of [[0.05, -0.08, 8], [0.18, 0.06, 6], [-0.08, 0.1, 5]]) { const pi = new THREE.Group(); pi.position.set(x, 0.8, z); m.add(pi);
       for (let i = 0; i < n; i++) cil(pi, 0.04 + i * 0.0006, 0.028, 0.06, T(i % 2 ? '#f6ecdc' : '#efe2cc'), 0, 0.03 + i * 0.016, 0, 16, { cast: false }); }
-    { const a = new THREE.Group(); a.position.set(0.4, 0.8, 0.0); m.add(a); cil(a, 0.065, 0.06, 0.15, T('#f6f2f6'), 0, 0.075, 0, 18); cil(a, 0.068, 0.068, 0.025, T('#4a5aa0'), 0, 0.162, 0, 18); }
+    { const a = new THREE.Group(); a.position.set(-0.5, 0.8, 0.0); m.add(a); cil(a, 0.065, 0.06, 0.15, T('#f6f2f6'), 0, 0.075, 0, 18); cil(a, 0.068, 0.068, 0.025, T('#4a5aa0'), 0, 0.162, 0, 18); }
     { const l = new THREE.Group(); l.position.set(0.52, 0.8, 0.1); m.add(l); cil(l, 0.07, 0.07, 0.07, T('#b4bccb'), 0, 0.035, 0, 18); for (let i = 0; i < 4; i++) cil(l, 0.019, 0.019, 0.004, T('#e8b84a'), -0.03 + i * 0.02, 0.074 + (i % 2) * 0.004, (i % 2) * 0.02 - 0.01, 12, { cast: false }); }
     const placa = canvasTex(512, 200, (g, w, h) => { g.fillStyle = '#f6ecdc'; g.beginPath(); g.roundRect(6, 6, w - 12, h - 12, 26); g.fill(); g.lineWidth = 10; g.strokeStyle = '#d8584a'; g.stroke();
       g.textAlign = 'center'; g.fillStyle = '#b8281f'; g.font = '700 96px Fredoka'; g.fillText('CAFÉ', w / 2 - 6, 104); g.font = '700 54px Fredoka'; g.fillStyle = '#7a3a24'; g.fillText('QUENTINHO', w / 2, 168); });
-    const sg = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.242), new THREE.MeshBasicMaterial({ map: placa, fog: false, side: THREE.DoubleSide })); sg.position.set(0.42, 1.0, 0.1); sg.rotation.x = -0.1; m.add(sg);
-    B(m, 0.41, 0.43, 0.8, 0.9, 0.09, 0.11, perna, { cast: false });
+    const sg = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.242), new THREE.MeshBasicMaterial({ map: placa, fog: false, side: THREE.DoubleSide })); sg.position.set(0.0, 0.64, 0.345); sg.scale.setScalar(0.8); m.add(sg);   // placa na frente da toalha (abaixo da linha do rosto do Polo)
     P.mesaVenda = add(m);
   }
 
