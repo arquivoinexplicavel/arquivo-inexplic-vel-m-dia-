@@ -21,7 +21,7 @@ Repositório de produção das animações verticais (TikTok/Reels/Shorts) do ca
 
 - Guias: `motor3d/LEIAME.md` (motor, shots JSON, atuação do Polo, zero verde) e **`motor3d/cenas/LEIAME.md`** (biblioteca de cenários, regras, validação).
 - Uso: `import { criarCena3D } from 'motor3d/cenas/index.js'; criarCena3D(nome, timeOfDay)`. Devolve `scene`, `chao`, `palco`, `limites` (volume seguro da câmera), `exposicao`, `emissivoPolo`, `verde` (`[]` = zero verde) e `luz`.
-- **15 cenários 3D:** `rua`, `apartamento`, `cafe`, `praca`, `beco`, `metro`, `hospital`, `mercado`, `escritorio`, `escola` (Pacotes 1 e 2, aprovados) + `quarto`, `cozinha`, `vagao`, `terraco`, `ponte` (Pacote 3, branch `feat/cidade-3d-pacote-3`, **aguardando aprovação dos previews**).
+- **15 cenários 3D:** `rua`, `apartamento`, `cafe`, `praca`, `beco`, `metro`, `hospital`, `mercado`, `escritorio`, `escola` (Pacotes 1 e 2) + `quarto`, `cozinha`, `vagao`, `terraco`, `ponte` (Pacote 3, **aprovado pelo usuário**; 45/45 combinações com 0 pixel verde; vem da branch `feat/cidade-3d-pacote-3`, merge na `feat/motor-3d` pelo usuário).
 - **3 horários:** `dia`, `entardecer`, `noite` (45 combinações).
 - Episódio = lista de **shots JSON** em `motor3d/shots/` (`cena`, `timeOfDay`, `cameraStart`, `cameraEnd`, `lookAt`, `pose`, `face`, `sfx`). O renderizador ainda não consome `sfx` (metadado para o script de som).
 - Render: `node motor3d/tools/render3d.js <saida> <quadros> [workerIdx workerCount]`, PNG 1080×1920 a 30 fps, render final com 3 processos em paralelo, **só depois da aprovação dos previews PNG pelo usuário**.
@@ -48,7 +48,7 @@ A Cidade do Polo agora tem a versão 3D oficial em `motor3d/cenas/` (ver seção
 | 1 — "Já volto" | `video/` (motor em `video/web9/`) | v5 entregue (`video/out/ja_volto_v5_tiktok*.mp4`). **Usa o Polo antigo** (moletom `#F2C230`, sapato preto, sem jeans). Re-renderizar se quiser a série uniforme. |
 | 2 — "Quem devolve a nota vira o cobrador" (parte 2) | `ep2/` | v4: cidade v3 (ruas em 5 camadas, rua em perspectiva, drone), Polo sem barba, placar de notas (HUD em `shots.js`), música com ducking, "whoosh" nos cortes e capa centralizada (`ep2/out/cobrador_ep2_tiktok*.mp4`). |
 | 3 | — | O usuário vai decidir pelos comentários (COBRA ou AVISA). |
-| 4 em diante | `motor3d/` | Motor 3D oficial, 15 cenários x 3 horários (45 combinações; Pacote 3 em aprovação). Usar `/episodio-viral` e `/revisar-episodio`. |
+| 4 em diante | `motor3d/` | Motor 3D oficial, 15 cenários x 3 horários (45 combinações validadas). Usar `/episodio-viral` e `/revisar-episodio`. |
 | Piloto da cidade v3 | `pilot/` (kit em `video/web9/city2.js`, **aprovado e aplicado no ep. 2**) | Cena-piloto entregue (`pilot/out/piloto_cidade.mp4`): descida de drone, rua da padaria em 5 camadas, rua em perspectiva com quarteirões, carros, fios e pedestres, de dia e de noite. Estilo de cidade escolhido pelo usuário: **misto** (casas e lojas baixas na rua, prédios de 5 a 10 andares atrás). O usuário pediu **ajustes antes de aplicar**; aguardando quais. |
 
 **Estratégia:** `claude/estrategia-viral.md` tem a análise do vídeo "8 etapas pra viralizar" e um **checklist obrigatório** para todo episódio (roteiro e produção). Os pontos principais: gancho sem explicação, placar ou contador, voto só se mudar a história (e mostrar o resultado no episódio seguinte), música a −20 dB da voz subindo nas pausas (`ep2/duck_music.py`), "whoosh" nos cortes e capa com título e Polo no quadrado central.
