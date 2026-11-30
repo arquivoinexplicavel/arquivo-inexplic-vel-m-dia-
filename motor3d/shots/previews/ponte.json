@@ -1,0 +1,57 @@
+{
+ "nome": "Preview Ponte 3D — contra-plongée de diagonal: calçada de pedra molhada refletindo, guarda-corpo, pórticos de aço com cabos e fila de postes quentes em perspectiva forte",
+ "cena": "ponte",
+ "timeOfDay": "noite",
+ "fps": 30,
+ "duracao": 2,
+ "shots": [
+  {
+   "id": "preview_ponte",
+   "t0": 0.0,
+   "t1": 2.0,
+   "descricao": "Preview Ponte 3D — contra-plongée de diagonal: calçada de pedra molhada refletindo, guarda-corpo, pórticos de aço com cabos e fila de postes quentes em perspectiva forte",
+   "cameraStart": {
+    "orbita": {
+     "az": 14,
+     "dist": 3.8,
+     "y": 0.4
+    },
+    "fov": 64,
+    "roll": -3
+   },
+   "cameraEnd": {
+    "orbita": {
+     "az": 10,
+     "dist": 3.5,
+     "y": 0.5
+    },
+    "fov": 62,
+    "roll": -2
+   },
+   "lookAt": {
+    "start": [
+     0.1,
+     1.4,
+     0.0
+    ],
+    "end": [
+     0.1,
+     1.5,
+     0.0
+    ]
+   },
+   "ease": "out",
+   "shake": {
+    "amp": 0.0,
+    "decaimento": 0.2
+   },
+   "pose": {
+    "tipo": "heroi",
+    "leanMax": 12
+   },
+   "face": {
+    "expr": "happy"
+   }
+  }
+ ]
+}

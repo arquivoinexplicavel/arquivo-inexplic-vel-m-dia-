@@ -1,0 +1,58 @@
+{
+ "nome": "Preview Quarto 3D — diagonal baixa pela direita: abajur aceso e despertador digital 03:07 no criado-mudo, cama, e o Polo refletido no espelho retangular",
+ "cena": "quarto",
+ "timeOfDay": "noite",
+ "fps": 30,
+ "duracao": 2,
+ "shots": [
+  {
+   "id": "preview_quarto",
+   "t0": 0.0,
+   "t1": 2.0,
+   "descricao": "Preview Quarto 3D — diagonal baixa pela direita: abajur aceso e despertador digital 03:07 no criado-mudo, cama, e o Polo refletido no espelho retangular",
+   "cameraStart": {
+    "orbita": {
+     "az": 26,
+     "dist": 3.3,
+     "y": 0.75
+    },
+    "fov": 62,
+    "roll": -3
+   },
+   "cameraEnd": {
+    "orbita": {
+     "az": 22,
+     "dist": 3.0,
+     "y": 0.8
+    },
+    "fov": 60,
+    "roll": -2
+   },
+   "lookAt": {
+    "start": [
+     0.1,
+     1.1,
+     -1.5
+    ],
+    "end": [
+     0.1,
+     1.15,
+     -1.5
+    ]
+   },
+   "ease": "out",
+   "shake": {
+    "amp": 0.0,
+    "decaimento": 0.2
+   },
+   "pose": {
+    "tipo": "heroi",
+    "leanMax": 12,
+    "x": -0.2
+   },
+   "face": {
+    "expr": "happy"
+   }
+  }
+ ]
+}

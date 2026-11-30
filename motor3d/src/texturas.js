@@ -381,3 +381,83 @@ export const fotoTex = (seed = 1) => canvasTex(64, 80, (g, w, h) => {
   const r = mulberry(seed * 11); g.fillStyle = '#f6ecdc'; g.fillRect(0, 0, w, h); g.fillStyle = ['#3a3050', '#6a3a48', '#2e3a60', '#7a5a48'][seed % 4]; g.fillRect(5, 5, w - 10, h - 22);
   g.fillStyle = 'rgba(255,255,255,.35)'; g.beginPath(); g.arc(w / 2, 26 + r() * 6, 11, 0, 7); g.fill(); g.beginPath(); g.ellipse(w / 2, 52, 18, 14, 0, 0, 7); g.fill();
 });
+
+// =====================================================================================================
+// Texturas do Pacote 3 (quarto, cozinha, vagão, terraço, ponte). Sem G dominante: areia, terracota, cinza-lilás, âmbar, vermelho, anil.
+// =====================================================================================================
+// piso de cerâmica quente da cozinha: ladrilhos areia com losango terracota nos cantos e rejunte escuro (2 x 2 ladrilhos por repetição)
+export const ladrilhoQuenteTex = () => canvasTex(512, 512, (g, w, h) => {
+  const r = mulberry(61); g.fillStyle = '#9a6e4e'; g.fillRect(0, 0, w, h); const s = w / 2;
+  for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) {
+    const v = 0.93 + r() * 0.1, x = i * s, y = j * s;
+    g.fillStyle = `rgb(${cl(236 * v)},${cl(204 * v)},${cl(160 * v)})`; g.fillRect(x + 4, y + 4, s - 8, s - 8);
+    g.fillStyle = 'rgba(255,255,255,.16)'; g.fillRect(x + 6, y + 6, s - 12, 5); g.fillRect(x + 6, y + 6, 5, s - 12);
+    g.fillStyle = `rgba(190,100,64,.92)`; for (const [cx, cy] of [[x + 4, y + 4], [x + s - 4, y + 4], [x + 4, y + s - 4], [x + s - 4, y + s - 4]]) { g.beginPath(); g.moveTo(cx, cy - 26); g.lineTo(cx + 26, cy); g.lineTo(cx, cy + 26); g.lineTo(cx - 26, cy); g.closePath(); g.fill(); }
+    g.fillStyle = 'rgba(190,100,64,.55)'; g.beginPath(); g.moveTo(x + s / 2, y + s / 2 - 34); g.lineTo(x + s / 2 + 34, y + s / 2); g.lineTo(x + s / 2, y + s / 2 + 34); g.lineTo(x + s / 2 - 34, y + s / 2); g.closePath(); g.fill();
+    for (let k = 0; k < 60; k++) { g.fillStyle = `rgba(${r() < .5 ? '255,255,255' : '120,70,50'},${0.04 + r() * 0.07})`; g.fillRect(x + 8 + r() * (s - 16), y + 8 + r() * (s - 16), 1 + r() * 4, 1 + r() * 3); }
+  }
+}, { repeat: true });
+
+// piso de borracha do vagão: cinza-lilás com nervuras longitudinais antiderrapantes e leve desgaste
+export const pisoVagaoTex = () => canvasTex(256, 256, (g, w, h) => {
+  const r = mulberry(73); g.fillStyle = '#7e7894'; g.fillRect(0, 0, w, h);
+  for (let x = 0; x < w; x += 8) { g.fillStyle = 'rgba(30,24,50,.34)'; g.fillRect(x, 0, 2.5, h); g.fillStyle = 'rgba(255,255,255,.10)'; g.fillRect(x + 4, 0, 1.5, h); }
+  for (let i = 0; i < 500; i++) { g.fillStyle = `rgba(${r() < .5 ? '255,255,255' : '40,30,60'},${0.04 + r() * 0.07})`; g.beginPath(); g.ellipse(r() * w, r() * h, 1 + r() * 8, 1 + r() * 4, r() * 3, 0, 7); g.fill(); }
+}, { repeat: true });
+
+// laje de cobertura: concreto cinza-lilás com juntas de dilatação, manchas de umidade e remendos escuros
+export const lajeTex = () => canvasTex(512, 512, (g, w, h) => {
+  const r = mulberry(83); g.fillStyle = '#d2ccd8'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(${r() < .5 ? '110,96,126' : '255,255,255'},${0.05 + r() * 0.08})`; g.beginPath(); g.ellipse(r() * w, r() * h, 12 + r() * 60, 8 + r() * 36, r() * 3, 0, 7); g.fill(); }
+  for (let i = 0; i < 1400; i++) { g.fillStyle = `rgba(${r() < .5 ? '70,60,92' : '255,255,255'},${0.04 + r() * 0.08})`; g.fillRect(r() * w, r() * h, 1 + r() * 4, 1 + r() * 3); }
+  g.strokeStyle = 'rgba(58,48,82,.55)'; g.lineWidth = 4; g.strokeRect(2, 2, w - 4, h - 4); g.lineWidth = 2; g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w / 2, h); g.stroke();
+  g.strokeStyle = 'rgba(58,48,82,.35)'; g.lineWidth = 1.6; for (let i = 0; i < 4; i++) { g.beginPath(); let x = r() * w, y = r() * h; g.moveTo(x, y); for (let k = 0; k < 6; k++) { x += r() * 40 - 20; y += r() * 40 - 20; g.lineTo(x, y); } g.stroke(); }
+}, { repeat: true });
+
+// calçada de pedra da ponte: placas de pedra clara (lilás/rosada) com fileiras desencontradas e faixa de rejunte
+export const calcadaPonteTex = () => canvasTex(512, 512, (g, w, h) => {
+  const r = mulberry(91); g.fillStyle = '#6e6078'; g.fillRect(0, 0, w, h);
+  const cols = [[212, 196, 204], [202, 184, 196], [220, 204, 200], [196, 184, 206], [214, 192, 190]];
+  let y = 0; while (y < h) { const rh = 64 + ((r() * 3) | 0) * 16; let x = -r() * 90;
+    while (x < w) { const rw = 90 + r() * 90, c = cols[(r() * cols.length) | 0], v = 0.92 + r() * 0.12;
+      g.fillStyle = `rgb(${cl(c[0] * v)},${cl(c[1] * v)},${cl(c[2] * v)})`; g.fillRect(x + 2.5, y + 2.5, rw - 5, rh - 5);
+      g.fillStyle = 'rgba(255,255,255,.14)'; g.fillRect(x + 4, y + 4, rw - 10, 4);
+      for (let k = 0; k < 30; k++) { g.fillStyle = `rgba(${r() < .5 ? '255,255,255' : '80,64,90'},${0.04 + r() * 0.07})`; g.fillRect(x + 5 + r() * (rw - 10), y + 5 + r() * (rh - 10), 1 + r() * 3, 1 + r() * 3); }
+      x += rw; } y += rh; }
+}, { repeat: true });
+
+// despertador digital: 4 dígitos de 7 segmentos em VERMELHO-âmbar (nunca verde) sobre fundo quase preto
+export const despertadorTex = (hhmm = '03:07') => canvasTex(256, 128, (g, w, h) => {
+  g.fillStyle = '#16060a'; g.fillRect(0, 0, w, h);
+  const seg = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg' };
+  const dig = (x, y, d, wd, ht, t) => { const on = seg[d], hh = (ht - 3 * t) / 2;
+    const rect = { a: [x + t, y, wd - 2 * t, t], g: [x + t, y + t + hh, wd - 2 * t, t], d: [x + t, y + 2 * (t + hh), wd - 2 * t, t], f: [x, y + t, t, hh], b: [x + wd - t, y + t, t, hh], e: [x, y + 2 * t + hh, t, hh], c: [x + wd - t, y + 2 * t + hh, t, hh] };
+    for (const k of 'abcdefg') { g.fillStyle = on.includes(k) ? '#ff4a28' : 'rgba(255,74,40,.07)'; g.fillRect(...rect[k]); } };
+  const ds = hhmm.replace(':', '').split('').map(Number), wd = 40, ht = 76, t = 8, gap = 12, x0 = (w - (4 * wd + 3 * gap + 22)) / 2;
+  let x = x0; ds.forEach((d, i) => { dig(x, 26, d, wd, ht, t); x += wd + gap + (i === 1 ? 22 : 0); });
+  g.fillStyle = '#ff9a28'; g.fillRect(x0 + 2 * wd + gap + 8, 50, 8, 8); g.fillRect(x0 + 2 * wd + gap + 8, 80, 8, 8);   // dois pontos âmbar
+  g.fillStyle = 'rgba(255,255,255,.07)'; g.fillRect(0, 0, w, 14);
+});
+
+// letreiro LED (vagão): matriz de pontos âmbar sobre preto — mostra o texto como fonte pontilhada
+export const letreiroLedTex = (texto, { w = 768, h = 128, cor = '#ffa828' } = {}) => canvasTex(w, h, (g) => {
+  g.fillStyle = '#12080c'; g.fillRect(0, 0, w, h); g.fillStyle = cor; g.textBaseline = 'middle'; g.textAlign = 'center'; g.font = `700 ${h * 0.56}px Fredoka, sans-serif`; g.fillText(texto, w / 2, h / 2 + 3);
+  g.globalCompositeOperation = 'destination-out'; g.fillStyle = 'rgba(0,0,0,.55)'; for (let x = 0; x < w; x += 6) g.fillRect(x, 0, 1.6, h); for (let y = 0; y < h; y += 6) g.fillRect(0, y, w, 1.6);
+  g.globalCompositeOperation = 'destination-over'; g.fillStyle = '#12080c'; g.fillRect(0, 0, w, h);
+});
+
+// faixa do mapa da linha (vagão): linha coral com estações, destino em destaque (azul e coral — sem verde)
+export const mapaLinhaTex = () => canvasTex(1024, 128, (g, w, h) => {
+  g.fillStyle = '#f6ecdc'; g.fillRect(0, 0, w, h); g.fillStyle = '#2e3a78'; g.fillRect(0, 0, w, 14);
+  g.fillStyle = '#d8584a'; g.fillRect(40, h / 2 - 7, w - 80, 14);
+  const nomes = ['Terminal', 'Praça', 'Mercado', 'Centro', 'Hospital', 'Escola', 'Casa'];
+  nomes.forEach((n, i) => { const x = 90 + i * (w - 180) / (nomes.length - 1), fim = i === nomes.length - 1;
+    g.fillStyle = '#f6ecdc'; g.beginPath(); g.arc(x, h / 2, 17, 0, 7); g.fill(); g.lineWidth = 7; g.strokeStyle = fim ? '#2e3a78' : '#a8283c'; g.stroke();
+    g.fillStyle = fim ? '#2e3a78' : '#3a2630'; g.font = `700 ${fim ? 25 : 22}px Fredoka, sans-serif`; g.textAlign = 'center'; g.fillText(n, x, h / 2 + (i % 2 ? 58 : -26)); });
+});
+
+// água do rio: base anil/lilás conforme o horário + ondas e riscos de brilho (a margem espelhada aparece por baixo desta camada translúcida)
+export const aguaTex = (base = '#242a58') => canvasTex(512, 512, (g, w, h) => {
+  const r = mulberry(97); g.fillStyle = base; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 260; i++) { const y = r() * h, x = r() * w, l = 20 + r() * 90; g.strokeStyle = `rgba(${r() < .5 ? '190,196,246' : '30,24,70'},${0.08 + r() * 0.14})`; g.lineWidth = 1 + r() * 2; g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + l * .3, y - 2, x + l * .6, y + 2, x + l, y); g.stroke(); }
+}, { repeat: true });

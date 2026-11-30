@@ -1,0 +1,57 @@
+{
+ "nome": "Preview Vagão 3D — contra-plongée baixa de diagonal: corredor longo com bancos, alças, barras, porta com letreiro LED âmbar e túnel iluminado nas janelas",
+ "cena": "vagao",
+ "timeOfDay": "noite",
+ "fps": 30,
+ "duracao": 2,
+ "shots": [
+  {
+   "id": "preview_vagao",
+   "t0": 0.0,
+   "t1": 2.0,
+   "descricao": "Preview Vagão 3D — contra-plongée baixa de diagonal: corredor longo com bancos, alças, barras, porta com letreiro LED âmbar e túnel iluminado nas janelas",
+   "cameraStart": {
+    "orbita": {
+     "az": -14,
+     "dist": 3.9,
+     "y": 0.45
+    },
+    "fov": 66,
+    "roll": 3
+   },
+   "cameraEnd": {
+    "orbita": {
+     "az": -9,
+     "dist": 3.6,
+     "y": 0.5
+    },
+    "fov": 64,
+    "roll": 2
+   },
+   "lookAt": {
+    "start": [
+     0.0,
+     1.05,
+     0.3
+    ],
+    "end": [
+     0.0,
+     1.1,
+     0.3
+    ]
+   },
+   "ease": "out",
+   "shake": {
+    "amp": 0.0,
+    "decaimento": 0.2
+   },
+   "pose": {
+    "tipo": "heroi",
+    "leanMax": 12
+   },
+   "face": {
+    "expr": "happy"
+   }
+  }
+ ]
+}

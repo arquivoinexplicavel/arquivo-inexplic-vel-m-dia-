@@ -17,12 +17,12 @@ Repositório de produção das animações verticais (TikTok/Reels/Shorts) do ca
 
 ## MOTOR OFICIAL DO EP. 4 EM DIANTE: `motor3d/` (decisão do usuário em 29/11/2026)
 
-**O `motor3d/` (Three.js, cenário 100% 3D toon + Polo 2D oficial como card + câmera agressiva guiada por shots JSON) é o motor padrão do Ep. 4 em diante.** Os 10 cenários 3D da Cidade do Polo estão aprovados e validados (30/30 combinações com 0 pixel verde, branch `feat/motor-3d`). O `padrao/` **fica intacto, só como legado dos Eps. 1–3** (não alterar, não usar em episódio novo).
+**O `motor3d/` (Three.js, cenário 100% 3D toon + Polo 2D oficial como card + câmera agressiva guiada por shots JSON) é o motor padrão do Ep. 4 em diante.** Os 10 cenários 3D do Pacote 1+2 da Cidade do Polo estão aprovados e validados (30/30 combinações com 0 pixel verde, branch `feat/motor-3d`). O `padrao/` **fica intacto, só como legado dos Eps. 1–3** (não alterar, não usar em episódio novo).
 
 - Guias: `motor3d/LEIAME.md` (motor, shots JSON, atuação do Polo, zero verde) e **`motor3d/cenas/LEIAME.md`** (biblioteca de cenários, regras, validação).
 - Uso: `import { criarCena3D } from 'motor3d/cenas/index.js'; criarCena3D(nome, timeOfDay)`. Devolve `scene`, `chao`, `palco`, `limites` (volume seguro da câmera), `exposicao`, `emissivoPolo`, `verde` (`[]` = zero verde) e `luz`.
-- **10 cenários 3D:** `rua`, `apartamento`, `cafe`, `praca`, `beco`, `metro`, `hospital`, `mercado`, `escritorio`, `escola`.
-- **3 horários:** `dia`, `entardecer`, `noite` (30 combinações).
+- **15 cenários 3D:** `rua`, `apartamento`, `cafe`, `praca`, `beco`, `metro`, `hospital`, `mercado`, `escritorio`, `escola` (Pacotes 1 e 2, aprovados) + `quarto`, `cozinha`, `vagao`, `terraco`, `ponte` (Pacote 3, branch `feat/cidade-3d-pacote-3`, **aguardando aprovação dos previews**).
+- **3 horários:** `dia`, `entardecer`, `noite` (45 combinações).
 - Episódio = lista de **shots JSON** em `motor3d/shots/` (`cena`, `timeOfDay`, `cameraStart`, `cameraEnd`, `lookAt`, `pose`, `face`, `sfx`). O renderizador ainda não consome `sfx` (metadado para o script de som).
 - Render: `node motor3d/tools/render3d.js <saida> <quadros> [workerIdx workerCount]`, PNG 1080×1920 a 30 fps, render final com 3 processos em paralelo, **só depois da aprovação dos previews PNG pelo usuário**.
 - Regras de direção (detalhes em `/episodio-viral`): corte seco a cada 2–3 s (máx. 4 s por plano), proibido câmera parada ou zoom tímido de 3% (dolly baixo, contra-plongée, push-in, órbita 20°–30°, macro no rosto), Polo nunca estático, frame 0:00 com ação ou close + conflito, legenda de 1–3 palavras no terço inferior, SFX em quase todo corte, voz ~22 dB acima da música, −14 LUFS.
@@ -48,7 +48,7 @@ A Cidade do Polo agora tem a versão 3D oficial em `motor3d/cenas/` (ver seção
 | 1 — "Já volto" | `video/` (motor em `video/web9/`) | v5 entregue (`video/out/ja_volto_v5_tiktok*.mp4`). **Usa o Polo antigo** (moletom `#F2C230`, sapato preto, sem jeans). Re-renderizar se quiser a série uniforme. |
 | 2 — "Quem devolve a nota vira o cobrador" (parte 2) | `ep2/` | v4: cidade v3 (ruas em 5 camadas, rua em perspectiva, drone), Polo sem barba, placar de notas (HUD em `shots.js`), música com ducking, "whoosh" nos cortes e capa centralizada (`ep2/out/cobrador_ep2_tiktok*.mp4`). |
 | 3 | — | O usuário vai decidir pelos comentários (COBRA ou AVISA). |
-| 4 em diante | `motor3d/` | Motor 3D oficial, 10 cenários x 3 horários validados. Usar `/episodio-viral` e `/revisar-episodio`. |
+| 4 em diante | `motor3d/` | Motor 3D oficial, 15 cenários x 3 horários (45 combinações; Pacote 3 em aprovação). Usar `/episodio-viral` e `/revisar-episodio`. |
 | Piloto da cidade v3 | `pilot/` (kit em `video/web9/city2.js`, **aprovado e aplicado no ep. 2**) | Cena-piloto entregue (`pilot/out/piloto_cidade.mp4`): descida de drone, rua da padaria em 5 camadas, rua em perspectiva com quarteirões, carros, fios e pedestres, de dia e de noite. Estilo de cidade escolhido pelo usuário: **misto** (casas e lojas baixas na rua, prédios de 5 a 10 andares atrás). O usuário pediu **ajustes antes de aplicar**; aguardando quais. |
 
 **Estratégia:** `claude/estrategia-viral.md` tem a análise do vídeo "8 etapas pra viralizar" e um **checklist obrigatório** para todo episódio (roteiro e produção). Os pontos principais: gancho sem explicação, placar ou contador, voto só se mudar a história (e mostrar o resultado no episódio seguinte), música a −20 dB da voz subindo nas pausas (`ep2/duck_music.py`), "whoosh" nos cortes e capa com título e Polo no quadrado central.

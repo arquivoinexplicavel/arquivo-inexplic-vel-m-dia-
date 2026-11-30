@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Validação do Pacote de cenários: renderiza cada cena em cada horário (dia | entardecer | noite) com o JSON de preview da cena
+# Validação dos Pacotes de cenários (15 locais): renderiza cada cena em cada horário (dia | entardecer | noite) com o JSON de preview da cena
 # e roda a varredura de 0 pixel verde (3 critérios) nos quadros. Também falha se o auditor de runtime (materiais/luzes/névoa) achar verde.
 # Uso: bash motor3d/tools/validar_cenas.sh [pasta_saida=/tmp/validar_cenas] [cenas...]   (W=540 por padrão: rápido)
 set -u
 OUT="${1:-/tmp/validar_cenas}"; shift || true
-CENAS=("$@"); [ ${#CENAS[@]} -eq 0 ] && CENAS=(rua apartamento cafe praca beco metro hospital mercado escritorio escola)   # os 10 locais = 30 combinações
+CENAS=("$@"); [ ${#CENAS[@]} -eq 0 ] && CENAS=(rua apartamento cafe praca beco metro hospital mercado escritorio escola quarto cozinha vagao terraco ponte)   # os 15 locais = 45 combinações
 cd "$(dirname "$0")/../.."; mkdir -p "$OUT"; ruim=0
 for n in "${CENAS[@]}"; do for h in dia entardecer noite; do
   TESTE=previews/$n CENA=$n HORA=$h W="${W:-540}" node motor3d/tools/render3d.js "$OUT/${n}_$h" 0,27,55 >/dev/null 2>"$OUT/${n}_$h.log"; rc=$?

@@ -4,7 +4,7 @@ Cenário 100 % 3D (Three.js, toon) + Polo 2D oficial como card + câmera agressi
 
 ```js
 import { criarCena3D } from '../cenas/index.js';
-const cena = criarCena3D('cafe', 'dia');   // rua | apartamento | cafe | praca | beco | metro | hospital | mercado | escritorio | escola   x   dia | entardecer | noite
+const cena = criarCena3D('cafe', 'dia');   // rua | apartamento | cafe | praca | beco | metro | hospital | mercado | escritorio | escola | quarto | cozinha | vagao | terraco | ponte   x   dia | entardecer | noite
 // cena.scene, cena.chao (altura do piso), cena.palco {x,z} (onde o Polo fica por padrão), cena.limites (volume seguro da câmera),
 // cena.exposicao, cena.emissivoPolo, cena.verde ([] = zero verde), cena.luz (K de luzes acesas, sol, janelas...)
 ```
@@ -27,10 +27,12 @@ const cena = criarCena3D('cafe', 'dia');   // rua | apartamento | cafe | praca |
 | `kit.js` | helpers (caixa, plano, cilindro, esfera, caixa arredondada, tubo, toro, halo, feixe de luz, planta) + `auditarVerde` |
 | `sala.js` | casca de sala retangular com vãos (janela/porta): paredes de espessura real fatiadas em volta dos vãos, teto e laje (o sol entra pelo vão e projeta sombra real) |
 | `fundo.js` | prédios com janelas e skyline na névoa (vistos pelas janelas e atrás das árvores) |
+| `espelho.js` | **espelho de verdade** (reflexo planar de um retângulo vertical; mesma matemática das poças): `criarEspelho(scene, { x, y, z, w, h, rotY })`. O Polo (card DoubleSide) aparece refletido |
+| `raio.js` | **feixe de sol de janela** (prisma aditivo do vão até o piso, na direção real do sol `L.dirSol`): `feixeJanela(kit, parent, L, { x0, x1, y0, y1, z })` |
 | `poca.js` | poças reflexivas de verdade (reflexo planar numa única malha; o Polo aparece refletido) |
-| `rua.js` `apartamento.js` `cafe.js` `praca.js` `beco.js` (Pacote 1) · `metro.js` `hospital.js` `mercado.js` `escritorio.js` `escola.js` (Pacote 2) | os 10 cenários (`meta` + `construir`) |
+| `rua.js` `apartamento.js` `cafe.js` `praca.js` `beco.js` (Pacote 1) · `metro.js` `hospital.js` `mercado.js` `escritorio.js` `escola.js` (Pacote 2) · `quarto.js` `cozinha.js` `vagao.js` `terraco.js` `ponte.js` (Pacote 3) | os 15 cenários (`meta` + `construir`) |
 
-## Os 10 cenários (v1 completa)
+## Os 15 cenários (v1 completa)
 ### Pacote 1
 - **rua** — Padaria + Livraria, poste com sombra, bancos, árvores. Migrada pixel-a-pixel do protótipo (em `noite` o render é idêntico).
 - **apartamento** — sala 7×6,6×2,8 m, paredes com espessura real, piso de tábuas, tapete, sofá, abajur **funcional** (SpotLight com sombra + ponto de luz + feixe), porta, quadros, estante, janela ampla com sacada e cidade lá fora. Sol atravessa a janela e projeta o caixilho.
@@ -45,9 +47,18 @@ const cena = criarCena3D('cafe', 'dia');   // rua | apartamento | cafe | praca |
 - **escritorio** — sala de investigação: mesa de madeira com gavetas, luminária articulada funcional (SpotLight com sombra + feixe), cadeira giratória, quadro de cortiça com notas, fotos e fios vermelhos, arquivo metálico, estante, cabideiro com sobretudo e chapéu, globo, e janela com persiana (lâminas reais que riscam o piso de sombra).
 - **escola** — sala 9,2×8,8 m: quadro-negro azul-marinho com giz, 16 carteiras com cadeiras coloridas, mesa do professor, relógio, faixa do alfabeto, mural de desenhos, estante baixa, bandeirinhas e 3 janelas laterais com sol riscando as carteiras.
 
+### Pacote 3
+- **quarto** — 5 x 6,2 x 2,7 m. Parede do fundo: cama (estrado, colchão, coberta vinho com dobra, 2 travesseiros) | criado-mudo | **ESPELHO retangular real** (0,9 x 1,75 m, moldura de madeira, reflexo do Polo e do quarto) | janela com a cidade. **Despertador digital** de 7 segmentos vermelho/âmbar (03:07) + **abajur funcional** (SpotLight com sombra + ponto + feixe, acende com `L.K`: apagado de dia, aceso à noite), guarda-roupa de 3 portas com o fedora em cima, estante, quadro, tapete, tênis ao pé da cama, plantas. Palco a 1,4 m do espelho e 4,5 m livres até a parede da frente: push-in no rosto/espelho.
+- **cozinha** — 5,6 x 6,4 x 2,8 m. Piso de **cerâmica quente** (ladrilho areia + losango terracota), azulejo pêssego, bancada com pia, **fogão** (4 bocas, forno, panela) e coifa, armários, **geladeira com post-its** (quentes na porta de cima, frios na de baixo, separados por um vão escuro), **mesa de madeira com 4 cadeiras, bule, 3 xícaras com pires, açucareiro e fruteira** sobre toalha xadrez, pendente funcional sobre a mesa (luz mesmo de dia, `luzMin` 0,35) e **janela ampla com feixe de sol** (dia/entardecer) riscando o piso.
+- **vagao** — 4,2 x 15 x 2,6 m (largo de propósito: corredor livre de ±1,6 m para **órbita completa** da câmera). Bancos laterais coral/vinho (assentos preferenciais azuis nas pontas), 2 **portas duplas** metálicas por lado, **letreiro LED âmbar** acima de cada porta (`PRÓXIMA: CENTRO`), **barras verticais** de inox, 2 **trilhos de teto com alças**, faixa do mapa da linha, placas, luminárias fluorescentes (sempre acesas), portas de passagem nas pontas. Janelas: **cidade** passando (dia/entardecer, prédios com janelas acesas conforme a hora) ou **túnel iluminado** à noite (parede, cabos, lâmpadas em riscos de velocidade).
+- **terraco** — laje 12 x 10 m (juntas, manchas, ralos) com mureta de 1,15 m, **casinha da escada** no canto direito do fundo (porta de ferro, arandela com luz real, janelinha) com a **caixa d'água azul** em cima, **tubulação** lateral com registro, varal com roupas, 2 condensadores de ar, antena, parabólica, cadeiras, **guirlanda de lâmpadas**, **poças reflexivas** e o **panorama**: 4 fileiras de vizinhos mais baixos + 2 anéis de arranha-céus acima do horizonte. Muito espaço aberto para órbita e contra-plongée (nuvens no entardecer, estrelas à noite). A casinha ocupa x 2,6..6 / z -5..-2,2: `meta.limites` é uma caixa, então não entre nesse canto com a câmera.
+- **ponte** — ~130 m de profundidade (câmera entra por +Z). **Calçada de pedra** de 4,8 m, **guarda-corpo** metálico com ~900 balaústres instanciados, meio-fio + pista com 2 faixas e **carros**, **pórticos de aço vermelho** a cada 24 m com **cabos de suspensão** e pendurais, **12 postes** de luz quente em perspectiva (os 4 mais próximos com luz real; o 1º com sombra), treliça sob o tabuleiro, pilares, **rio** (translúcido por cima da **margem espelhada**: reflexo sutil dos prédios) e **poças reflexivas** na calçada. Duas margens com prédios (à frente e atrás da câmera).
+
 ## Lições de verde (pegas pela varredura ampla)
 - **Cor de prédio x vidro**: `MeshToonMaterial.color` multiplica a textura inteira. Prédio ocre x vidro azul de dia = oliva (48,52,37). `fundo.js` tem `corNaTextura` (a cor vai para a parede da textura e o material fica branco); `rua` e `praca` usam em `dia`; os cenários do Pacote 2 usam sempre.
 - **Antialiasing amarelo x azul**: 1 px de borda entre amarelo/ocre e azul vira cinza-oliva. Por isso: o azul do céu `dia` é ultramarino (G−R ≤ 54), o Metrô fecha a ponta da estação (a tira amarela não encosta no céu) e no Mercado cada prateleira usa só um grupo de cor (quente OU frio), nunca amarelo ao lado de azul.
+- **Fresta entre porta e vão**: uma folha de porta 2 cm mais estreita que o vão deixa o céu aparecer numa linha de 1 px; ao lado de amarelo vira cinza-oliva (`quarto/dia`, vista de 225°, 22 px). A folha agora cobre o vão **inteiro** (`quarto` e `cozinha`). O mesmo padrão existe em `apartamento`, `escritorio`, `hospital` e `escola` (aprovados, não alterados): se um dia a varredura ampla pegar verde por ali, é isso.
+- **Amarelo x azul em objetos adjacentes** (tapete listrado, moletom amarelo ao lado de jeans): evitado nos 5 cenários do Pacote 3 (tapete da cozinha só em tons quentes; post-its quentes e frios em portas diferentes; tanque azul do terraço sobre reboco rosa, nunca sobre ocre).
 - No encode final continue rodando `guarda_verde.py` e `guarda_mp4.py` (o 4:2:0 do H.264 gera novos casos).
 
 ## Regras (valem para qualquer cenário novo)
@@ -59,8 +70,8 @@ const cena = criarCena3D('cafe', 'dia');   // rua | apartamento | cafe | praca |
 
 ## Validação
 ```bash
-bash motor3d/tools/validar_cenas.sh [pasta_saida] [cenas...]   # por padrão os 10 locais x 3 horários = 30 combinações: renderiza e varre 0 pixel verde (3 critérios)
+bash motor3d/tools/validar_cenas.sh [pasta_saida] [cenas...]   # por padrão os 15 locais x 3 horários = 45 combinações: renderiza e varre 0 pixel verde (3 critérios)
 bash motor3d/tools/validar_amplo.sh [pasta] [cenas...]          # varredura AMPLA: 16 vistas (8 direções x 2 inclinações) por cena e horário — pega janelas, céu e fachadas que o preview não mostra
 python3 motor3d/tools/varredura_verde.py <pasta>       # e, no MP4 decodificado, guarda_verde.py / guarda_mp4.py como no LEIAME principal
 ```
-Previews dos Pacotes 1 e 2: `motor3d/out/previews/` (`shots/previews/*.json` são os ângulos: contra-plongée/diagonal, nunca câmera chapada).
+Previews dos Pacotes 1, 2 e 3: `motor3d/out/previews/` (`shots/previews/*.json` são os ângulos: contra-plongée/diagonal, nunca câmera chapada).
