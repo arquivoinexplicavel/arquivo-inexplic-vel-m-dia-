@@ -1,0 +1,29 @@
+{
+ "resumo": {
+  "frames": 2,
+  "init_ms": 1203,
+  "ms_por_frame_total": 3137,
+  "ms_cena_svg_mais_render": 632,
+  "ms_captura_png": 2505,
+  "svg_ms": 31,
+  "render_ms": 495,
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "draw_calls": 198,
+  "triangulos": 9220,
+  "verde_em_materiais": []
+ },
+ "tempos": [
+  {
+   "f": 150,
+   "quadro": 594,
+   "captura": 2593,
+   "total": 3187
+  },
+  {
+   "f": 732,
+   "quadro": 669,
+   "captura": 2417,
+   "total": 3086
+  }
+ ]
+}

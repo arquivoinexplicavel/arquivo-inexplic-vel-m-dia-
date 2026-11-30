@@ -8,7 +8,8 @@ import * as THREE from 'three';
 import { criarCena3D, auditarVerde } from '../cenas/index.js';
 import { Polo3D, poloEstado, ATO } from './polo3d.js';
 import { camAt } from './camera.js';
-import { poseShot } from './atuacao.js';
+import { poseShot, paiEstado } from './atuacao.js';
+import { criarProps } from './props.js';
 import { camShot, shotEm } from './camshots.js';
 
 const Q = new URLSearchParams(location.search);
@@ -31,12 +32,16 @@ function obterCena(nome, hora) {
   const k = nome + '/' + hora; if (cenas.has(k)) return cenas.get(k);
   const c = criarCena3D(nome, hora); cenas.set(k, c);
   for (const v of c.verde) ruins.push(`${k}: ${v}`);
+  if (CFG) { c.props = criarProps(c); for (const v of auditarVerde(c.scene)) if (!c.verde.includes(v)) ruins.push(`${k} (adereços): ${v}`); }   // adereços do episódio entram na auditoria de verde
   return c;
 }
 const cena0 = obterCena(CENA_PADRAO, HORA_PADRAO);
 const polo = await Polo3D.criar({ emissivo: CFG ? cena0.emissivoPolo : 0.08 });   // corpo inteiro, 3 px/unid.
 // macro: só o rosto (chapéu + cabeça + gola) em 7 px/unid. para o push-in a ~1 m não ficar borrado
 const poloMacro = CFG ? await Polo3D.criar({ box: { x0: -150, y0: -475, w: 300, h: 265 }, px: 7, sombra: false, emissivo: cena0.emissivoPolo }) : null;
+// o pai do Polo (Ep. 4): personagem novo registrado aqui, sem tocar em padrao/ (CAST2 é global do characters2.js). Sem verde: pele, camisa terracota, cabelo grisalho.
+CAST2.pai = { skin: '#d9a27a', top: '#b8683f', topD: '#94502c', topType: 'shirt', bottom: '#4a4258', shoes: '#3a2a20', hair: 'sides', hairC: '#cfc9c0', stache: '#cfc9c0', w: 1.14, seed: 21 };
+const pai = CFG && CFG.shots.some(x => x.pai) ? await Polo3D.criar({ id: 'pai', defaults: { hat: 'none' }, sombra: true, emissivo: cena0.emissivoPolo }) : null;
 const fill = new THREE.PointLight(0xffb070, 0, 9, 2);   // preenchimento quente (só no macro)
 const camera = new THREE.PerspectiveCamera(58, W / H, 0.2, 900);
 const stats = { svg: [], render: [] };
@@ -45,10 +50,10 @@ let cenaAtiva = null;
 function ativar(cena) {
   if (cenaAtiva === cena) return;
   cenaAtiva = cena; const S = cena.scene;
-  S.add(polo.group, fill); if (poloMacro) { S.add(poloMacro.group); poloMacro.group.visible = false; }
+  S.add(polo.group, fill); if (pai) S.add(pai.group); if (poloMacro) { S.add(poloMacro.group); poloMacro.group.visible = false; }
   renderer.toneMappingExposure = cena.exposicao;
   const e = CFG ? cena.emissivoPolo : 0.08;
-  polo.mesh.material.emissiveIntensity = e; if (poloMacro) poloMacro.mesh.material.emissiveIntensity = e;
+  polo.mesh.material.emissiveIntensity = e; if (poloMacro) poloMacro.mesh.material.emissiveIntensity = e; if (pai) pai.mesh.material.emissiveIntensity = e;
 }
 
 function colocar(p, st, cena) {
@@ -60,6 +65,7 @@ function colocar(p, st, cena) {
   p.pivot.scale.set(st.sx, st.sy, 1);
 }
 
+const shot_atual = (t) => shotEm(CFG.shots, t);
 async function poseia(t) {
   let st, cena = cena0;
   if (CFG) {
@@ -67,10 +73,10 @@ async function poseia(t) {
     cena = obterCena(Q.get('cena') || shot.cena || CENA_PADRAO, Q.get('hora') || shot.timeOfDay || HORA_PADRAO); ativar(cena);
     if (shot.pose.x === undefined && shot.pose.x0 === undefined) shot.pose.x = cena.palco.x;   // omitido = palco da cena
     if (shot.pose.z === undefined) shot.pose.z = cena.palco.z;
-    st = poseShot(shot, t);
+    st = poseShot(shot, t, { fala: CFG.fala });
     camShot(shot, t, camera, st); camera.updateMatrixWorld();
     polo.group.visible = true; poloMacro.group.visible = !!st.macro;
-    fill.intensity = shot.luzFill || 0; fill.position.set(camera.position.x + 0.25, camera.position.y + 0.2, camera.position.z + 0.1);
+    fill.intensity = shot.luzFill || 0; fill.color.set(shot.luzFillCor || '#ffb070'); fill.position.set(camera.position.x + 0.25, camera.position.y + 0.2, camera.position.z + 0.1);
     if (cena.spot) cena.spot.target.position.set(0.8, 0.7, -3.0);   // rua: o cone fica no ponto do poste, o Polo entra e sai dele
   } else {
     ativar(cena);
@@ -83,6 +89,11 @@ async function poseia(t) {
     await polo.desenhar(st.d); colocar(polo, st, cena);
     await poloMacro.desenhar(st.d, st.extra || ''); colocar(poloMacro, st, cena); poloMacro.mesh.position.z = 0.03;
   } else { await polo.desenhar(st.d, st.extra || ''); colocar(polo, st, cena); }
+  if (CFG && pai) {
+    if (cenaAtiva === cena && shot_atual(t).pai) { const ps = paiEstado(shot_atual(t), t); pai.group.visible = true; await pai.desenhar(ps.d); colocar(pai, ps, cena); }
+    else pai.group.visible = false;
+  }
+  if (CFG && cena.props) cena.props.atualizar(shot_atual(t), t, st, polo.group);
   stats.svg.push(performance.now() - t0);
   const k = 1 - Math.min(0.45, st.hop * 1.6);
   cena.contato.position.set(st.x - 0.05, cena.chao + 0.004, st.z + 0.03); cena.contato.scale.set(0.95 * k, 0.5 * k, 1);
@@ -102,4 +113,5 @@ window.motorInfo = () => ({
   gpu: (() => { const gl = renderer.getContext(), e = gl.getExtension('WEBGL_debug_renderer_info'); return e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : '?'; })(),
   info: { calls: renderer.info.render.calls, tris: renderer.info.render.triangles, geos: renderer.info.memory.geometries, tex: renderer.info.memory.textures }, stats,
 });
+window.__cena = () => cenaAtiva; window.__camera = camera;   // depuração (Playwright): inspeciona adereços e câmera
 window.pronto = true;

@@ -27,7 +27,7 @@ Repositório de produção das animações verticais (TikTok/Reels/Shorts) do ca
 - Render: `node motor3d/tools/render3d.js <saida> <quadros> [workerIdx workerCount]`, PNG 1080×1920 a 30 fps, render final com 3 processos em paralelo, **só depois da aprovação dos previews PNG pelo usuário**.
 - Regras de direção (detalhes em `/episodio-viral`): corte seco a cada 2–3 s (máx. 4 s por plano), proibido câmera parada ou zoom tímido de 3% (dolly baixo, contra-plongée, push-in, órbita 20°–30°, macro no rosto), Polo nunca estático, frame 0:00 com ação ou close + conflito, legenda de 1–3 palavras no terço inferior, SFX em quase todo corte, voz ~22 dB acima da música, −14 LUFS.
 - QA (detalhes em `/revisar-episodio`): zero verde em **2 camadas** (`guarda_verde.py` nos PNGs e `guarda_mp4.py` no MP4 decodificado, em malha fechada até 0 px nos critérios A e B), check de movimento por shot, folha de contato a 1 fps, câmera dentro de `meta.limites`, 1080×1920 / 30 fps / duração = narração / sem quadros pretos / −14 LUFS / capa `capa_epX.png`.
-- Lacunas conhecidas do `motor3d/`: legendas, selo, placar, som (`sfx.py`, `duck_music.py`, `mix.sh`) e capa ainda usam as ferramentas do `padrao/`; não há verificação automática de `meta.limites`.
+- Lacunas conhecidas do `motor3d/`: selo e placar ainda usam as ferramentas do `padrao/`; legendas, contador, vinheta e pergunta final foram feitos no Ep. 4 como camada 2D do episódio (`ep4/web/overlay.js` + `ep4/tools/compor.js`) e o som reaproveita `sfx.py`/`duck_music.py`/`mix.sh` adaptados em `ep4/`; não há verificação automática de `meta.limites`.
 
 ## PADRÃO LEGADO DOS EPS. 1–3 (`padrao/`, aprovado em 22/11/2026)
 
@@ -48,7 +48,8 @@ A Cidade do Polo agora tem a versão 3D oficial em `motor3d/cenas/` (ver seção
 | 1 — "Já volto" | `video/` (motor em `video/web9/`) | v5 entregue (`video/out/ja_volto_v5_tiktok*.mp4`). **Usa o Polo antigo** (moletom `#F2C230`, sapato preto, sem jeans). Re-renderizar se quiser a série uniforme. |
 | 2 — "Quem devolve a nota vira o cobrador" (parte 2) | `ep2/` | v4: cidade v3 (ruas em 5 camadas, rua em perspectiva, drone), Polo sem barba, placar de notas (HUD em `shots.js`), música com ducking, "whoosh" nos cortes e capa centralizada (`ep2/out/cobrador_ep2_tiktok*.mp4`). |
 | 3 | — | O usuário vai decidir pelos comentários (COBRA ou AVISA). |
-| 4 em diante | `motor3d/` | Motor 3D oficial, 15 cenários x 3 horários (45 combinações validadas). Usar `/episodio-viral` e `/revisar-episodio`. |
+| 4 — "Os Últimos 10 Minutos" | `ep4/` + `motor3d/shots/ep4.json` (branch `feat/ep4-ultimos-10-minutos`) | Estreia do `motor3d/`: 28 shots, MP4 finais e capa entregues. Guia: `ep4/LEIAME.md`. |
+| 5 em diante | `motor3d/` | Motor 3D oficial, 15 cenários x 3 horários (45 combinações validadas). Usar `/episodio-viral` e `/revisar-episodio`; copiar a estrutura de `ep4/` (overlay, áudio, QA). |
 | Piloto da cidade v3 | `pilot/` (kit em `video/web9/city2.js`, **aprovado e aplicado no ep. 2**) | Cena-piloto entregue (`pilot/out/piloto_cidade.mp4`): descida de drone, rua da padaria em 5 camadas, rua em perspectiva com quarteirões, carros, fios e pedestres, de dia e de noite. Estilo de cidade escolhido pelo usuário: **misto** (casas e lojas baixas na rua, prédios de 5 a 10 andares atrás). O usuário pediu **ajustes antes de aplicar**; aguardando quais. |
 
 **Estratégia:** `claude/estrategia-viral.md` tem a análise do vídeo "8 etapas pra viralizar" e um **checklist obrigatório** para todo episódio (roteiro e produção). Os pontos principais: gancho sem explicação, placar ou contador, voto só se mudar a história (e mostrar o resultado no episódio seguinte), música a −20 dB da voz subindo nas pausas (`ep2/duck_music.py`), "whoosh" nos cortes e capa com título e Polo no quadrado central.
