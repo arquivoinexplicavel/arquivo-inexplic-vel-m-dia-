@@ -132,10 +132,11 @@ export function construir({ scene, kit, L }) {
 
   // ------------------------------------------------------------------ porta (parede esquerda), quadro e estante sobre a cama, tapete, plantas
   { const pm = T('#a86848', { map: madeira }), pm2 = T('#8a5238');
-    B(g, X0 + 0.03, X0 + 0.09, 0, DH, DZ0, DZ1, pm);   // a folha cobre o vão INTEIRO: uma fresta de 2 cm mostrava o céu e virava oliva ao lado do amarelo (varredura ampla)
-    for (const [za, zb, ya, yb] of [[0.1, 0.4, 1.15, 2.0], [0.55, 0.85, 1.15, 2.0], [0.1, 0.4, 0.15, 1.0], [0.55, 0.85, 1.0 - 0.85, 1.0]]) B(g, X0 + 0.09, X0 + 0.115, ya, yb, DZ0 + 0.02 + za, DZ0 + 0.02 + zb, pm2, { cast: false });
+    const pg = new THREE.Group(); g.add(pg); scene.userData.porta = { grupo: pg, pivo: [X0 + 0.06, DZ0] };   // folha + almofadas + maçaneta num grupo (série Seu Agenor: a porta abre); fechada o render é idêntico
+    B(pg, X0 + 0.03, X0 + 0.09, 0, DH, DZ0, DZ1, pm);   // a folha cobre o vão INTEIRO: uma fresta de 2 cm mostrava o céu e virava oliva ao lado do amarelo (varredura ampla)
+    for (const [za, zb, ya, yb] of [[0.1, 0.4, 1.15, 2.0], [0.55, 0.85, 1.15, 2.0], [0.1, 0.4, 0.15, 1.0], [0.55, 0.85, 1.0 - 0.85, 1.0]]) B(pg, X0 + 0.09, X0 + 0.115, ya, yb, DZ0 + 0.02 + za, DZ0 + 0.02 + zb, pm2, { cast: false });
     for (const [a, b] of [[DZ0 - 0.09, DZ0], [DZ1, DZ1 + 0.09]]) B(g, X0, X0 + 0.035, 0, DH + 0.09, a, b, branco, { cast: false }); B(g, X0, X0 + 0.035, DH, DH + 0.09, DZ0 - 0.09, DZ1 + 0.09, branco, { cast: false });
-    esf(g, 0.035, T('#d8a84a'), X0 + 0.15, 1.02, DZ1 - 0.1); B(g, X0 + 0.11, X0 + 0.15, 1.0, 1.04, DZ1 - 0.1, DZ1 - 0.28, T('#d8a84a'), { cast: false }); }
+    esf(pg, 0.035, T('#d8a84a'), X0 + 0.15, 1.02, DZ1 - 0.1); B(pg, X0 + 0.11, X0 + 0.15, 1.0, 1.04, DZ1 - 0.1, DZ1 - 0.28, T('#d8a84a'), { cast: false }); }
   { const q = new THREE.Group(); q.position.set(X0 + 0.0, 1.62, -0.1); q.rotation.y = Math.PI / 2; g.add(q); B(q, -0.34, 0.34, -0.42, 0.42, 0, 0.035, T('#3a2630'));
     const art = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.76), new THREE.MeshToonMaterial({ map: TX.quadroTex(2), gradientMap: grad })); art.position.z = 0.04; q.add(art); }
   { const p = new THREE.Group(); p.position.set(X0 + 0.14, 1.5, -1.9); g.add(p); B(p, -0.1, 0.1, -0.02, 0.02, -0.55, 0.55, madMed);

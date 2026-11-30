@@ -92,14 +92,14 @@ export function construir({ scene, kit, L }) {
 
   // ------------------------------------------------------------------ geladeira (fundo à direita) com POST-ITS: quentes em cima, frios embaixo
   { const f = new THREE.Group(); f.position.set(2.05, 0, Z0 + 0.4); g.add(f);
-    B(f, -0.42, 0.42, 0.05, 1.9, -0.36, 0.36, T('#f2eef4')); B(f, -0.43, 0.43, 0, 0.05, -0.37, 0.37, ferro, { cast: false });
-    B(f, -0.415, 0.415, 1.28, 1.9, 0.36, 0.372, T('#f6f2f6'), { cast: false }); B(f, -0.415, 0.415, 0.07, 1.25, 0.36, 0.372, T('#f6f2f6'), { cast: false });   // portas
+    const corpo = B(f, -0.42, 0.42, 0.05, 1.9, -0.36, 0.36, T('#f2eef4')); const pb = new THREE.Group(); f.add(pb); scene.userData.geladeira = { f, corpo, porta: pb, pivo: [-0.415, 0.36] };   // série Seu Agenor: a porta de baixo abre (fechada o render é idêntico) B(f, -0.43, 0.43, 0, 0.05, -0.37, 0.37, ferro, { cast: false });
+    B(f, -0.415, 0.415, 1.28, 1.9, 0.36, 0.372, T('#f6f2f6'), { cast: false }); B(pb, -0.415, 0.415, 0.07, 1.25, 0.36, 0.372, T('#f6f2f6'), { cast: false });   // portas
     B(f, -0.43, 0.43, 1.255, 1.275, 0.36, 0.378, ferro, { cast: false });                                                   // vão escuro entre as portas (separa quente/frio)
-    B(f, 0.34, 0.37, 1.45, 1.75, 0.372, 0.4, aco, { cast: false }); B(f, 0.34, 0.37, 0.7, 1.1, 0.372, 0.4, aco, { cast: false });   // puxadores
-    const post = (x, y, rot, cor) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(0.1, 0.1), new THREE.MeshToonMaterial({ map: TX.papelTex(cor), gradientMap: grad })); p.position.set(x, y, 0.376); p.rotation.z = rot; f.add(p); };
+    B(f, 0.34, 0.37, 1.45, 1.75, 0.372, 0.4, aco, { cast: false }); B(pb, 0.34, 0.37, 0.7, 1.1, 0.372, 0.4, aco, { cast: false });   // puxadores
+    const post = (x, y, rot, cor) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(0.1, 0.1), new THREE.MeshToonMaterial({ map: TX.papelTex(cor), gradientMap: grad })); p.position.set(x, y, 0.376); p.rotation.z = rot; (y < 1.25 ? pb : f).add(p); };
     for (const [x, y, r, c] of [[-0.24, 1.78, 0.1, '#f08a6a'], [-0.05, 1.7, -0.08, '#f4a03a'], [-0.2, 1.52, 0.04, '#f4a03a'], [0.1, 1.58, 0.14, '#f08a6a'], [-0.28, 1.38, -0.1, '#f2c070'], [0.0, 1.42, 0.06, '#f08a6a']]) post(x, y, r, c);   // QUENTES (porta de cima)
     for (const [x, y, r, c] of [[-0.22, 1.1, 0.08, '#8ab0f0'], [0.0, 0.98, -0.1, '#b8a0e8'], [-0.18, 0.84, 0.05, '#b8a0e8'], [0.12, 0.88, 0.12, '#8ab0f0'], [-0.3, 0.7, -0.06, '#8ab0f0']]) post(x, y, r, c);   // FRIOS (porta de baixo)
-    for (const [x, y, c] of [[0.2, 1.75, '#d8584a'], [-0.35, 1.65, '#2e3a78'], [0.28, 0.6, '#d8584a'], [0.3, 1.5, '#e8a03a']]) { const m = cil(f, 0.018, 0.018, 0.012, T(c), x, y, 0.38, 10, { cast: false }); m.rotation.x = Math.PI / 2; }   // ímãs
+    for (const [x, y, c] of [[0.2, 1.75, '#d8584a'], [-0.35, 1.65, '#2e3a78'], [0.28, 0.6, '#d8584a'], [0.3, 1.5, '#e8a03a']]) { const m = cil(y < 1.25 ? pb : f, 0.018, 0.018, 0.012, T(c), x, y, 0.38, 10, { cast: false }); m.rotation.x = Math.PI / 2; }   // ímãs
     B(f, -0.3, 0.3, 1.9, 1.96, -0.2, 0.2, T('#e8d8c4')); cil(f, 0.12, 0.12, 0.1, T('#d8584a'), -0.15, 2.01, 0, 14); }   // caixa e vaso em cima
   // calendário na parede do fundo
   { const c = new THREE.Group(); c.position.set(1.7, 1.75, Z0 + 0.02); g.add(c); B(c, -0.18, 0.18, -0.24, 0.24, 0, 0.02, T('#f6ece0')); B(c, -0.18, 0.18, 0.12, 0.24, 0.02, 0.025, T('#c8383c'), { cast: false });

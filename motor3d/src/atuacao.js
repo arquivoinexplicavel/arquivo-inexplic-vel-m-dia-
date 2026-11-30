@@ -138,6 +138,21 @@ export function poseShot(shot, tGlobal, ctx) {
     st.sy = 1 - 0.025 * e; st.hop = andando ? 0.02 * Math.abs(Math.sin(fase)) : 0;
     return st;
   }
+  if (P.tipo === 'livre') {
+    // Série Seu Agenor: pose descrita pelo JSON. pose.d = opções do person() (armR, bendR, handR, expr…); pose.kf = { chave: [[s,valor],…] } interpolado no tempo LOCAL do shot;
+    // pose.osc = { chave: [amplitude, Hz, fase] } somado por cima; pose.lean = inclinação do tronco (graus); pose.vista = 'frente' (padrão) | 'lado' | 'costas'; pose.boca = 'voz' sincroniza a boca com a narração.
+    const vista = P.vista || 'frente';
+    st.view = vista === 'lado' ? 'side' : vista === 'costas' ? 'back' : 'front';
+    const d = Object.assign({ face: 0.08 * osc(0.5, s), lx: F.olhar ? F.olhar[0] : 0.1 * osc(0.3, s), ly: F.olhar ? F.olhar[1] : -0.03, t: tGlobal, expr: F.expr || 'neutral', mouth: P.boca === 'voz' ? Math.min(P.bocaMax ?? (['happy', 'joy', 'laugh', 'smug'].includes(F.expr) ? 0.6 : 0.28), boca(ctx, tGlobal, 'voz', 0)) : 0, blink: 0,
+      headTilt: 1.6 * osc(0.6, s), tilt: 0.8 * osc(0.45, s), squash: 0.008 * osc(0.9, s) }, P.d || {});
+    if (vista === 'lado') Object.assign(d, { side: true }); if (vista === 'costas') Object.assign(d, { back: true });
+    for (const k in (P.kf || {})) d[k] = kf(s, P.kf[k]);
+    for (const k in (P.osc || {})) { const [a, hz, ph = 0] = P.osc[k]; d[k] = (d[k] ?? 0) + a * osc(hz, s, ph); }
+    st.d = d; st.lean = (P.lean || 0) * smooth(clamp(s / (P.leanEm ?? 0.45))) * Math.PI / 180; st.sy = 1 + 0.006 * osc(0.45, s); st.roll = 0.4 * Math.PI / 180 * osc(0.6, s);
+    if (P.ox !== undefined) { const e = clamp(s / dur); st.x = lerp(P.x ?? 0, P.ox, e); } if (P.oz !== undefined) { const e = clamp(s / dur); st.z = lerp(P.z ?? -3.1, P.oz, e); }
+    if (F.suor) st.extra = gotaSuor(s, 1.15);
+    return st;
+  }
   throw new Error('pose desconhecida: ' + P.tipo);
 }
 

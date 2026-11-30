@@ -1,0 +1,2469 @@
+{
+ "nome": "Série \"O Aluguel do Seu Agenor\" — Ep. 1: R$ 17 e 4 Dias pro Despejo",
+ "premissa": "Polo quer voltar pra casa. Aqui \"casa\" é o barraco que ele está prestes a perder. AFASTA: o aviso de despejo (s01–s07), a carteira com R$ 17 e a geladeira vazia (s08–s11), o mercado (s12–s14) e a ponte onde quase desiste (s15–s17). APROXIMA: o estalo na fila do metrô (s18–s21), o café (s22–s25) e a volta ao barraco com R$ 65 (s26–s30).",
+ "cena": "quarto",
+ "timeOfDay": "dia",
+ "fps": 30,
+ "duracao": 70.03,
+ "unidades": "metros; 1 u = 1 m; Polo mede 1,75 m",
+ "audio": "ep5_agenor_ep1/input/voiceover_original.wav (somente leitura) — 70,03 s, 24 kHz mono; 2101 quadros a 30 fps",
+ "fala": [
+  [
+   0.1,
+   3.04
+  ],
+  [
+   3.68,
+   4.2
+  ],
+  [
+   4.36,
+   6.64
+  ],
+  [
+   7.64,
+   8.32
+  ],
+  [
+   9.12,
+   10.36
+  ],
+  [
+   10.78,
+   14.92
+  ],
+  [
+   16.28,
+   17.08
+  ],
+  [
+   17.72,
+   18.94
+  ],
+  [
+   19.58,
+   21.0
+  ],
+  [
+   21.4,
+   23.08
+  ],
+  [
+   24.22,
+   25.14
+  ],
+  [
+   25.28,
+   26.34
+  ],
+  [
+   26.7,
+   26.88
+  ],
+  [
+   27.06,
+   30.04
+  ],
+  [
+   31.88,
+   32.48
+  ],
+  [
+   32.66,
+   35.26
+  ],
+  [
+   35.88,
+   36.82
+  ],
+  [
+   37.94,
+   41.0
+  ],
+  [
+   41.14,
+   44.94
+  ],
+  [
+   45.36,
+   46.78
+  ],
+  [
+   48.0,
+   51.26
+  ],
+  [
+   51.44,
+   52.06
+  ],
+  [
+   52.3,
+   53.46
+  ],
+  [
+   54.06,
+   55.56
+  ],
+  [
+   55.94,
+   58.68
+  ],
+  [
+   59.48,
+   61.38
+  ],
+  [
+   61.94,
+   62.98
+  ],
+  [
+   63.96,
+   65.04
+  ],
+  [
+   65.26,
+   66.62
+  ],
+  [
+   66.76,
+   68.2
+  ],
+  [
+   68.9,
+   69.72
+  ]
+ ],
+ "shots": [
+  {
+   "id": "s01_macro_aviso",
+   "t0": 0.0,
+   "t1": 2.4,
+   "descricao": "GANCHO 0:00 — ALTURA DOS OLHOS, macro fechado: push-in no rosto do Polo de olhos arregalados (sem piscar) e gota de suor; ao fundo, na porta, o papel VERMELHO \"AVISO DE DESPEJO\"",
+   "cameraStart": {
+    "fov": 56,
+    "roll": -4,
+    "pos": [
+     0.95,
+     1.22,
+     2.0
+    ]
+   },
+   "cameraEnd": {
+    "fov": 44,
+    "roll": 3,
+    "pos": [
+     -0.1,
+     1.24,
+     1.55
+    ]
+   },
+   "lookAt": {
+    "start": [
+     -1.0,
+     1.25,
+     1.6
+    ],
+    "end": [
+     -0.95,
+     1.28,
+     1.3
+    ]
+   },
+   "pose": {
+    "macro": true,
+    "tipo": "reacao",
+    "x": -0.95,
+    "z": 1.3
+   },
+   "face": {
+    "expr": "surprised",
+    "suor": true
+   },
+   "ease": "in",
+   "easeExp": 1.6,
+   "shake": {
+    "amp": 0.06,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "impacto",
+    "ambiente"
+   ],
+   "props": {
+    "aviso": true,
+    "porta": 0,
+    "corredor": false
+   }
+  },
+  {
+   "id": "s02_aviso_orbita",
+   "t0": 2.4,
+   "t1": 4.6,
+   "descricao": "Polo APONTA a porta com o aviso (palavra \"QUATRO\" aos 3,6 s); câmera na ALTURA DOS OLHOS orbita 35° em volta dele e o papel vermelho entra no quadro",
+   "cameraStart": {
+    "fov": 58,
+    "roll": -3,
+    "orbita": {
+     "az": 68,
+     "dist": 2.9,
+     "y": 1.22
+    }
+   },
+   "cameraEnd": {
+    "fov": 52,
+    "roll": 2,
+    "orbita": {
+     "az": 96,
+     "dist": 2.4,
+     "y": 1.26
+    }
+   },
+   "lookAt": {
+    "start": [
+     -0.95,
+     1.2,
+     1.5
+    ],
+    "end": [
+     -0.95,
+     1.25,
+     1.55
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": -0.9,
+    "z": 1.15,
+    "d": {
+     "armL": 100,
+     "bendL": 8,
+     "handL": "point",
+     "armR": 14,
+     "bendR": 20,
+     "tilt": 2
+    },
+    "kf": {
+     "armL": [
+      [
+       0,
+       30
+      ],
+      [
+       0.35,
+       100
+      ],
+      [
+       3,
+       104
+      ]
+     ]
+    },
+    "boca": "voz",
+    "lean": 6
+   },
+   "face": {
+    "expr": "worried",
+    "olhar": [
+     0.6,
+     -0.05
+    ]
+   },
+   "ease": "inOut",
+   "easeExp": 2.0,
+   "shake": {
+    "amp": 0.05,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "whoosh",
+    "ambiente"
+   ],
+   "props": {
+    "aviso": true,
+    "porta": 0
+   }
+  },
+  {
+   "id": "s03_seiscentos",
+   "t0": 4.6,
+   "t1": 7.5,
+   "descricao": "PLONGÉE (câmera alta olhando para baixo): Polo encolhido leva as mãos à cabeça (\"seiscentos reais\"); o quarto parece maior que ele",
+   "cameraStart": {
+    "fov": 62,
+    "roll": 3,
+    "pos": [
+     0.9,
+     2.42,
+     1.9
+    ]
+   },
+   "cameraEnd": {
+    "fov": 54,
+    "roll": -2,
+    "pos": [
+     0.35,
+     2.15,
+     1.3
+    ]
+   },
+   "lookAt": {
+    "start": [
+     -0.55,
+     0.9,
+     0.85
+    ],
+    "end": [
+     -0.55,
+     0.85,
+     0.85
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": -0.55,
+    "z": 0.85,
+    "d": {
+     "armL": 18,
+     "bendL": 20,
+     "armR": 18,
+     "bendR": 20,
+     "handL": "open",
+     "handR": "open"
+    },
+    "kf": {
+     "armL": [
+      [
+       0,
+       18
+      ],
+      [
+       0.9,
+       150
+      ]
+     ],
+     "bendL": [
+      [
+       0,
+       20
+      ],
+      [
+       0.9,
+       128
+      ]
+     ],
+     "armR": [
+      [
+       0,
+       18
+      ],
+      [
+       0.9,
+       150
+      ]
+     ],
+     "bendR": [
+      [
+       0,
+       20
+      ],
+      [
+       0.9,
+       128
+      ]
+     ]
+    },
+    "boca": "voz",
+    "lean": 10
+   },
+   "face": {
+    "expr": "worried",
+    "olhar": [
+     0,
+     0.5
+    ]
+   },
+   "ease": "inOut",
+   "easeExp": 1.8,
+   "shake": {
+    "amp": 0.05,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "whoosh",
+    "batida"
+   ],
+   "props": {
+    "aviso": true,
+    "porta": 0
+   }
+  },
+  {
+   "id": "s04_pra_rua",
+   "t0": 7.5,
+   "t1": 9.1,
+   "descricao": "PULL-BACK subindo (guindaste): \"ou vou pra rua\" — o Polo fica pequeno, cabisbaixo, no meio do quarto",
+   "cameraStart": {
+    "fov": 52,
+    "roll": -3,
+    "pos": [
+     -0.1,
+     1.3,
+     1.05
+    ]
+   },
+   "cameraEnd": {
+    "fov": 66,
+    "roll": 2,
+    "pos": [
+     2.05,
+     2.5,
+     2.75
+    ]
+   },
+   "lookAt": {
+    "start": [
+     -0.5,
+     1.05,
+     0.8
+    ],
+    "end": [
+     -0.4,
+     0.8,
+     0.6
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": -0.5,
+    "z": 0.8,
+    "d": {
+     "armL": 12,
+     "bendL": 18,
+     "armR": 12,
+     "bendR": 18
+    },
+    "boca": "voz",
+    "lean": 8
+   },
+   "face": {
+    "expr": "sad",
+    "olhar": [
+     0,
+     0.55
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "shake": {
+    "amp": 0.05,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "whoosh",
+    "vento"
+   ],
+   "props": {
+    "aviso": true,
+    "porta": 0
+   }
+  },
+  {
+   "id": "s05_agenor_porta",
+   "t0": 9.1,
+   "t1": 11.6,
+   "descricao": "SEU AGENOR — CONTRA-PLONGÉE CURTO (só aqui, de baixo para cima, para dar peso): a porta se abre e ele aparece carrancudo balançando o cadeado novo",
+   "cameraStart": {
+    "fov": 62,
+    "roll": -4,
+    "pos": [
+     -0.55,
+     0.4,
+     2.3
+    ]
+   },
+   "cameraEnd": {
+    "fov": 52,
+    "roll": 2,
+    "pos": [
+     -1.2,
+     0.55,
+     2.2
+    ]
+   },
+   "lookAt": {
+    "start": [
+     -3.0,
+     0.82,
+     1.55
+    ],
+    "end": [
+     -3.0,
+     1.12,
+     1.6
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 0.8,
+    "z": 0.5
+   },
+   "ease": "out",
+   "easeExp": 1.5,
+   "shake": {
+    "amp": 0.08,
+    "decaimento": 0.14
+   },
+   "sfx": [
+    "whoosh",
+    "porta_abre",
+    "impacto",
+    "cadeado"
+   ],
+   "semPolo": true,
+   "agenor": {
+    "x": -3.0,
+    "z": 1.85,
+    "expr": "angry",
+    "rosna": true,
+    "balanco": 1.0,
+    "aparece": 0.0,
+    "braco": 32,
+    "cotovelo": 128
+   },
+   "props": {
+    "aviso": true,
+    "porta": {
+     "de": 0.1,
+     "para": 0.78,
+     "ease": "rapido"
+    },
+    "corredor": true,
+    "cadeado": {
+     "balanco": 1.0
+    }
+   }
+  },
+  {
+   "id": "s06_cadeado",
+   "t0": 11.6,
+   "t1": 14.0,
+   "descricao": "MACRO BAIXO no cadeado novo e no molho de chaves balançando na mão dele; a câmera sobe até o rosto carrancudo (\"às seis da manhã, já balançando um cadeado novo\")",
+   "cameraStart": {
+    "fov": 46,
+    "roll": 3,
+    "pos": [
+     -1.7,
+     0.42,
+     2.1
+    ]
+   },
+   "cameraEnd": {
+    "fov": 50,
+    "roll": -3,
+    "pos": [
+     -1.5,
+     0.95,
+     2.2
+    ]
+   },
+   "lookAt": {
+    "start": [
+     -3.0,
+     0.38,
+     1.5
+    ],
+    "end": [
+     -3.0,
+     1.2,
+     1.75
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 0.8,
+    "z": 0.5
+   },
+   "ease": "inOut",
+   "easeExp": 1.8,
+   "shake": {
+    "amp": 0.04,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "cadeado",
+    "cadeado",
+    "ambiente"
+   ],
+   "semPolo": true,
+   "agenor": {
+    "x": -3.0,
+    "z": 1.85,
+    "expr": "angry",
+    "rosna": true,
+    "balanco": 1.15,
+    "balancoHz": 1.7,
+    "braco": 32,
+    "cotovelo": 128
+   },
+   "props": {
+    "aviso": true,
+    "porta": 0.78,
+    "corredor": true,
+    "cadeado": {
+     "balanco": 1.2,
+     "esc": 2.2
+    }
+   }
+  },
+  {
+   "id": "s07_polo_reage",
+   "t0": 14.0,
+   "t1": 16.2,
+   "descricao": "ALTURA DOS OLHOS + push-in: Polo de frente, a porta ainda aberta atrás dele e o corredor vazio; olhar de quem acabou de levar a notícia",
+   "cameraStart": {
+    "fov": 58,
+    "roll": 2,
+    "pos": [
+     0.95,
+     1.2,
+     2.4
+    ]
+   },
+   "cameraEnd": {
+    "fov": 50,
+    "roll": -2,
+    "pos": [
+     0.05,
+     1.2,
+     1.85
+    ]
+   },
+   "lookAt": {
+    "start": [
+     -1.2,
+     1.2,
+     1.5
+    ],
+    "end": [
+     -1.2,
+     1.22,
+     1.45
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": -1.0,
+    "z": 1.1,
+    "d": {
+     "armL": 10,
+     "bendL": 16,
+     "armR": 10,
+     "bendR": 16
+    },
+    "lean": 5
+   },
+   "face": {
+    "expr": "sad",
+    "olhar": [
+     0.3,
+     0.1
+    ]
+   },
+   "ease": "inOut",
+   "easeExp": 1.6,
+   "shake": {
+    "amp": 0.05,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "batida",
+    "ambiente"
+   ],
+   "props": {
+    "aviso": true,
+    "porta": 0.78,
+    "corredor": true
+   }
+  },
+  {
+   "id": "s08_carteira",
+   "t0": 16.2,
+   "t1": 17.7,
+   "descricao": "COZINHA — ALTURA DOS OLHOS + push-in suave: Polo olha a carteira aberta na mão (\"eu olhei a carteira\")",
+   "cena": "cozinha",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 56,
+    "roll": -2,
+    "pos": [
+     -1.75,
+     1.2,
+     2.9
+    ]
+   },
+   "cameraEnd": {
+    "fov": 50,
+    "roll": 1,
+    "pos": [
+     -1.05,
+     1.18,
+     2.05
+    ]
+   },
+   "lookAt": {
+    "start": [
+     -0.6,
+     1.1,
+     0.35
+    ],
+    "end": [
+     -0.45,
+     1.05,
+     0.35
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": -0.6,
+    "z": 0.35,
+    "d": {
+     "armL": 10,
+     "bendL": 16,
+     "armR": 66,
+     "bendR": 100,
+     "handR": "fist"
+    },
+    "kf": {
+     "armR": [
+      [
+       0,
+       12
+      ],
+      [
+       0.5,
+       66
+      ]
+     ],
+     "bendR": [
+      [
+       0,
+       18
+      ],
+      [
+       0.5,
+       100
+      ]
+     ]
+    },
+    "lean": 8,
+    "boca": "voz"
+   },
+   "face": {
+    "expr": "sad",
+    "olhar": [
+     0.2,
+     0.7
+    ]
+   },
+   "ease": "inOut",
+   "easeExp": 1.7,
+   "shake": {
+    "amp": 0.05,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "whoosh",
+    "carteira",
+    "ambiente"
+   ],
+   "props": {
+    "notas": {
+     "total": 17,
+     "lado": 1,
+     "carteira": true,
+     "esc": 1.0,
+     "dy": 0.03,
+     "abre": 0.5,
+     "leque": 0.36
+    }
+   }
+  },
+  {
+   "id": "s09_17_reais",
+   "t0": 17.7,
+   "t1": 19.4,
+   "descricao": "MACRO na carteira: R$ 10 + R$ 5 + R$ 2 = R$ 17 (o saldo do topo pulsa em âmbar na fala \"dezessete reais\")",
+   "cena": "cozinha",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 46,
+    "roll": 3,
+    "pos": [
+     -0.55,
+     1.1,
+     1.75
+    ]
+   },
+   "cameraEnd": {
+    "fov": 42,
+    "roll": -1,
+    "pos": [
+     -0.2,
+     1.0,
+     1.35
+    ]
+   },
+   "lookAt": {
+    "start": [
+     -0.2,
+     1.02,
+     0.4
+    ],
+    "end": [
+     -0.15,
+     1.0,
+     0.4
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": -0.6,
+    "z": 0.35,
+    "d": {
+     "armL": 10,
+     "bendL": 16,
+     "armR": 66,
+     "bendR": 100,
+     "handR": "fist"
+    },
+    "lean": 8,
+    "boca": "voz"
+   },
+   "face": {
+    "expr": "sad",
+    "olhar": [
+     0.2,
+     0.7
+    ]
+   },
+   "ease": "in",
+   "easeExp": 1.5,
+   "shake": {
+    "amp": 0.05,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "whoosh",
+    "moedas"
+   ],
+   "props": {
+    "notas": {
+     "total": 17,
+     "lado": 1,
+     "carteira": true,
+     "esc": 1.15,
+     "dy": 0.03,
+     "abre": 0.01,
+     "leque": 0.36,
+     "glow": 1
+    }
+   }
+  },
+  {
+   "id": "s10_geladeira_abre",
+   "t0": 19.4,
+   "t1": 21.3,
+   "descricao": "ALTURA DOS OLHOS + push-in: Polo abre a geladeira (\"abri a geladeira da cozinha\") e a luz fria do interior vaza para o piso",
+   "cena": "cozinha",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 58,
+    "roll": -3,
+    "pos": [
+     -1.1,
+     1.45,
+     1.1
+    ]
+   },
+   "cameraEnd": {
+    "fov": 50,
+    "roll": 2,
+    "pos": [
+     -0.2,
+     1.4,
+     -0.6
+    ]
+   },
+   "lookAt": {
+    "start": [
+     2.0,
+     0.95,
+     -2.3
+    ],
+    "end": [
+     2.0,
+     0.9,
+     -2.5
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 2.25,
+    "z": -1.55,
+    "d": {
+     "armL": 40,
+     "bendL": 24,
+     "armR": 14,
+     "bendR": 20
+    },
+    "lean": 6,
+    "boca": "voz"
+   },
+   "face": {
+    "expr": "neutral",
+    "olhar": [
+     -0.6,
+     0.1
+    ]
+   },
+   "ease": "inOut",
+   "easeExp": 1.8,
+   "shake": {
+    "amp": 0.05,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "whoosh",
+    "geladeira",
+    "zumbido"
+   ],
+   "props": {
+    "geladeira": {
+     "de": 0.0,
+     "para": 1.0
+    }
+   }
+  },
+  {
+   "id": "s11_geladeira_vazia",
+   "t0": 21.3,
+   "t1": 24.0,
+   "descricao": "DENTRO da geladeira: prateleiras quase vazias — só a garrafa de água e o bule com um resto de café (\"só água e um resto de café\"); Polo de lado, murcho",
+   "cena": "cozinha",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 56,
+    "roll": 2,
+    "pos": [
+     2.15,
+     1.0,
+     -0.75
+    ]
+   },
+   "cameraEnd": {
+    "fov": 48,
+    "roll": -2,
+    "pos": [
+     2.15,
+     0.9,
+     -1.4
+    ]
+   },
+   "lookAt": {
+    "start": [
+     2.15,
+     0.78,
+     -2.7
+    ],
+    "end": [
+     2.15,
+     0.74,
+     -2.75
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 1.1,
+    "z": -1.3,
+    "d": {
+     "armL": 10,
+     "bendL": 16,
+     "armR": 10,
+     "bendR": 16
+    },
+    "lean": 5,
+    "boca": "voz"
+   },
+   "face": {
+    "expr": "sad",
+    "olhar": [
+     0.8,
+     0.1
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.5,
+   "shake": {
+    "amp": 0.05,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "zumbido",
+    "batida"
+   ],
+   "props": {
+    "geladeira": 1.0
+   }
+  },
+  {
+   "id": "s12_mercado_plongee",
+   "t0": 24.0,
+   "t1": 26.4,
+   "descricao": "MERCADO — PLONGÉE LEVE (câmera alta olhando para baixo): Polo pequeno no corredor entre as prateleiras cheias — sensação de aperto",
+   "cena": "mercado",
+   "timeOfDay": "entardecer",
+   "cameraStart": {
+    "fov": 60,
+    "roll": -3,
+    "pos": [
+     1.7,
+     3.25,
+     4.9
+    ]
+   },
+   "cameraEnd": {
+    "fov": 54,
+    "roll": 2,
+    "pos": [
+     0.9,
+     2.95,
+     3.5
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.0,
+     0.55,
+     0.3
+    ],
+    "end": [
+     0.0,
+     0.7,
+     -0.4
+    ]
+   },
+   "pose": {
+    "tipo": "correr",
+    "corre": false,
+    "vista": "costas",
+    "x0": 0.15,
+    "z0": 2.2,
+    "x1": 0.05,
+    "z1": -0.7,
+    "passo": 1.25
+   },
+   "face": {
+    "expr": "neutral"
+   },
+   "ease": "inOut",
+   "easeExp": 1.7,
+   "shake": {
+    "amp": 0.05,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "whoosh",
+    "passos",
+    "ambiente_mercado"
+   ]
+  },
+  {
+   "id": "s13_mercado_conta",
+   "t0": 26.4,
+   "t1": 28.8,
+   "descricao": "PLONGÉE do lado: Polo olha as prateleiras e tenta fazer a conta (\"com dezessete reais eu não comprava...\") — mão no queixo",
+   "cena": "mercado",
+   "timeOfDay": "entardecer",
+   "cameraStart": {
+    "fov": 62,
+    "roll": 3,
+    "pos": [
+     -2.9,
+     3.1,
+     2.4
+    ]
+   },
+   "cameraEnd": {
+    "fov": 54,
+    "roll": -2,
+    "pos": [
+     -1.9,
+     2.55,
+     1.3
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.0,
+     0.7,
+     -0.8
+    ],
+    "end": [
+     0.0,
+     0.95,
+     -0.8
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 0.0,
+    "z": -0.8,
+    "d": {
+     "armL": 12,
+     "bendL": 18,
+     "armR": 12,
+     "bendR": 18
+    },
+    "kf": {
+     "armR": [
+      [
+       0,
+       12
+      ],
+      [
+       0.7,
+       118
+      ]
+     ],
+     "bendR": [
+      [
+       0,
+       18
+      ],
+      [
+       0.7,
+       140
+      ]
+     ]
+    },
+    "boca": "voz",
+    "lean": 7
+   },
+   "face": {
+    "expr": "worried",
+    "olhar": [
+     -0.5,
+     -0.6
+    ]
+   },
+   "ease": "inOut",
+   "easeExp": 1.8,
+   "shake": {
+    "amp": 0.05,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "whoosh",
+    "ambiente_mercado"
+   ]
+  },
+  {
+   "id": "s14_mercado_janta",
+   "t0": 28.8,
+   "t1": 31.8,
+   "descricao": "ALTURA DOS OLHOS recuando: Polo vem andando derrotado em direção à câmera (\"nem a janta de dois dias\") e a câmera recua com ele",
+   "cena": "mercado",
+   "timeOfDay": "entardecer",
+   "cameraStart": {
+    "fov": 56,
+    "roll": -2,
+    "pos": [
+     0.3,
+     1.3,
+     3.9
+    ]
+   },
+   "cameraEnd": {
+    "fov": 60,
+    "roll": 2,
+    "pos": [
+     0.45,
+     1.25,
+     5.0
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.1,
+     1.05,
+     -1.0
+    ],
+    "end": [
+     0.1,
+     1.05,
+     0.3
+    ]
+   },
+   "pose": {
+    "tipo": "correr",
+    "corre": false,
+    "vista": "frente",
+    "x0": 0.1,
+    "z0": -3.2,
+    "x1": 0.15,
+    "z1": 0.9,
+    "passo": 1.3,
+    "inclina": 5,
+    "boca": "voz"
+   },
+   "face": {
+    "expr": "sad"
+   },
+   "ease": "out",
+   "easeExp": 1.4,
+   "shake": {
+    "amp": 0.05,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "whoosh",
+    "passos",
+    "ambiente_mercado"
+   ]
+  },
+  {
+   "id": "s15_ponte_dolly",
+   "t0": 31.8,
+   "t1": 34.2,
+   "descricao": "PONTE À NOITE — DOLLY LATERAL na altura do peito/olhos: acompanha o Polo andando cabisbaixo; o reflexo dele na poça, o guarda-corpo e a cidade iluminada atrás (\"à noite, voltando a pé pela ponte\")",
+   "cena": "ponte",
+   "timeOfDay": "noite",
+   "cameraStart": {
+    "fov": 56,
+    "roll": -1,
+    "pos": [
+     -1.95,
+     1.1,
+     2.7
+    ]
+   },
+   "cameraEnd": {
+    "fov": 56,
+    "roll": 1,
+    "pos": [
+     -1.95,
+     1.1,
+     -0.9
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.5,
+     1.0,
+     2.3
+    ],
+    "end": [
+     0.5,
+     1.0,
+     -1.2
+    ]
+   },
+   "pose": {
+    "tipo": "correr",
+    "corre": false,
+    "vista": "lado",
+    "x0": 0.5,
+    "z0": 2.5,
+    "x1": 0.5,
+    "z1": -1.0,
+    "passo": 1.3,
+    "sentido": -1,
+    "inclina": 9
+   },
+   "face": {
+    "expr": "neutral"
+   },
+   "ease": "lin",
+   "easeExp": 1.0,
+   "shake": {
+    "amp": 0.03,
+    "decaimento": 0.1
+   },
+   "sfx": [
+    "whoosh",
+    "passos",
+    "vento",
+    "carros"
+   ]
+  },
+  {
+   "id": "s16_ponte_desistir",
+   "t0": 34.2,
+   "t1": 36.2,
+   "descricao": "Dolly lateral continua: o Polo desacelera, cabeça mais baixa, e a câmera abre em diagonal sobre a cidade (\"eu quase desisti\")",
+   "cena": "ponte",
+   "timeOfDay": "noite",
+   "cameraStart": {
+    "fov": 56,
+    "roll": 1,
+    "pos": [
+     -1.95,
+     1.0,
+     -0.7
+    ]
+   },
+   "cameraEnd": {
+    "fov": 50,
+    "roll": -2,
+    "pos": [
+     -1.6,
+     0.9,
+     -2.2
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.5,
+     1.0,
+     -1.2
+    ],
+    "end": [
+     0.5,
+     0.95,
+     -2.6
+    ]
+   },
+   "pose": {
+    "tipo": "correr",
+    "corre": false,
+    "vista": "lado",
+    "x0": 0.5,
+    "z0": -1.0,
+    "x1": 0.5,
+    "z1": -2.4,
+    "passo": 1.3,
+    "sentido": -1,
+    "inclina": 13,
+    "ease": "out"
+   },
+   "face": {
+    "expr": "neutral"
+   },
+   "ease": "inOut",
+   "easeExp": 1.8,
+   "shake": {
+    "amp": 0.03,
+    "decaimento": 0.1
+   },
+   "sfx": [
+    "passos",
+    "vento",
+    "carros"
+   ]
+  },
+  {
+   "id": "s17_ponte_sumir",
+   "t0": 36.2,
+   "t1": 37.9,
+   "descricao": "PLONGÉE ALTA por cima do ombro: o Polo parado no guarda-corpo olhando o rio lá embaixo (\"a vontade era sumir\") — o plano mais baixo em energia da série",
+   "cena": "ponte",
+   "timeOfDay": "noite",
+   "cameraStart": {
+    "fov": 58,
+    "roll": 2,
+    "pos": [
+     0.9,
+     2.4,
+     -0.5
+    ]
+   },
+   "cameraEnd": {
+    "fov": 52,
+    "roll": -1,
+    "pos": [
+     1.5,
+     3.0,
+     -1.2
+    ]
+   },
+   "lookAt": {
+    "start": [
+     2.45,
+     0.5,
+     -2.6
+    ],
+    "end": [
+     2.5,
+     -0.2,
+     -2.7
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 2.2,
+    "z": -2.4,
+    "vista": "costas",
+    "d": {
+     "armL": 30,
+     "bendL": 90,
+     "armR": 30,
+     "bendR": 90,
+     "handL": "fist",
+     "handR": "fist"
+    },
+    "lean": 6
+   },
+   "face": {
+    "expr": "sad"
+   },
+   "ease": "out",
+   "easeExp": 1.5,
+   "shake": {
+    "amp": 0.05,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "vento",
+    "batida"
+   ]
+  },
+  {
+   "id": "s18_metro_chega",
+   "t0": 37.9,
+   "t1": 40.2,
+   "descricao": "METRÔ 5H (noite) — DOLLY LATERAL na plataforma acompanhando o Polo que passa na frente da estação (\"às cinco da manhã\")",
+   "cena": "metro",
+   "timeOfDay": "noite",
+   "cameraStart": {
+    "fov": 56,
+    "roll": -1,
+    "pos": [
+     -3.5,
+     1.15,
+     3.4
+    ]
+   },
+   "cameraEnd": {
+    "fov": 56,
+    "roll": 1,
+    "pos": [
+     -3.5,
+     1.15,
+     -2.2
+    ]
+   },
+   "lookAt": {
+    "start": [
+     -0.6,
+     1.05,
+     3.2
+    ],
+    "end": [
+     -0.6,
+     1.05,
+     -2.4
+    ]
+   },
+   "pose": {
+    "tipo": "correr",
+    "corre": false,
+    "vista": "lado",
+    "x0": -0.6,
+    "z0": 3.3,
+    "x1": -0.6,
+    "z1": -2.5,
+    "passo": 1.35,
+    "sentido": -1,
+    "inclina": 5
+   },
+   "face": {
+    "expr": "neutral"
+   },
+   "ease": "lin",
+   "easeExp": 1.0,
+   "shake": {
+    "amp": 0.04,
+    "decaimento": 0.1
+   },
+   "sfx": [
+    "whoosh",
+    "passos",
+    "trem_ao_longe"
+   ]
+  },
+  {
+   "id": "s19_metro_fila",
+   "t0": 40.2,
+   "t1": 42.4,
+   "descricao": "DOLLY RENTE à fila gigante: silhuetas encolhidas de frio, braços cruzados, tremendo (\"uma fila gigante\")",
+   "cena": "metro",
+   "timeOfDay": "noite",
+   "cameraStart": {
+    "fov": 64,
+    "roll": -2,
+    "pos": [
+     -1.0,
+     1.1,
+     0.0
+    ]
+   },
+   "cameraEnd": {
+    "fov": 64,
+    "roll": 2,
+    "pos": [
+     -1.0,
+     1.0,
+     -6.4
+    ]
+   },
+   "lookAt": {
+    "start": [
+     1.4,
+     1.1,
+     -2.0
+    ],
+    "end": [
+     1.4,
+     1.1,
+     -8.4
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 0.0,
+    "z": 0.0
+   },
+   "ease": "lin",
+   "easeExp": 1.0,
+   "shake": {
+    "amp": 0.04,
+    "decaimento": 0.1
+   },
+   "sfx": [
+    "whoosh",
+    "tremor",
+    "trem_ao_longe"
+   ],
+   "semPolo": true,
+   "fila": {
+    "x": 1.45,
+    "z0": -1.2,
+    "z1": -15.0,
+    "n": 14,
+    "seed": 7,
+    "vista": "lado",
+    "face": -1,
+    "tremor": 1.0
+   }
+  },
+  {
+   "id": "s20_metro_frio",
+   "t0": 42.4,
+   "t1": 44.9,
+   "descricao": "Close de lado na fila: gente morrendo de frio esperando o primeiro trem (\"e nenhuma padaria aberta\" vem logo depois)",
+   "cena": "metro",
+   "timeOfDay": "noite",
+   "cameraStart": {
+    "fov": 54,
+    "roll": 2,
+    "pos": [
+     0.2,
+     0.95,
+     -4.8
+    ]
+   },
+   "cameraEnd": {
+    "fov": 50,
+    "roll": -2,
+    "pos": [
+     0.0,
+     1.05,
+     -8.2
+    ]
+   },
+   "lookAt": {
+    "start": [
+     1.45,
+     1.15,
+     -5.5
+    ],
+    "end": [
+     1.45,
+     1.2,
+     -9.0
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 0.0,
+    "z": 0.0
+   },
+   "ease": "inOut",
+   "easeExp": 1.6,
+   "shake": {
+    "amp": 0.04,
+    "decaimento": 0.1
+   },
+   "sfx": [
+    "tremor",
+    "trem_ao_longe",
+    "vento"
+   ],
+   "semPolo": true,
+   "fila": {
+    "x": 1.45,
+    "z0": -1.2,
+    "z1": -15.0,
+    "n": 14,
+    "seed": 7,
+    "vista": "lado",
+    "face": -1,
+    "tremor": 1.4
+   }
+  },
+  {
+   "id": "s21_metro_estalo",
+   "t0": 44.9,
+   "t1": 47.9,
+   "descricao": "CLOSE NO POLO — O ESTALO: macro fechado, olhar determinado (sobrancelhas para baixo) com a fila atrás dele; nenhuma padaria aberta",
+   "cena": "metro",
+   "timeOfDay": "noite",
+   "cameraStart": {
+    "fov": 50,
+    "roll": 3,
+    "pos": [
+     -0.4,
+     1.2,
+     -0.2
+    ]
+   },
+   "cameraEnd": {
+    "fov": 40,
+    "roll": -2,
+    "pos": [
+     -0.4,
+     1.23,
+     -0.95
+    ]
+   },
+   "lookAt": {
+    "start": [
+     -0.4,
+     1.22,
+     -2.0
+    ],
+    "end": [
+     -0.4,
+     1.25,
+     -2.0
+    ]
+   },
+   "pose": {
+    "macro": true,
+    "tipo": "livre",
+    "x": -0.4,
+    "z": -2.0,
+    "d": {
+     "armL": 10,
+     "bendL": 16,
+     "armR": 10,
+     "bendR": 16
+    },
+    "boca": "voz",
+    "bocaMax": 0.25
+   },
+   "face": {
+    "expr": "angry",
+    "olhar": [
+     0,
+     -0.1
+    ]
+   },
+   "ease": "in",
+   "easeExp": 1.6,
+   "shake": {
+    "amp": 0.05,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "whoosh",
+    "impacto",
+    "coracao"
+   ],
+   "fila": {
+    "x": 1.45,
+    "z0": -1.2,
+    "z1": -15.0,
+    "n": 14,
+    "seed": 7,
+    "vista": "lado",
+    "face": -1,
+    "tremor": 1.0
+   }
+  },
+  {
+   "id": "s22_cozinha_compra",
+   "t0": 47.9,
+   "t1": 50.0,
+   "descricao": "COZINHA (noite) — saldo cai para R$ 0: os três pacotes na mesa (pó de café, açúcar, copinhos); dolly baixo",
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "cameraStart": {
+    "fov": 58,
+    "roll": -3,
+    "pos": [
+     -1.5,
+     0.75,
+     3.3
+    ]
+   },
+   "cameraEnd": {
+    "fov": 52,
+    "roll": 2,
+    "pos": [
+     -0.6,
+     0.95,
+     2.9
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.3,
+     0.95,
+     0.3
+    ],
+    "end": [
+     0.4,
+     0.95,
+     0.2
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": -0.1,
+    "z": 0.95,
+    "d": {
+     "armL": 40,
+     "bendL": 30,
+     "armR": 50,
+     "bendR": 26
+    },
+    "lean": 8,
+    "boca": "voz"
+   },
+   "face": {
+    "expr": "neutral",
+    "olhar": [
+     0.6,
+     0.3
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "shake": {
+    "amp": 0.05,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "whoosh",
+    "sacola",
+    "moedas"
+   ],
+   "props": {
+    "cafe": true
+   }
+  },
+  {
+   "id": "s23_cozinha_cafe",
+   "t0": 50.0,
+   "t1": 52.0,
+   "descricao": "PLONGÉE na mesa: o Polo prepara o café — o bule ao lado do pó e do açúcar (\"pó de café, açúcar\")",
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "cameraStart": {
+    "fov": 56,
+    "roll": -3,
+    "pos": [
+     0.2,
+     2.2,
+     2.2
+    ]
+   },
+   "cameraEnd": {
+    "fov": 50,
+    "roll": 2,
+    "pos": [
+     0.35,
+     1.95,
+     1.8
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.5,
+     0.85,
+     0.45
+    ],
+    "end": [
+     0.55,
+     0.85,
+     0.4
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 0.0,
+    "z": 0.95,
+    "d": {
+     "armL": 40,
+     "bendL": 30,
+     "armR": 70,
+     "bendR": 50
+    },
+    "kf": {
+     "armR": [
+      [
+       0,
+       50
+      ],
+      [
+       1.0,
+       82
+      ],
+      [
+       2.0,
+       62
+      ]
+     ]
+    },
+    "lean": 10,
+    "boca": "voz"
+   },
+   "face": {
+    "expr": "happy",
+    "olhar": [
+     0.6,
+     0.4
+    ]
+   },
+   "ease": "inOut",
+   "easeExp": 1.8,
+   "shake": {
+    "amp": 0.05,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "whoosh",
+    "cafe_coando",
+    "colher"
+   ],
+   "props": {
+    "cafe": true
+   }
+  },
+  {
+   "id": "s24_cozinha_copinhos",
+   "t0": 52.0,
+   "t1": 53.4,
+   "descricao": "MACRO nos copinhos descartáveis empilhados (\"e copinho descartável\"); a luz do pendente aquece o quadro",
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "cameraStart": {
+    "fov": 44,
+    "roll": 3,
+    "pos": [
+     0.0,
+     1.05,
+     1.0
+    ]
+   },
+   "cameraEnd": {
+    "fov": 40,
+    "roll": -2,
+    "pos": [
+     0.35,
+     1.0,
+     0.6
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.74,
+     0.86,
+     -0.08
+    ],
+    "end": [
+     0.72,
+     0.86,
+     -0.1
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": -0.2,
+    "z": 1.2,
+    "d": {
+     "armL": 40,
+     "bendL": 30,
+     "armR": 20,
+     "bendR": 24
+    },
+    "boca": "voz"
+   },
+   "face": {
+    "expr": "happy"
+   },
+   "ease": "in",
+   "easeExp": 1.5,
+   "shake": {
+    "amp": 0.05,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "whoosh",
+    "plastico"
+   ],
+   "props": {
+    "cafe": true
+   }
+  },
+  {
+   "id": "s25_metro_vende",
+   "t0": 53.4,
+   "t1": 55.7,
+   "descricao": "METRÔ (dia) — o Polo entrega copinhos de café quente na mesinha da estação; o saldo sobe em âmbar/dourado (\"em duas horas, eu vendi tudo\")",
+   "cena": "metro",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 58,
+    "roll": -2,
+    "pos": [
+     -1.4,
+     1.15,
+     -0.4
+    ]
+   },
+   "cameraEnd": {
+    "fov": 52,
+    "roll": 2,
+    "pos": [
+     -0.9,
+     1.12,
+     -1.0
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.9,
+     1.0,
+     -3.2
+    ],
+    "end": [
+     0.9,
+     1.05,
+     -3.2
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 0.9,
+    "z": -3.45,
+    "d": {
+     "armL": 40,
+     "bendL": 30,
+     "armR": 72,
+     "bendR": 40,
+     "handR": "open"
+    },
+    "kf": {
+     "armR": [
+      [
+       0,
+       60
+      ],
+      [
+       0.6,
+       88
+      ],
+      [
+       1.4,
+       66
+      ],
+      [
+       2.2,
+       90
+      ]
+     ]
+    },
+    "boca": "voz"
+   },
+   "face": {
+    "expr": "happy",
+    "olhar": [
+     -0.6,
+     0.1
+    ]
+   },
+   "ease": "inOut",
+   "easeExp": 1.7,
+   "shake": {
+    "amp": 0.05,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "whoosh",
+    "moedas",
+    "moedas",
+    "ambiente_metro"
+   ],
+   "props": {
+    "mesaVenda": {
+     "x": 0.9,
+     "z": -3.0
+    },
+    "copo": {
+     "lado": 1,
+     "dy": 0.0,
+     "esc": 1.5
+    }
+   },
+   "figurantes": [
+    {
+     "cast": "gelo2",
+     "x": 1.75,
+     "z": -2.35,
+     "tremor": 0.2,
+     "d": {
+      "back": true,
+      "face": 0,
+      "armL": 20,
+      "bendL": 20,
+      "armR": 80,
+      "bendR": 30,
+      "handR": "open",
+      "expr": "happy"
+     }
+    }
+   ],
+   "fila": {
+    "x": 2.15,
+    "z0": -4.2,
+    "z1": -12.0,
+    "n": 7,
+    "seed": 11,
+    "vista": "lado",
+    "face": 1,
+    "tremor": 0.2
+   }
+  },
+  {
+   "id": "s26_volta_barraco",
+   "t0": 55.7,
+   "t1": 58.0,
+   "descricao": "QUARTO (dia) — \"voltei pro barraco\": o Polo entra pela porta (ainda aberta) e a câmera, na altura do peito, vai junto; R$ 65 no bolso",
+   "cena": "quarto",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 62,
+    "roll": -3,
+    "pos": [
+     0.3,
+     1.3,
+     3.0
+    ]
+   },
+   "cameraEnd": {
+    "fov": 56,
+    "roll": 2,
+    "pos": [
+     0.5,
+     1.25,
+     2.85
+    ]
+   },
+   "lookAt": {
+    "start": [
+     -1.9,
+     1.1,
+     1.5
+    ],
+    "end": [
+     -1.1,
+     1.1,
+     1.1
+    ]
+   },
+   "pose": {
+    "tipo": "correr",
+    "corre": false,
+    "vista": "lado",
+    "x0": -2.35,
+    "z0": 2.05,
+    "x1": -0.3,
+    "z1": 1.3,
+    "passo": 1.3,
+    "sentido": 1,
+    "inclina": 3
+   },
+   "face": {
+    "expr": "neutral"
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "shake": {
+    "amp": 0.05,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "whoosh",
+    "passos",
+    "porta_abre"
+   ],
+   "props": {
+    "aviso": true,
+    "porta": 0.9,
+    "corredor": true
+   }
+  },
+  {
+   "id": "s27_sessenta_e_cinco",
+   "t0": 58.0,
+   "t1": 60.5,
+   "descricao": "ALTURA DOS OLHOS, cintura para cima: Polo mostra os R$ 65 (50 + 10 + 5); o saldo sobe em dourado e o aluguel vira FALTAM R$ 535 (3 DIAS)",
+   "cena": "quarto",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 52,
+    "roll": -2,
+    "pos": [
+     0.75,
+     1.15,
+     2.3
+    ]
+   },
+   "cameraEnd": {
+    "fov": 46,
+    "roll": 1,
+    "pos": [
+     0.55,
+     1.1,
+     1.75
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.4,
+     1.08,
+     -0.2
+    ],
+    "end": [
+     0.4,
+     1.08,
+     -0.2
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 0.15,
+    "z": -0.2,
+    "d": {
+     "armL": 10,
+     "bendL": 16,
+     "armR": 66,
+     "bendR": 100,
+     "handR": "fist"
+    },
+    "kf": {
+     "armR": [
+      [
+       0,
+       12
+      ],
+      [
+       0.5,
+       66
+      ]
+     ],
+     "bendR": [
+      [
+       0,
+       18
+      ],
+      [
+       0.5,
+       100
+      ]
+     ]
+    },
+    "lean": 6,
+    "boca": "voz"
+   },
+   "face": {
+    "expr": "happy",
+    "olhar": [
+     0.15,
+     0.4
+    ]
+   },
+   "ease": "inOut",
+   "easeExp": 1.8,
+   "shake": {
+    "amp": 0.05,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "whoosh",
+    "moedas",
+    "subida"
+   ],
+   "props": {
+    "aviso": false,
+    "porta": 0,
+    "notas": {
+     "total": 65,
+     "lado": 1,
+     "esc": 1.0,
+     "dy": 0.03,
+     "abre": 0.5,
+     "leque": 0.36
+    }
+   }
+  },
+  {
+   "id": "s28_so_tres_dias",
+   "t0": 60.5,
+   "t1": 63.2,
+   "descricao": "Câmera encosta na porta: o aviso vermelho continua lá, e o Polo, de lado, encara o papel (\"ainda faltam 535... e só três dias\")",
+   "cena": "quarto",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 56,
+    "roll": -3,
+    "pos": [
+     0.6,
+     1.3,
+     0.7
+    ]
+   },
+   "cameraEnd": {
+    "fov": 48,
+    "roll": 2,
+    "pos": [
+     -0.1,
+     1.3,
+     0.9
+    ]
+   },
+   "lookAt": {
+    "start": [
+     -2.3,
+     1.38,
+     1.8
+    ],
+    "end": [
+     -2.3,
+     1.38,
+     1.8
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": -1.0,
+    "z": 0.75,
+    "vista": "lado",
+    "d": {
+     "face": -1,
+     "armL": 10,
+     "bendL": 16,
+     "armR": 10,
+     "bendR": 16,
+     "tilt": 3
+    },
+    "boca": "voz"
+   },
+   "face": {
+    "expr": "neutral"
+   },
+   "ease": "inOut",
+   "easeExp": 1.8,
+   "shake": {
+    "amp": 0.05,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "whoosh",
+    "batida",
+    "ambiente"
+   ],
+   "props": {
+    "aviso": true,
+    "porta": 0,
+    "corredor": false
+   }
+  },
+  {
+   "id": "s29_final_1",
+   "t0": 63.2,
+   "t1": 66.4,
+   "descricao": "ENCERRAMENTO — ALTURA DOS OLHOS, cintura para cima: Polo calmo e firme segurando os R$ 65; a pergunta fica no topo, longe do chapéu",
+   "cena": "quarto",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 46,
+    "roll": -1,
+    "pos": [
+     0.6,
+     1.2,
+     1.5
+    ]
+   },
+   "cameraEnd": {
+    "fov": 42,
+    "roll": 1,
+    "pos": [
+     0.55,
+     1.2,
+     1.2
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.8,
+     1.42,
+     -1.5
+    ],
+    "end": [
+     0.8,
+     1.42,
+     -1.5
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 0.5,
+    "z": -1.5,
+    "d": {
+     "armL": 10,
+     "bendL": 16,
+     "armR": 60,
+     "bendR": 100,
+     "handR": "fist"
+    },
+    "lean": 3,
+    "boca": "voz",
+    "bocaMax": 0.3
+   },
+   "face": {
+    "expr": "neutral",
+    "olhar": [
+     0,
+     -0.02
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.4,
+   "shake": {
+    "amp": 0.02,
+    "decaimento": 0.1
+   },
+   "sfx": [
+    "whoosh",
+    "ambiente"
+   ],
+   "props": {
+    "aviso": false,
+    "porta": 0,
+    "notas": {
+     "total": 65,
+     "lado": 1,
+     "esc": 0.9,
+     "dy": 0.03,
+     "abre": 0.01,
+     "leque": 0.34
+    }
+   }
+  },
+  {
+   "id": "s30_final_2",
+   "t0": 66.4,
+   "t1": 70.03,
+   "descricao": "Último plano: push-in lento até o peito; expressão firme e realista, espelho do quarto atrás (emenda no macro do 0:00)",
+   "cena": "quarto",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 42,
+    "roll": 1,
+    "pos": [
+     0.55,
+     1.2,
+     1.2
+    ]
+   },
+   "cameraEnd": {
+    "fov": 38,
+    "roll": -1,
+    "pos": [
+     0.5,
+     1.22,
+     0.85
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.8,
+     1.42,
+     -1.5
+    ],
+    "end": [
+     0.75,
+     1.45,
+     -1.5
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 0.5,
+    "z": -1.5,
+    "d": {
+     "armL": 10,
+     "bendL": 16,
+     "armR": 60,
+     "bendR": 100,
+     "handR": "fist"
+    },
+    "lean": 3,
+    "boca": "voz",
+    "bocaMax": 0.3
+   },
+   "face": {
+    "expr": "neutral",
+    "olhar": [
+     0,
+     -0.02
+    ]
+   },
+   "ease": "in",
+   "easeExp": 1.5,
+   "shake": {
+    "amp": 0.01,
+    "decaimento": 0.1
+   },
+   "sfx": [
+    "ambiente",
+    "whoosh_loop"
+   ],
+   "props": {
+    "aviso": false,
+    "porta": 0,
+    "notas": {
+     "total": 65,
+     "lado": 1,
+     "esc": 0.9,
+     "dy": 0.03,
+     "abre": 0.01,
+     "leque": 0.34
+    }
+   }
+  }
+ ]
+}

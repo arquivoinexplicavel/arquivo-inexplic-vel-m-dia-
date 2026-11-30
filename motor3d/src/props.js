@@ -4,6 +4,7 @@
 // Tudo é função pura do tempo do shot (render determinístico) e SEM VERDE (o main.js roda auditarVerde() de novo depois de criar os adereços).
 import * as THREE from 'three';
 import { criarKit } from '../cenas/kit.js';
+import { criarPropsSerie } from './props_serie.js';
 
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const smooth = u => u * u * (3 - 2 * u);
@@ -65,8 +66,9 @@ export function criarProps(cena) {
   // ---- janela vermelha na fachada (rua): posição escolhida no shot
   if (cena.nome === 'rua') P.janelaVermelha = add(criarJanelaVermelha(kit));
 
+  const serie = criarPropsSerie(cena, kit, S);   // série Seu Agenor: aviso, porta, geladeira, notas, copo, cadeado, mesa de venda (só aparecem se o shot pedir)
   // atualiza o que o shot pede; `st` = estado do Polo (posição/vista) e `poloGroup` = card do Polo (o celular na mão acompanha o card)
-  function atualizar(shot, t, st, poloGroup) {
+  function atualizar(shot, t, st, poloGroup, ctx) {
     const cfg = shot.props || {}, s = t - shot.t0, dur = shot.t1 - shot.t0, u = clamp(s / dur);
     for (const k of Object.keys(P)) if (P[k] && P[k].isObject3D) P[k].visible = false;
     if (P.xicaras && cfg.xicaras) P.xicaras.visible = true;
@@ -121,6 +123,7 @@ export function criarProps(cena) {
         ph.visible = s >= t0;
       }
     }
+    serie.atualizar(shot, t, st, poloGroup, ctx || {});
   }
   return { P, atualizar };
 }

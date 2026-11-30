@@ -9,6 +9,7 @@ import { criarCena3D, auditarVerde } from '../cenas/index.js';
 import { Polo3D, poloEstado, ATO } from './polo3d.js';
 import { camAt } from './camera.js';
 import { poseShot, paiEstado } from './atuacao.js';
+import { registrarElenco, agenorEstado, listaFigurantes } from './personagens.js';
 import { criarProps } from './props.js';
 import { camShot, shotEm } from './camshots.js';
 
@@ -42,6 +43,16 @@ const poloMacro = CFG ? await Polo3D.criar({ box: { x0: -150, y0: -475, w: 300, 
 // o pai do Polo (Ep. 4): personagem novo registrado aqui, sem tocar em padrao/ (CAST2 é global do characters2.js). Sem verde: pele, camisa terracota, cabelo grisalho.
 CAST2.pai = { skin: '#d9a27a', top: '#b8683f', topD: '#94502c', topType: 'shirt', bottom: '#4a4258', shoes: '#3a2a20', hair: 'sides', hairC: '#cfc9c0', stache: '#cfc9c0', w: 1.14, seed: 21 };
 const pai = CFG && CFG.shots.some(x => x.pai) ? await Polo3D.criar({ id: 'pai', defaults: { hat: 'none' }, sombra: true, emissivo: cena0.emissivoPolo }) : null;
+// série Seu Agenor: Seu Agenor (card próprio), figurantes de frio (pool de cards desenhados UMA vez) — só são criados se o JSON usar
+registrarElenco();
+const agenor = CFG && CFG.shots.some(x => x.agenor) ? await Polo3D.criar({ id: 'agenor', defaults: { hat: 'none' }, sombra: true, emissivo: cena0.emissivoPolo }) : null;
+const usaFig = !!(CFG && CFG.shots.some(x => x.fila || x.figurantes)), pool = new Map();
+async function cartaoFig(chave, cast, cena) {
+  let c = pool.get(chave);
+  if (!c) { const p = await Polo3D.criar({ id: cast, defaults: { hat: 'none' }, px: 1.6, sombra: true, emissivo: cena.emissivoPolo }); c = { p, key: null }; pool.set(chave, c); }
+  if (c.p.group.parent !== cena.scene) cena.scene.add(c.p.group);
+  return c;
+}
 const fill = new THREE.PointLight(0xffb070, 0, 9, 2);   // preenchimento quente (só no macro)
 const camera = new THREE.PerspectiveCamera(58, W / H, 0.2, 900);
 const stats = { svg: [], render: [] };
@@ -50,10 +61,10 @@ let cenaAtiva = null;
 function ativar(cena) {
   if (cenaAtiva === cena) return;
   cenaAtiva = cena; const S = cena.scene;
-  S.add(polo.group, fill); if (pai) S.add(pai.group); if (poloMacro) { S.add(poloMacro.group); poloMacro.group.visible = false; }
+  S.add(polo.group, fill); if (pai) S.add(pai.group); if (agenor) S.add(agenor.group); if (poloMacro) { S.add(poloMacro.group); poloMacro.group.visible = false; }
   renderer.toneMappingExposure = cena.exposicao;
   const e = CFG ? cena.emissivoPolo : 0.08;
-  polo.mesh.material.emissiveIntensity = e; if (poloMacro) poloMacro.mesh.material.emissiveIntensity = e; if (pai) pai.mesh.material.emissiveIntensity = e;
+  polo.mesh.material.emissiveIntensity = e; if (poloMacro) poloMacro.mesh.material.emissiveIntensity = e; if (pai) pai.mesh.material.emissiveIntensity = e; if (agenor) agenor.mesh.material.emissiveIntensity = e;
 }
 
 function colocar(p, st, cena) {
@@ -75,7 +86,7 @@ async function poseia(t) {
     if (shot.pose.z === undefined) shot.pose.z = cena.palco.z;
     st = poseShot(shot, t, { fala: CFG.fala });
     camShot(shot, t, camera, st); camera.updateMatrixWorld();
-    polo.group.visible = true; poloMacro.group.visible = !!st.macro;
+    polo.group.visible = !shot.semPolo; poloMacro.group.visible = !!st.macro && !shot.semPolo;
     fill.intensity = shot.luzFill || 0; fill.color.set(shot.luzFillCor || '#ffb070'); fill.position.set(camera.position.x + 0.25, camera.position.y + 0.2, camera.position.z + 0.1);
     if (cena.spot) cena.spot.target.position.set(0.8, 0.7, -3.0);   // rua: o cone fica no ponto do poste, o Polo entra e sai dele
   } else {
@@ -93,7 +104,24 @@ async function poseia(t) {
     if (cenaAtiva === cena && shot_atual(t).pai) { const ps = paiEstado(shot_atual(t), t); pai.group.visible = true; await pai.desenhar(ps.d); colocar(pai, ps, cena); }
     else pai.group.visible = false;
   }
-  if (CFG && cena.props) cena.props.atualizar(shot_atual(t), t, st, polo.group);
+  let ctxAg = null;
+  if (CFG && agenor) {
+    const sh = shot_atual(t);
+    if (cenaAtiva === cena && sh.agenor) { const ag = agenorEstado(sh, t); agenor.group.visible = ag.visivel; await agenor.desenhar(ag.d, ag.extra); colocar(agenor, ag, cena); ctxAg = { card: agenor, st: ag }; }
+    else agenor.group.visible = false;
+  }
+  if (usaFig) {
+    for (const c of pool.values()) c.p.group.visible = false;
+    const sh = shot_atual(t), usados = new Map();
+    if (cenaAtiva === cena && (sh.fila || sh.figurantes)) for (const f of listaFigurantes(sh, t)) {
+      const n = usados.get(f.cast) || 0; usados.set(f.cast, n + 1);
+      const c = await cartaoFig(f.cast + '#' + n, f.cast, cena);
+      if (c.key !== f.key) { await c.p.desenhar(f.d); c.key = f.key; }
+      c.p.mesh.material.emissiveIntensity = cena.emissivoPolo; c.p.group.visible = true;
+      colocar(c.p, Object.assign({}, f.st, { sx: f.sx, sy: f.st.sy * f.sx }), cena);
+    }
+  }
+  if (CFG && cena.props) cena.props.atualizar(shot_atual(t), t, st, polo.group, { polo, agenor: ctxAg });
   stats.svg.push(performance.now() - t0);
   const k = 1 - Math.min(0.45, st.hop * 1.6);
   cena.contato.position.set(st.x - 0.05, cena.chao + 0.004, st.z + 0.03); cena.contato.scale.set(0.95 * k, 0.5 * k, 1);

@@ -75,3 +75,9 @@ ep4/work/*.mp4
 ep4/work/*.log
 ep4/renders/
 ep4/audio/*.wav
+ep5_agenor_ep1/work/pv/
+ep5_agenor_ep1/work/frames*/
+ep5_agenor_ep1/work/dec_*/
+ep5_agenor_ep1/work/clip_*/
+ep5_agenor_ep1/audio/*.wav
+ep5_agenor_ep1/renders/
