@@ -1,7 +1,7 @@
 // Cidade do Polo 3D — carregador unificado de cenários.
 //   import { criarCena3D } from '../cenas/index.js';
-//   const cena = criarCena3D('cafe', 'dia');   // 'rua' | 'apartamento' | 'cafe' | 'praca' | 'beco'  x  'dia' | 'entardecer' | 'noite'
-// Pacote 1: rua, apartamento, cafe, praca, beco. Pacote 2: metro, hospital, mercado, escritorio, escola (10 locais).
+//   const cena = criarCena3D('cafe', 'dia');   // qualquer um dos 15 locais  x  'dia' | 'entardecer' | 'noite'  (45 combinações)
+// Pacote 1: rua, apartamento, cafe, praca, beco. Pacote 2: metro, hospital, mercado, escritorio, escola. Pacote 3: quarto, cozinha, vagao, terraco, ponte.
 // Compatível com o sistema de shots JSON (shots/*.json): o JSON traz "cena" e "timeOfDay" (e cada shot pode trocar de cena);
 // os campos cameraStart / cameraEnd / lookAt / pose / face continuam exatamente como no teste RickClips.
 // Compatível com a guarda anti-verde: cena.verde lista qualquer material/luz/névoa com matiz verde (tem que vir []),
@@ -20,9 +20,14 @@ import * as hospital from './hospital.js';
 import * as mercado from './mercado.js';
 import * as escritorio from './escritorio.js';
 import * as escola from './escola.js';
+import * as quarto from './quarto.js';
+import * as cozinha from './cozinha.js';
+import * as vagao from './vagao.js';
+import * as terraco from './terraco.js';
+import * as ponte from './ponte.js';
 
 export { HORAS, PRESETS, auditarVerde };
-export const CENAS = { rua, apartamento, cafe, praca, beco, metro, hospital, mercado, escritorio, escola };
+export const CENAS = { rua, apartamento, cafe, praca, beco, metro, hospital, mercado, escritorio, escola, quarto, cozinha, vagao, terraco, ponte };
 export const NOMES = Object.keys(CENAS);
 
 export function criarCena3D(nome, timeOfDay = 'noite') {

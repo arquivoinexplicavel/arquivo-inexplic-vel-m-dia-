@@ -1,0 +1,59 @@
+{
+ "nome": "Preview Terraço 3D — contra-plongée no entardecer: Polo na laje, caixa d'água e casinha da escada à direita, guirlanda de lâmpadas e o skyline atrás",
+ "cena": "terraco",
+ "timeOfDay": "entardecer",
+ "fps": 30,
+ "duracao": 2,
+ "shots": [
+  {
+   "id": "preview_terraco",
+   "t0": 0.0,
+   "t1": 2.0,
+   "descricao": "Preview Terraço 3D — contra-plongée no entardecer: Polo na laje, caixa d'água e casinha da escada à direita, guirlanda de lâmpadas e o skyline atrás",
+   "cameraStart": {
+    "orbita": {
+     "az": -8,
+     "dist": 3.85,
+     "y": 0.4
+    },
+    "fov": 68,
+    "roll": 3
+   },
+   "cameraEnd": {
+    "orbita": {
+     "az": -4,
+     "dist": 3.6,
+     "y": 0.5
+    },
+    "fov": 66,
+    "roll": 2
+   },
+   "lookAt": {
+    "start": [
+     1.2,
+     1.55,
+     0.6
+    ],
+    "end": [
+     1.2,
+     1.6,
+     0.6
+    ]
+   },
+   "ease": "out",
+   "shake": {
+    "amp": 0.0,
+    "decaimento": 0.2
+   },
+   "pose": {
+    "tipo": "heroi",
+    "leanMax": 12,
+    "x": 1.2,
+    "z": 0.6
+   },
+   "face": {
+    "expr": "happy"
+   }
+  }
+ ]
+}

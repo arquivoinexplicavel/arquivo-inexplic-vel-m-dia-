@@ -1,0 +1,59 @@
+{
+ "nome": "Preview Cozinha 3D — diagonal baixa pela esquerda: piso de cerâmica, mesa com bule e xícaras, geladeira com post-its e a janela com feixe de sol em volta do Polo",
+ "cena": "cozinha",
+ "timeOfDay": "dia",
+ "fps": 30,
+ "duracao": 2,
+ "shots": [
+  {
+   "id": "preview_cozinha",
+   "t0": 0.0,
+   "t1": 2.0,
+   "descricao": "Preview Cozinha 3D — diagonal baixa pela esquerda: piso de cerâmica, mesa com bule e xícaras, geladeira com post-its e a janela com feixe de sol em volta do Polo",
+   "cameraStart": {
+    "orbita": {
+     "az": -25,
+     "dist": 3.2,
+     "y": 0.95
+    },
+    "fov": 64,
+    "roll": 2
+   },
+   "cameraEnd": {
+    "orbita": {
+     "az": -20,
+     "dist": 2.95,
+     "y": 1.0
+    },
+    "fov": 62,
+    "roll": 1
+   },
+   "lookAt": {
+    "start": [
+     -0.2,
+     1.05,
+     0.2
+    ],
+    "end": [
+     -0.2,
+     1.1,
+     0.2
+    ]
+   },
+   "ease": "out",
+   "shake": {
+    "amp": 0.0,
+    "decaimento": 0.2
+   },
+   "pose": {
+    "tipo": "heroi",
+    "leanMax": 12,
+    "x": -0.2,
+    "z": 0.2
+   },
+   "face": {
+    "expr": "happy"
+   }
+  }
+ ]
+}

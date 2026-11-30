@@ -23,8 +23,8 @@ Ao criar ou revisar qualquer episódio, aplique estas regras na ordem abaixo ant
 
 ## 2. Motor 3D e cenários (`motor3d/`)
 - Cenário **sempre** por `criarCena3D(nome, timeOfDay)` de `motor3d/cenas/index.js`. Não redesenhe fundos do zero.
-- **10 cenários:** `rua`, `apartamento`, `cafe`, `praca`, `beco`, `metro`, `hospital`, `mercado`, `escritorio`, `escola`.
-- **3 horários:** `dia`, `entardecer`, `noite` (30 combinações validadas, 0 pixel verde). Use a luz como linguagem: mudar o horário no re-hook é um corte barato e forte.
+- **15 cenários:** `rua`, `apartamento`, `cafe`, `praca`, `beco`, `metro`, `hospital`, `mercado`, `escritorio`, `escola`, `quarto`, `cozinha`, `vagao`, `terraco`, `ponte` (os 5 últimos = Pacote 3).
+- **3 horários:** `dia`, `entardecer`, `noite` (45 combinações validadas, 0 pixel verde). Use a luz como linguagem: mudar o horário no re-hook é um corte barato e forte.
 - Cenário e props **sem contorno preto**; só o Polo 2D tem traço preto. Zero `Math.random` (use o `kit.R` com semente). Chroma key: **zero verde** em qualquer objeto, luz, texto ou ícone.
 - O Polo é o oficial (`person('polo')`, sem barba, fedora, moletom `#FFC928`), gerado pelo `padrao/web/characters2.js` e usado como card no mundo 3D. 1 unidade = 1 m; o Polo mede 1,75 m.
 
