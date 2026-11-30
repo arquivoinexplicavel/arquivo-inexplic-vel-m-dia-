@@ -4,7 +4,7 @@ Narração original como trilha mestre (só limitador de pico, −1,5 dBFS). Tri
 
 | Início (s) | Duração (s) | Som | Propósito |
 |---|---|---|---|
-| 0.00 | 1.20 | brilho vermelho | gancho: contador 00:10 |
+| 0.00 | 1.20 | brilho vermelho | gancho: contador 10:00 |
 | 0.00 | 2.40 | ambiente da sala | s01_macro_rosto: respiro do cômodo |
 | 0.02 | 0.50 | impacto | s01_macro_rosto: choque / revelação |
 | 2.13 | 0.24 | whoosh de corte | borrão de movimento em cada corte seco |
@@ -18,7 +18,7 @@ Narração original como trilha mestre (só limitador de pico, −1,5 dBFS). Tri
 | 18.11 | 0.09 | passos | s09_metro_dolly: Polo se move |
 | 20.57 | 0.09 | passos | s10_metro_bolso: Polo se move |
 | 20.95 | 0.50 | tecido | s10_metro_bolso: celular no bolso |
-| 23.10 | 0.06 | tick do contador | cada degrau do contador |
+| 23.10 | 0.06 | tick do contador | cada minuto cheio do contador |
 | 23.30 | 0.50 | respiração ofegante | s11_beco_costas: sem ar |
 | 23.32 | 0.09 | passos | s11_beco_costas: Polo se move |
 | 25.59 | 0.09 | passos | s12_rua_janela_vermelha: Polo se move |
