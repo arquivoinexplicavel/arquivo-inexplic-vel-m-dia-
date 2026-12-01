@@ -25,19 +25,22 @@ import * as cozinha from './cozinha.js';
 import * as vagao from './vagao.js';
 import * as terraco from './terraco.js';
 import * as ponte from './ponte.js';
+import * as micro_balcao from './micro_balcao.js';   // micro-cenário de exemplo (ver motor3d/LEIAME.md, "Micro-cenários")
 
 export { HORAS, PRESETS, auditarVerde };
-export const CENAS = { rua, apartamento, cafe, praca, beco, metro, hospital, mercado, escritorio, escola, quarto, cozinha, vagao, terraco, ponte };
-export const NOMES = Object.keys(CENAS);
+export const CENAS = { rua, apartamento, cafe, praca, beco, metro, hospital, mercado, escritorio, escola, quarto, cozinha, vagao, terraco, ponte, micro_balcao };
+export const NOMES = Object.keys(CENAS).filter(n => !CENAS[n].meta.micro);   // os 15 cenários oficiais (micro-cenários: meta.micro = true, ficam fora da lista)
+export const MICROS = Object.keys(CENAS).filter(n => CENAS[n].meta.micro);
 
-export function criarCena3D(nome, timeOfDay = 'noite') {
+// opts.v3 (Visual v3): o cenário pode corrigir detalhes que só aparecem com luz física (ex.: faces coplanares); sem opts o resultado é o de sempre
+export function criarCena3D(nome, timeOfDay = 'noite', opts = {}) {
   const mod = CENAS[nome];
   if (!mod) throw new Error(`cena desconhecida: '${nome}' (use ${NOMES.join(' | ')})`);
   const meta = mod.meta, scene = new THREE.Scene(), kit = criarKit(meta.rng || 1);
   // 1) luz/céu/névoa do horário (consome os sorteios das estrelas do gerador do cenário em qualquer hora)
   const L = aplicarIluminacao(scene, timeOfDay, Object.assign({}, meta.luz, { rng: kit.R }));
   // 2) geometria e luzes próprias do cenário
-  const r = mod.construir({ scene, kit, L, hora: timeOfDay }) || {};
+  const r = mod.construir({ scene, kit, L, hora: timeOfDay, v3: !!opts.v3 }) || {};
   // 3) sombra de contato do Polo (AO falso, soma-se à sombra real)
   const contato = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: TX.sombraTex(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
   contato.rotation.x = -Math.PI / 2; contato.renderOrder = 2; scene.add(contato);

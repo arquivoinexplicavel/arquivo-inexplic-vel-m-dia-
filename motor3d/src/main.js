@@ -16,6 +16,7 @@ import { instalarFluidez } from './fluidez.js';
 import { resolverTinta, aplicarTinta, criarVinheta, forcaVinheta } from './cinema.js';
 import { criarAmbiente } from './ambiente.js';
 import { checarZonaLivre } from './zonalivre.js';
+import { aplicarV3, sombraNoCartao, yawDaLuz } from '../visual_v3.js';
 
 const Q = new URLSearchParams(location.search);
 const W = +(Q.get('w') || 1080), H = Math.round(W * 16 / 9);
@@ -25,13 +26,16 @@ const FPS = CFG ? CFG.fps : 30;
 //   "cinema": { "fluidez": true, "tinta": "auto", "ambiente": "auto" }   (vinheta, shake, handheld, whip_pan, tint e ambiente também funcionam por shot)
 const CIN = CFG && CFG.cinema ? CFG.cinema : null;
 if (CIN && CIN.fluidez) { instalarFluidez(); modoCinema(true); }
+// Visual v3 (luz física, sombras, PBR, névoa, glow; ver motor3d/visual_v3.js): "cinema": { "visual": "v3" } no JSON. ?visual=v3 liga, ?visual=off desliga (A/B com o mesmo JSON).
+const V3 = Q.get('visual') === 'off' ? false : (Q.get('visual') === 'v3' || !!(CIN && CIN.visual === 'v3'));
+Polo3D.modoV3 = V3;
 const CENA_PADRAO = Q.get('cena') || CFG?.cena || 'rua', HORA_PADRAO = Q.get('hora') || CFG?.timeOfDay || 'noite';
 await document.fonts.load('700 100px Fredoka');
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(1); renderer.setSize(W, H);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.NeutralToneMapping;   // comprime só os realces: luz quente não estoura R+G (evita verde-limão no 4:2:0)
+renderer.toneMapping = V3 ? THREE.ACESFilmicToneMapping : THREE.NeutralToneMapping;   // v2: Neutral comprime só os realces (luz quente não estoura R+G = sem verde-limão no 4:2:0); v3: ACES filmic (a exposição calibrada vem de visual_v3.js)
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
 document.body.appendChild(renderer.domElement);
 
@@ -39,10 +43,11 @@ document.body.appendChild(renderer.domElement);
 const cenas = new Map(), ruins = [];
 function obterCena(nome, hora) {
   const k = nome + '/' + hora; if (cenas.has(k)) return cenas.get(k);
-  const c = criarCena3D(nome, hora); cenas.set(k, c);
+  const c = criarCena3D(nome, hora, { v3: V3 }); cenas.set(k, c);
   for (const v of c.verde) ruins.push(`${k}: ${v}`);
   if (CFG) { c.props = criarProps(c); for (const v of auditarVerde(c.scene)) if (!c.verde.includes(v)) ruins.push(`${k} (adereços): ${v}`); }   // adereços do episódio entram na auditoria de verde
   if (CIN && CIN.ambiente) c.amb = criarAmbiente(c, CIN.ambiente);   // movimento secundário (vapor, partículas, túnel): objetos nascem na 1ª vez que o shot pede e passam pela auditoria abaixo
+  if (V3) { aplicarV3(c, renderer, Q.get('v3p') ? JSON.parse(Q.get('v3p')) : null); for (const v of auditarVerde(c.scene)) if (!c.verde.includes(v)) ruins.push(`${k} (v3): ${v}`); }   // materiais PBR, sombras, névoa exp., IBL, glow; audita verde de novo
   return c;
 }
 const cena0 = obterCena(CENA_PADRAO, HORA_PADRAO);
@@ -75,6 +80,7 @@ function ativar(cena) {
   cenaAtiva = cena; const S = cena.scene;
   S.add(polo.group, fill); if (pai) S.add(pai.group); if (agenor) S.add(agenor.group); if (poloMacro) { S.add(poloMacro.group); poloMacro.group.visible = false; }
   renderer.toneMappingExposure = cena.exposicao;
+  if (V3 && cena.v3) for (const c of [polo, poloMacro, pai, agenor, ...[...pool.values()].map(x => x.p)]) if (c) c.exposicaoV3(cena.v3.expoPolo);   // Polo: Neutral próprio na exposição do v2 (não passa pelo ACES)
   const e = CFG ? cena.emissivoPolo : 0.08;
   polo.mesh.material.emissiveIntensity = e; if (poloMacro) poloMacro.mesh.material.emissiveIntensity = e; if (pai) pai.mesh.material.emissiveIntensity = e; if (agenor) agenor.mesh.material.emissiveIntensity = e;
 }
@@ -84,6 +90,7 @@ function colocar(p, st, cena) {
   g.position.set(st.x, cena.chao + st.hop, st.z);
   const yawCam = Math.atan2(camera.position.x - st.x, camera.position.z - st.z);
   g.rotation.set(0, yawCam * 0.82 + st.yaw, 0);                 // billboard "suave": 82 % do giro da câmera
+  if (V3 && p.caster && cena.v3) { const yl = yawDaLuz(cena, g.position); if (yl !== null) p.caster.rotation.y = yl - g.rotation.y; }   // v3: o caster da sombra olha a luz dominante (sombra = silhueta cheia, alinhada ao sol/poste)
   p.pivot.rotation.set(st.lean || 0, 0, st.roll);               // lean = inclinar o tronco para a câmera (pitch 3D)
   p.pivot.scale.set(st.sx, st.sy, 1);
 }
@@ -140,6 +147,14 @@ async function poseia(t) {
     if (cena.amb) cena.amb(sh, t);
     const chave = `${cena.nome}/${cena.timeOfDay}/${cor ? cor.getHexString() : '-'}/${cena.amb ? 'a' + (sh.ambiente ? JSON.stringify(sh.ambiente).length : 0) : '-'}`;
     if (!tintasAuditadas.has(chave)) { tintasAuditadas.add(chave); for (const v of auditarVerde(cena.scene)) if (!cena.verde.includes(v) && !ruins.includes(`${chave}: ${v}`)) ruins.push(`${chave}: ${v}`); }
+  }
+  if (V3 && cena.v3) {
+    // v3: o cartão recebe sombra por oclusão (raios até o sol): sob toldo/prédio escurece e esfria; soma-se à tintagem do Cinema v2
+    if (!CIN) aplicarTinta(cartoes(), null);
+    for (const c of [polo, poloMacro, pai, agenor, ...[...pool.values()].map(x => x.p)]) {
+      if (!c || !c.group.visible) continue;
+      const mul = sombraNoCartao(cena, c.group.position); c.mesh.material.color.multiply(mul); c.mesh.material.emissive.multiply(mul);
+    }
   }
   if (CFG && cena.props) cena.props.atualizar(shot_atual(t), t, st, polo.group, { polo, agenor: ctxAg, cinema: !!(CIN && CIN.fluidez) });
   stats.svg.push(performance.now() - t0);

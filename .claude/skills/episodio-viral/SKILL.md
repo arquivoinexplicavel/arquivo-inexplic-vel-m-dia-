@@ -26,14 +26,20 @@ Ao criar ou revisar qualquer episódio, aplique estas regras na ordem abaixo ant
 - **15 cenários:** `rua`, `apartamento`, `cafe`, `praca`, `beco`, `metro`, `hospital`, `mercado`, `escritorio`, `escola`, `quarto`, `cozinha`, `vagao`, `terraco`, `ponte` (os 5 últimos = Pacote 3).
 - **3 horários:** `dia`, `entardecer`, `noite` (45 combinações validadas, 0 pixel verde). Use a luz como linguagem: mudar o horário no re-hook é um corte barato e forte.
 - Cenário e props **sem contorno preto**; só o Polo 2D tem traço preto. Zero `Math.random` (use o `kit.R` com semente). Chroma key: **zero verde** em qualquer objeto, luz, texto ou ícone.
+- **Lugar fora dos 15 cenários que aparece em só 1–2 ângulos de UM shot → micro-cenário sob demanda, não cenário completo nos 3 horários.** Crie `motor3d/cenas/micro_<nome>.js` (`meta.micro = true`; `sala()` + `kit` + `T(cor, { pbr: '...' })` + 1 luz com sombra; ≲ 150 meshes), registre em `cenas/index.js` e use `"cena": "micro_<nome>"` no shot. Os 3 horários, ACES, névoa, IBL e glow vêm do Visual v3 de graça. Modelo testado: `motor3d/cenas/micro_balcao.js`; receita e checklist na seção "Micro-cenários" de `motor3d/LEIAME.md`. Só vire cenário oficial se o lugar voltar em ≥ 3 episódios.
 - O Polo é o oficial (`person('polo')`, sem barba, fedora, moletom `#FFC928`), gerado pelo `padrao/web/characters2.js` e usado como card no mundo 3D. 1 unidade = 1 m; o Polo mede 1,75 m.
 
 ## 3. Roteiro em shots JSON (`motor3d/shots/<episodio>.json`)
-Todo episódio é uma lista de shots; o JSON manda em tudo. Topo: `cena`, `timeOfDay`, `fps: 30`, `duracao` (= duração exata da narração) e, **por padrão em todo episódio novo**, o bloco do Motor Cinema v2:
+Todo episódio é uma lista de shots; o JSON manda em tudo. Topo: `cena`, `timeOfDay`, `fps: 30`, `duracao` (= duração exata da narração) e, **por padrão em todo episódio novo**, o bloco do Motor Cinema v2 **com o Visual v3 ligado** (padrão definitivo do canal, aprovado pelo usuário):
 ```json
-"cinema": { "fluidez": true, "tinta": "auto", "ambiente": "auto" }
+"cinema": { "fluidez": true, "tinta": "auto", "ambiente": "auto", "visual": "v3" }
 ```
-(fluidez do Polo, tintagem de luz ambiente e movimento secundário: vapor no `cafe`, túnel no `vagao`; guia na seção "Motor Cinema v2" de `motor3d/LEIAME.md`; exemplo completo em `motor3d/shots/cinema_v2_teste.json`). Só deixe de ligar se o usuário pedir o look antigo. Cada shot:
+- `fluidez`/`tinta`/`ambiente` = fluidez do Polo, tintagem de luz ambiente e movimento secundário (vapor no `cafe`, túnel no `vagao`). `visual: "v3"` = ACES + sombras reais (sol, lua e até 2 spots) + materiais PBR procedurais + `FogExp2` + IBL + glow + Polo integrado à luz (sombra no chão alinhada à luz, sombra recebida por oclusão; o Polo **não** passa pelo ACES, o 2D e o `#FFC928` não mudam). Guias: seções "Motor Cinema v2" e "Visual v3" de `motor3d/LEIAME.md`; afinação por cena/horário em `motor3d/visual_v3.js` (`HORA`/`CENA`).
+- **Sem o bloco `cinema` (ou sem `visual`) o render é o antigo, idêntico quadro a quadro: é o caso do Ep. 1 da série Agenor, que NÃO se altera.** `VISUAL=off` no `render3d.js` dá o A/B com o mesmo JSON.
+- **Custo: ≈ 2× o tempo de render do v2** (≈ 5 s/quadro/processo): sempre 3 processos em paralelo.
+- Exemplos completos: `motor3d/shots/cinema_v2_teste.json` e `motor3d/shots/visual_v3_teste.json`. Só deixe de ligar se o usuário pedir o look antigo.
+
+Cada shot:
 
 | Campo | O que é |
 |---|---|
@@ -77,7 +83,8 @@ Estado atual: o renderizador (`src/camshots.js`, `src/atuacao.js`) **ainda não 
 1. Escrever o shots JSON e o roteiro; dizer o que aproxima/afasta o Polo de casa.
 2. Gerar **previews PNG 1080×1920** dos momentos-chave: **0:00 (gancho)**, **re-hook**, **clímax** e **frame final**. Ex.: `TESTE=<ep> W=1080 node motor3d/tools/render3d.js <saida> <quadros>`.
 3. Rodar `bash motor3d/tools/validar_cenas.sh` nos cenários usados (e `validar_amplo.sh` se a câmera mostra janelas/céu/fachadas) e `python3 motor3d/tools/guarda_verde.py` nos PNGs (ela **ajusta** pixels; a prova de zero verde é `varredura_verde.py`).
+   Em v3 rode com `VISUAL=v3` (ou deixe o JSON com `"visual":"v3"`): `VISUAL=v3 bash motor3d/tools/validar_cenas.sh` / `validar_amplo.sh`. Micro-cenário novo: `shots/previews/micro_<nome>.json` + os 3 horários.
    **E rodar a zona livre ANTES do render final:** `TESTE=<ep> node motor3d/tools/zona_livre.js 0.4`. `TAMPADO` (algo entre a câmera e o rosto/chapéu) ou `HUD` (objeto a < 1 m cobrindo contador/legenda) = corrigir o shot no JSON (código de saída 4). `ROSTO-HUD` é **só aviso informativo**: avalie contra o layout real do HUD do episódio, não trava o render.
 4. **Parar e pedir aprovação do usuário** nos previews. Só depois disparar o render final **em paralelo com 3 processos** (`render3d.js <saida> <faixa> <workerIdx> 3`).
-5. Encode, guarda no MP4 e checklist final: skill `/revisar-episodio`.
+5. Encode, guarda no MP4 e checklist final: skill `/revisar-episodio`. **Em v3 o pipeline de encode é:** `guarda_verde.py` nos PNGs → ffmpeg (comando de `motor3d/LEIAME.md`) → decodificar → `varredura_verde.py` → **`python3 motor3d/tools/guarda_mp4.py <decodificado> <frames_guard> 3 1`** (o `1` final = `escurece=1`: sem ele a malha não fecha, o resíduo é ruído de croma do x264 em quase-preto) → re-encode → repetir até **0 px nos critérios A e B**.
 6. Em mudança grande de direção, analisar, propor e perguntar antes (regra do usuário).

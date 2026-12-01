@@ -28,6 +28,7 @@ async function carregarPadroes() {
 }
 
 export class Polo3D {
+  static modoV3 = false;   // Visual v3: ver materiais_pbr.js / visual_v3.js
   // opts.box = recorte do desenho em unidades 2D; opts.px = pixels de textura por unidade; opts.sombra = projeta sombra
   static async criar(opts = {}) { const p = new Polo3D(); await p.init(opts); return p; }
 
@@ -67,8 +68,34 @@ export class Polo3D {
     this.group = new THREE.Group();   // posição no mundo + yaw
     this.pivot = new THREE.Group();   // roll / pulo / flip
     this.pivot.add(mesh); this.group.add(this.pivot);
+    // Visual v3 (opt-in: Polo3D.modoV3 = true antes de criar o cartão). O desenho 2D não muda; só a integração com a luz do mundo:
+    //  - reflectivity 0: o Lambert também recebe scene.environment no three r187, e o Polo 2D não pode virar espelho;
+    //  - o cartão deixa de projetar sombra e quem projeta é o "caster" (mesma silhueta recortada pelo alpha, invisível na imagem) que
+    //    GIRA para a luz dominante (main.js → colocar): a sombra no chão é a silhueta cheia do Polo, alinhada ao sol/poste, mesmo com o
+    //    cartão de perfil para a luz (um plano visto de lado projetaria só uma risca).
+    if (Polo3D.modoV3) {
+      mat.reflectivity = 0;
+      // o Polo NÃO passa pelo ACES do mundo (ACES dessatura/clareia e descaracterizaria o 2D: moletom #FFC928, pele): tone mapping Neutral próprio
+      // (o mesmo do v2, que é identidade abaixo de 0,76) com exposição por cena (exposicaoV3).
+      this.uExpo = { value: 1 }; mat.toneMapped = false;
+      mat.onBeforeCompile = (sh) => {
+        sh.uniforms.uPoloExpo = this.uExpo;
+        sh.fragmentShader = `uniform float uPoloExpo;
+vec3 poloNeutral(vec3 color){ color *= uPoloExpo; const float SC = 0.76; const float DS = 0.15; float x = min(color.r, min(color.g, color.b)); float off = x < 0.08 ? x - 6.25 * x * x : 0.04; color -= off;
+  float peak = max(color.r, max(color.g, color.b)); if (peak < SC) return color; float d = 1. - SC; float np = 1. - d * d / (peak + d - SC); color *= np / peak; float g = 1. - 1. / (DS * (peak - np) + 1.); return mix(color, vec3(np), g); }
+` + sh.fragmentShader.replace('#include <tonemapping_fragment>', 'gl_FragColor.rgb = poloNeutral(gl_FragColor.rgb);');
+      };
+      if (opts.sombra !== false) {
+        mesh.castShadow = false;
+        const caster = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, side: THREE.DoubleSide }));
+        caster.castShadow = true; caster.receiveShadow = false; caster.customDepthMaterial = depth; caster.frustumCulled = false; caster.userData.cartao = true;
+        this.pivot.add(caster); this.caster = caster;
+      }
+    }
     this._img = new Image();
   }
+
+  exposicaoV3(v) { if (this.uExpo) this.uExpo.value = v; }
 
   // Desenha uma pose do Polo (opções do person()) na textura. Assíncrono: o decode do SVG é assíncrono.
   async desenhar(d, extra = '') {

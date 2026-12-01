@@ -29,7 +29,7 @@ export function construir({ scene, kit, L }) {
   const g = new THREE.Group(); scene.add(g);
   const luzes = {};
   const tijolo = TX.tijoloBecoTex(), metal = TX.metalTex(), madeira = TX.madeiraTex();
-  const ferro = T('#2e2438'), ferroC = T('#463a56');
+  const ferro = T('#2e2438', { pbr: 'metal' }), ferroC = T('#463a56', { pbr: 'metal' });
 
   // ------------------------------------------------------------------ piso de paralelepípedo molhado + sarjeta central + bueiro
   plano(g, -BX, BX, ZF, ZN, 0, T('#ffffff', { map: TX.paralelepipedoTex() }), 2.0);
