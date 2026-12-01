@@ -1,0 +1,580 @@
+{
+ "nome": "Teste de MP4 4:2:0 do Visual v3 — NÃO é episódio. 12 cenas/horários com realce quente (lâmpadas, sol baixo) em 0,5 s cada.",
+ "cena": "cafe",
+ "timeOfDay": "dia",
+ "fps": 30,
+ "duracao": 6.0,
+ "fala": [
+  [
+   0.1,
+   5.8
+  ]
+ ],
+ "cinema": {
+  "fluidez": true,
+  "tinta": "auto",
+  "ambiente": "auto",
+  "visual": "v3"
+ },
+ "shots": [
+  {
+   "id": "mp4_cafe_dia",
+   "t0": 0.0,
+   "t1": 0.5,
+   "descricao": "Câmera a 35 cm do piso xadrez, diagonal de 36° à esquerda: balcão e pendentes atrás, vitrine com a rua e o sol entrando à direita",
+   "cameraStart": {
+    "orbita": {
+     "az": -36,
+     "dist": 3.7,
+     "y": 0.4
+    },
+    "fov": 64,
+    "roll": 3
+   },
+   "cameraEnd": {
+    "orbita": {
+     "az": -30,
+     "dist": 3.4,
+     "y": 0.5
+    },
+    "fov": 62,
+    "roll": 2
+   },
+   "lookAt": {
+    "start": [
+     0.3,
+     1.0,
+     -0.2
+    ],
+    "end": [
+     0.3,
+     1.05,
+     -0.2
+    ]
+   },
+   "ease": "out",
+   "pose": {
+    "tipo": "heroi",
+    "leanMax": 12,
+    "z": -0.2
+   },
+   "face": {
+    "expr": "happy"
+   },
+   "cena": "cafe",
+   "timeOfDay": "dia"
+  },
+  {
+   "id": "mp4_cafe_entardecer",
+   "t0": 0.5,
+   "t1": 1.0,
+   "descricao": "Câmera a 35 cm do piso xadrez, diagonal de 36° à esquerda: balcão e pendentes atrás, vitrine com a rua e o sol entrando à direita",
+   "cameraStart": {
+    "orbita": {
+     "az": -36,
+     "dist": 3.7,
+     "y": 0.4
+    },
+    "fov": 64,
+    "roll": 3
+   },
+   "cameraEnd": {
+    "orbita": {
+     "az": -30,
+     "dist": 3.4,
+     "y": 0.5
+    },
+    "fov": 62,
+    "roll": 2
+   },
+   "lookAt": {
+    "start": [
+     0.3,
+     1.0,
+     -0.2
+    ],
+    "end": [
+     0.3,
+     1.05,
+     -0.2
+    ]
+   },
+   "ease": "out",
+   "pose": {
+    "tipo": "heroi",
+    "leanMax": 12,
+    "z": -0.2
+   },
+   "face": {
+    "expr": "happy"
+   },
+   "cena": "cafe",
+   "timeOfDay": "entardecer"
+  },
+  {
+   "id": "mp4_cafe_noite",
+   "t0": 1.0,
+   "t1": 1.5,
+   "descricao": "Câmera a 35 cm do piso xadrez, diagonal de 36° à esquerda: balcão e pendentes atrás, vitrine com a rua e o sol entrando à direita",
+   "cameraStart": {
+    "orbita": {
+     "az": -36,
+     "dist": 3.7,
+     "y": 0.4
+    },
+    "fov": 64,
+    "roll": 3
+   },
+   "cameraEnd": {
+    "orbita": {
+     "az": -30,
+     "dist": 3.4,
+     "y": 0.5
+    },
+    "fov": 62,
+    "roll": 2
+   },
+   "lookAt": {
+    "start": [
+     0.3,
+     1.0,
+     -0.2
+    ],
+    "end": [
+     0.3,
+     1.05,
+     -0.2
+    ]
+   },
+   "ease": "out",
+   "pose": {
+    "tipo": "heroi",
+    "leanMax": 12,
+    "z": -0.2
+   },
+   "face": {
+    "expr": "happy"
+   },
+   "cena": "cafe",
+   "timeOfDay": "noite"
+  },
+  {
+   "id": "mp4_rua_entardecer",
+   "t0": 1.5,
+   "t1": 2.0,
+   "descricao": "Contra-plongée diagonal: câmera a 30 cm da calçada, olhando para cima; toldo, fachadas e céu em fuga atrás do Polo",
+   "cameraStart": {
+    "orbita": {
+     "az": -32,
+     "dist": 4.8,
+     "y": 0.3
+    },
+    "fov": 66,
+    "roll": 3
+   },
+   "cameraEnd": {
+    "orbita": {
+     "az": -27,
+     "dist": 4.4,
+     "y": 0.4
+    },
+    "fov": 64,
+    "roll": 2
+   },
+   "lookAt": {
+    "start": [
+     0.8,
+     1.9,
+     -3.0
+    ],
+    "end": [
+     0.8,
+     1.95,
+     -3.0
+    ]
+   },
+   "ease": "out",
+   "pose": {
+    "tipo": "heroi",
+    "leanMax": 14
+   },
+   "face": {
+    "expr": "happy"
+   },
+   "cena": "rua",
+   "timeOfDay": "entardecer"
+  },
+  {
+   "id": "mp4_rua_noite",
+   "t0": 2.0,
+   "t1": 2.5,
+   "descricao": "Contra-plongée diagonal: câmera a 30 cm da calçada, olhando para cima; toldo, fachadas e céu em fuga atrás do Polo",
+   "cameraStart": {
+    "orbita": {
+     "az": -32,
+     "dist": 4.8,
+     "y": 0.3
+    },
+    "fov": 66,
+    "roll": 3
+   },
+   "cameraEnd": {
+    "orbita": {
+     "az": -27,
+     "dist": 4.4,
+     "y": 0.4
+    },
+    "fov": 64,
+    "roll": 2
+   },
+   "lookAt": {
+    "start": [
+     0.8,
+     1.9,
+     -3.0
+    ],
+    "end": [
+     0.8,
+     1.95,
+     -3.0
+    ]
+   },
+   "ease": "out",
+   "pose": {
+    "tipo": "heroi",
+    "leanMax": 14
+   },
+   "face": {
+    "expr": "happy"
+   },
+   "cena": "rua",
+   "timeOfDay": "noite"
+  },
+  {
+   "id": "mp4_beco_noite",
+   "t0": 2.5,
+   "t1": 3.0,
+   "descricao": "Câmera rente ao chão molhado (20 cm), diagonal de 24° à esquerda, olhando para cima: paredes de tijolo em fuga, varal, escada de incêndio, lampiões quentes, poças refletindo o Polo e a fresta de luz da porta ao fundo",
+   "cameraStart": {
+    "orbita": {
+     "az": -16,
+     "dist": 3.7,
+     "y": 0.22
+    },
+    "fov": 68,
+    "roll": 3
+   },
+   "cameraEnd": {
+    "orbita": {
+     "az": -12,
+     "dist": 3.4,
+     "y": 0.3
+    },
+    "fov": 66,
+    "roll": 2
+   },
+   "lookAt": {
+    "start": [
+     0.65,
+     1.9,
+     0.0
+    ],
+    "end": [
+     0.65,
+     1.95,
+     0.0
+    ]
+   },
+   "ease": "out",
+   "pose": {
+    "tipo": "heroi",
+    "leanMax": 12,
+    "x": 0.65
+   },
+   "face": {
+    "expr": "happy"
+   },
+   "cena": "beco",
+   "timeOfDay": "noite"
+  },
+  {
+   "id": "mp4_vagao_entardecer",
+   "t0": 3.0,
+   "t1": 3.5,
+   "descricao": "Preview Vagão 3D — contra-plongée baixa de diagonal: corredor longo com bancos, alças, barras, porta com letreiro LED âmbar e túnel iluminado nas janelas",
+   "cameraStart": {
+    "orbita": {
+     "az": -14,
+     "dist": 3.9,
+     "y": 0.45
+    },
+    "fov": 66,
+    "roll": 3
+   },
+   "cameraEnd": {
+    "orbita": {
+     "az": -9,
+     "dist": 3.6,
+     "y": 0.5
+    },
+    "fov": 64,
+    "roll": 2
+   },
+   "lookAt": {
+    "start": [
+     0.0,
+     1.05,
+     0.3
+    ],
+    "end": [
+     0.0,
+     1.1,
+     0.3
+    ]
+   },
+   "ease": "out",
+   "pose": {
+    "tipo": "heroi",
+    "leanMax": 12
+   },
+   "face": {
+    "expr": "happy"
+   },
+   "cena": "vagao",
+   "timeOfDay": "entardecer"
+  },
+  {
+   "id": "mp4_terraco_entardecer",
+   "t0": 3.5,
+   "t1": 4.0,
+   "descricao": "Preview Terraço 3D — contra-plongée no entardecer: Polo na laje, caixa d'água e casinha da escada à direita, guirlanda de lâmpadas e o skyline atrás",
+   "cameraStart": {
+    "orbita": {
+     "az": -8,
+     "dist": 3.85,
+     "y": 0.4
+    },
+    "fov": 68,
+    "roll": 3
+   },
+   "cameraEnd": {
+    "orbita": {
+     "az": -4,
+     "dist": 3.6,
+     "y": 0.5
+    },
+    "fov": 66,
+    "roll": 2
+   },
+   "lookAt": {
+    "start": [
+     1.2,
+     1.55,
+     0.6
+    ],
+    "end": [
+     1.2,
+     1.6,
+     0.6
+    ]
+   },
+   "ease": "out",
+   "pose": {
+    "tipo": "heroi",
+    "leanMax": 12,
+    "x": 1.2,
+    "z": 0.6
+   },
+   "face": {
+    "expr": "happy"
+   },
+   "cena": "terraco",
+   "timeOfDay": "entardecer"
+  },
+  {
+   "id": "mp4_ponte_noite",
+   "t0": 4.0,
+   "t1": 4.5,
+   "descricao": "Preview Ponte 3D — contra-plongée de diagonal: calçada de pedra molhada refletindo, guarda-corpo, pórticos de aço com cabos e fila de postes quentes em perspectiva forte",
+   "cameraStart": {
+    "orbita": {
+     "az": 14,
+     "dist": 3.8,
+     "y": 0.4
+    },
+    "fov": 64,
+    "roll": -3
+   },
+   "cameraEnd": {
+    "orbita": {
+     "az": 10,
+     "dist": 3.5,
+     "y": 0.5
+    },
+    "fov": 62,
+    "roll": -2
+   },
+   "lookAt": {
+    "start": [
+     0.1,
+     1.4,
+     0.0
+    ],
+    "end": [
+     0.1,
+     1.5,
+     0.0
+    ]
+   },
+   "ease": "out",
+   "pose": {
+    "tipo": "heroi",
+    "leanMax": 12
+   },
+   "face": {
+    "expr": "happy"
+   },
+   "cena": "ponte",
+   "timeOfDay": "noite"
+  },
+  {
+   "id": "mp4_praca_entardecer",
+   "t0": 4.5,
+   "t1": 5.0,
+   "descricao": "Câmera a 30 cm do chão, diagonal de 28° à esquerda, olhando para cima: copas em ocre/coral/vinho sobre o caminho, postes e o coreto ao fundo; sol baixo desenhando sombras longas",
+   "cameraStart": {
+    "orbita": {
+     "az": -15,
+     "dist": 4.6,
+     "y": 0.3
+    },
+    "fov": 66,
+    "roll": 3
+   },
+   "cameraEnd": {
+    "orbita": {
+     "az": -11,
+     "dist": 4.2,
+     "y": 0.4
+    },
+    "fov": 64,
+    "roll": 2
+   },
+   "lookAt": {
+    "start": [
+     0.0,
+     1.8,
+     0.0
+    ],
+    "end": [
+     0.0,
+     1.85,
+     0.0
+    ]
+   },
+   "ease": "out",
+   "pose": {
+    "tipo": "heroi",
+    "leanMax": 12
+   },
+   "face": {
+    "expr": "happy"
+   },
+   "cena": "praca",
+   "timeOfDay": "entardecer"
+  },
+  {
+   "id": "mp4_apartamento_noite",
+   "t0": 5.0,
+   "t1": 5.5,
+   "descricao": "Câmera a 40 cm do piso, diagonal de 38° à esquerda: janela com a cidade, abajur aceso, sofá e quadros em perspectiva atrás do Polo",
+   "cameraStart": {
+    "orbita": {
+     "az": -38,
+     "dist": 3.5,
+     "y": 0.45
+    },
+    "fov": 64,
+    "roll": 3
+   },
+   "cameraEnd": {
+    "orbita": {
+     "az": -32,
+     "dist": 3.2,
+     "y": 0.55
+    },
+    "fov": 62,
+    "roll": 2
+   },
+   "lookAt": {
+    "start": [
+     0.2,
+     0.95,
+     0.0
+    ],
+    "end": [
+     0.2,
+     1.0,
+     0.0
+    ]
+   },
+   "ease": "out",
+   "pose": {
+    "tipo": "heroi",
+    "leanMax": 12
+   },
+   "face": {
+    "expr": "happy"
+   },
+   "cena": "apartamento",
+   "timeOfDay": "noite"
+  },
+  {
+   "id": "mp4_quarto_noite",
+   "t0": 5.5,
+   "t1": 6.0,
+   "descricao": "Preview Quarto 3D — diagonal baixa pela direita: abajur aceso e despertador digital 03:07 no criado-mudo, cama, e o Polo refletido no espelho retangular",
+   "cameraStart": {
+    "orbita": {
+     "az": 26,
+     "dist": 3.3,
+     "y": 0.75
+    },
+    "fov": 62,
+    "roll": -3
+   },
+   "cameraEnd": {
+    "orbita": {
+     "az": 22,
+     "dist": 3.0,
+     "y": 0.8
+    },
+    "fov": 60,
+    "roll": -2
+   },
+   "lookAt": {
+    "start": [
+     0.1,
+     1.1,
+     -1.5
+    ],
+    "end": [
+     0.1,
+     1.15,
+     -1.5
+    ]
+   },
+   "ease": "out",
+   "pose": {
+    "tipo": "heroi",
+    "leanMax": 12,
+    "x": -0.2
+   },
+   "face": {
+    "expr": "happy"
+   },
+   "cena": "quarto",
+   "timeOfDay": "noite"
+  }
+ ]
+}

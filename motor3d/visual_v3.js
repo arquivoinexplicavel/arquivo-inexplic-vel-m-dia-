@@ -27,8 +27,18 @@ const HORA = {
   entardecer: { expo: 0.62, poloK: 1.12, hemi: 0.5, ceuBranco: 0.3, amb: 0.30, sol: 1.0, env: 0.55, nevoa: 1.0, glow: 0.30, sombraPolo: [0.62, 0.58, 0.86] },
   noite:      { expo: 0.66, poloK: 1.12, hemi: 0.40, ceuBranco: 0.0, amb: 0.30, sol: 1.0, env: 0.55, nevoa: 1.0, glow: 0.38, sombraPolo: [0.70, 0.70, 0.95] },
 };
+const INT_CLARO = { dia: { amb: 0.12, hemi: 0.22, env: 0.28, expo: 0.66 }, entardecer: { amb: 0.12, hemi: 0.22, env: 0.28, expo: 0.66 }, noite: { amb: 0.12, hemi: 0.22, env: 0.28, expo: 0.66 } };
+const QUENTE = { amb: 0.22, ambCor: '#ffbe84', ambMix: 0.6, hemi: 0.22, env: 0.3, expo: 0.74 };   // interior claro: rebatida creme-quente (o v2 era quente; sem isso o ACES cinzenta)
+const INT_QUENTE = { dia: QUENTE, entardecer: QUENTE, noite: QUENTE };
 const CENA = {
-  cafe: { dia: { expo: 0.55, poloK: 1.25 }, entardecer: { expo: 0.5, poloK: 1.3 }, noite: { expo: 0.55, poloK: 1.25 } },   // vermelhos do piso: ACES clareia/desbota, expo menor mantém o carmim
+  // café: devolve o calor/saturação do v2 (luz rebatida laranja em vez de branca + menos IBL azulado) mantendo ladrilho brilhante, madeira PBR e vapor
+  cafe: { dia: { amb: 0.5, ambCor: '#ff8a3a', ambMix: 0.9, hemi: 0.3, env: 0.4, expo: 0.85, poloK: 1.3 },
+          entardecer: { amb: 0.5, ambCor: '#ff8a3a', ambMix: 0.9, hemi: 0.3, env: 0.4, expo: 0.82, poloK: 1.3 },
+          noite: { amb: 0.4, ambCor: '#ff8a3a', ambMix: 0.6, hemi: 0.3, env: 0.4, expo: 0.8, poloK: 1.3 } },
+  // interiores claros: menos luz ambiente lavada (o que sobra é a luz das luminárias) = sombras com profundidade e mais saturação
+  vagao: { dia: { amb: 0.34, ambCor: '#ffd8b0', ambMix: 0.8, hemi: 0.22, env: 0.3, expo: 0.82 }, entardecer: { amb: 0.34, ambCor: '#ffd8b0', ambMix: 0.8, hemi: 0.22, env: 0.3, expo: 0.82 },
+           noite: { amb: 0.12, hemi: 0.22, env: 0.28, expo: 0.7 } },   // fluorescente: de dia/entardecer um creme leve (como o v2); à noite fria, sem calor extra
+  hospital: INT_QUENTE, mercado: INT_QUENTE, escola: INT_QUENTE,
   beco: { noite: { nevoa: 1.9, glow: 0.45 }, dia: { nevoa: 1.2 }, entardecer: { nevoa: 1.3 } },
   rua:  { noite: { nevoa: 1.1 }, dia: { sol: [-0.62, 0.5, 0.6], solK: 1.9, solMix: 0.65, expo: 0.66, env: 0.4, hemi: 0.42, poloK: 1.12 } },   // sol ~30° e de frente p/ a fachada (luz quente forte nela) com sombra comprida do Polo/poste para trás-direita
 };
@@ -43,6 +53,7 @@ function criarAmbienteIBL(renderer, cena, cfg) {
   const S = new THREE.Scene();
   if (INTERIOR.has(cena.nome)) {
     const amb = (cena.meta.luz.ambiente || {})[cena.timeOfDay], base = new THREE.Color(amb ? amb[0] : cena.luz.preset.hemi.ceu);
+    if (cfg.ambCor) base.lerp(new THREE.Color(cfg.ambCor), cfg.ambMix ?? 0.5);
     const topo = base.clone().multiplyScalar(1.0), meio = base.clone().multiplyScalar(0.62), chao = base.clone().multiplyScalar(0.30);
     const m = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false,
       uniforms: { topo: { value: topo }, meio: { value: meio }, chao: { value: chao } },
@@ -133,7 +144,7 @@ export function aplicarV3(cena, renderer, ajuste = null) {
   // 2) luz: reequilibra ambiente x direcional (contraste real) — só fatores sobre o que o cenário já definiu
   sc.traverse((o) => {
     if (o.isHemisphereLight) { o.intensity *= cfg.hemi; if (cfg.ceuBranco) o.color.lerp(new THREE.Color(1, 1, 1), cfg.ceuBranco); }   // sombra menos azul-marinho: céu da hemisfera puxado ao branco
-    else if (o.isAmbientLight) o.intensity *= cfg.amb;
+    else if (o.isAmbientLight) { o.intensity *= cfg.amb; if (cfg.ambCor) o.color.lerp(new THREE.Color(cfg.ambCor), cfg.ambMix ?? 0.5); }   // luz rebatida mais quente (só R ≥ G ≥ B)
   });
   if (Array.isArray(cfg.sol)) {   // direção do sol própria do v3 (o cenário v2 continua com a dele): move a luz, o alvo da sombra e o disco do céu
     L.dirSol.set(...cfg.sol).normalize(); L.sol.position.copy(L.sol.target.position).addScaledVector(L.dirSol, 30);
