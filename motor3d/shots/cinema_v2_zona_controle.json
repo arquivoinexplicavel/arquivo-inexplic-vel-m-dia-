@@ -1,0 +1,12 @@
+{
+  "nome": "Controle positivo da zona livre: os 2 shots DEVEM falhar (tools/zona_livre.js sai com código 4). Se passarem, a checagem quebrou.",
+  "cena": "cafe", "timeOfDay": "dia", "fps": 30, "duracao": 3.2,
+  "shots": [
+    { "id": "ctl_parede_na_frente_do_rosto", "t0": 0.0, "t1": 1.6, "cena": "cafe", "timeOfDay": "dia",
+      "cameraStart": { "fov": 58, "roll": 0, "pos": [0.3, 1.5, -4.7] }, "cameraEnd": { "fov": 58, "roll": 0, "pos": [0.3, 1.5, -4.6] },
+      "lookAt": { "start": [0.3, 1.4, -2.0], "end": [0.3, 1.4, -2.0] }, "pose": { "tipo": "livre", "x": 0.3, "z": -2.0 }, "face": { "expr": "neutral" }, "ease": "lin" },
+    { "id": "ctl_mesa_colada_na_camera_sobre_o_HUD", "t0": 1.6, "t1": 3.2, "cena": "cafe", "timeOfDay": "dia",
+      "cameraStart": { "fov": 58, "roll": 0, "pos": [2.25, 1.0, 0.45] }, "cameraEnd": { "fov": 58, "roll": 0, "pos": [2.25, 1.0, 0.4] },
+      "lookAt": { "start": [2.25, 0.5, -1.5], "end": [2.25, 0.5, -1.5] }, "pose": { "tipo": "livre", "x": 2.25, "z": -1.5 }, "face": { "expr": "neutral" }, "ease": "lin" }
+  ]
+}

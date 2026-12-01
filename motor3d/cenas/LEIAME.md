@@ -75,3 +75,5 @@ bash motor3d/tools/validar_amplo.sh [pasta] [cenas...]          # varredura AMPL
 python3 motor3d/tools/varredura_verde.py <pasta>       # e, no MP4 decodificado, guarda_verde.py / guarda_mp4.py como no LEIAME principal
 ```
 Previews dos Pacotes 1, 2 e 3: `motor3d/out/previews/` (`shots/previews/*.json` são os ângulos: contra-plongée/diagonal, nunca câmera chapada).
+
+> **Cinema v2:** `vagao.js` expõe `scene.userData.tunel` (lâmpadas, halos e nervuras do túnel noturno) para o movimento secundário `tunel` correr nas janelas (`motor3d/src/ambiente.js`); a cena parada é idêntica. O `cafe` tem as 3 xícaras das mesas como fontes do `vapor` (`FONTES` em `ambiente.js`).

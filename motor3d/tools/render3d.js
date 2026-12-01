@@ -24,7 +24,7 @@ const servidor = () => new Promise(ok => {
   const srv = await servidor(), port = srv.address().port;
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
-  const errs = []; page.on('pageerror', e => errs.push(e.message)); page.on('console', m => { if (['error', 'warning'].includes(m.type())) errs.push(m.type() + ': ' + m.text()); });
+  const errs = []; page.on('pageerror', e => errs.push(e.message)); page.on('console', m => { if (['error', 'warning'].includes(m.type()) && !/GPU stall due to ReadPixels/.test(m.text())) errs.push(m.type() + ': ' + m.text()); });   // o aviso de desempenho do readback (SwiftShader) não é erro: antes fazia o processo sair com código 2 em todo render
   const t0 = Date.now();
   await page.goto(`http://127.0.0.1:${port}/motor3d/index.html?w=${W}${process.env.TESTE ? '&teste=' + process.env.TESTE : ''}${process.env.CENA ? '&cena=' + process.env.CENA : ''}${process.env.HORA ? '&hora=' + process.env.HORA : ''}`);
   await page.waitForFunction('window.pronto === true', null, { timeout: 120000 });

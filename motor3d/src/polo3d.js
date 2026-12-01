@@ -33,6 +33,8 @@ export class Polo3D {
 
   async init(opts = {}) {
     this.box = opts.box || BOX; this.px = opts.px || PX;
+    this.id = opts.id || 'polo';                                                   // personagem do CAST2 (Ep. 4: 'pai')
+    this.defaults = opts.defaults || { hat: 'fedora', pocketNote: true };          // padrão do Polo; outros personagens passam os seus
     _cache = _cache || { defs: await carregarPadroes(), font: await _fontB64() };
     this.defs = _cache.defs; this.font = _cache.font;
     this.canvas = document.createElement('canvas');
@@ -59,6 +61,7 @@ export class Polo3D {
     // a sombra projetada segue a silhueta do Polo (recorte pelo alpha da textura)
     const depth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: this.tex, alphaTest: 0.5 });
     const mesh = new THREE.Mesh(geo, mat);
+    mesh.userData.cartao = true;   // cartão de personagem: a checagem de zona livre ignora (não é obstáculo de cenário)
     mesh.castShadow = opts.sombra !== false; mesh.receiveShadow = false; mesh.customDepthMaterial = depth;
     this.mesh = mesh;
     this.group = new THREE.Group();   // posição no mundo + yaw
@@ -69,7 +72,8 @@ export class Polo3D {
 
   // Desenha uma pose do Polo (opções do person()) na textura. Assíncrono: o decode do SVG é assíncrono.
   async desenhar(d, extra = '') {
-    const body = person('polo', Object.assign({ hat: 'fedora', pocketNote: true, shadow: false, x: 0, y: 0, s: 1 }, d));
+    globalThis.__piscarOff = !!d.semPiscar;   // Motor Cinema v2: pose de olhos arregalados desliga o piscar (ver fluidez.js); sem cinema o autoBlink original ignora isto
+    const body = person(this.id, Object.assign({ shadow: false, x: 0, y: 0, s: 1 }, this.defaults, d));
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${this.box.w * this.px}" height="${this.box.h * this.px}" viewBox="${this.box.x0} ${this.box.y0} ${this.box.w} ${this.box.h}">` +
       `<defs><style>@font-face{font-family:'Fredoka';font-weight:700;src:url(data:font/woff2;base64,${this.font}) format('woff2')}</style>${this.defs}</defs>${body}${extra}</svg>`;
     const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));

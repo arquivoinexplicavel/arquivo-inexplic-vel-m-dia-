@@ -1,0 +1,30 @@
+{
+  "nome": "HUD do Ep. 1 da série Seu Agenor — saldo, aluguel e pergunta final (sem verde: só vermelho, âmbar/dourado, branco e preto)",
+  "saldo": [
+    { "t0": 0.00,  "t1": 49.45, "tipo": "fixo",  "valor": 17, "cor": "vermelho", "descricao": "carteira: R$ 17" },
+    { "t0": 49.45, "t1": 49.95, "tipo": "anima", "de": 17, "ate": 0, "cor": "vermelho", "descricao": "'gastei meus últimos dezessete reais': cai para R$ 0" },
+    { "t0": 49.95, "t1": 53.45, "tipo": "fixo",  "valor": 0, "cor": "vermelho", "descricao": "pó, açúcar e copinho comprados" },
+    { "t0": 53.45, "t1": 55.70, "tipo": "anima", "de": 0, "ate": 65, "cor": "ambar", "passos": 13, "descricao": "'em duas horas eu vendi tudo': sobe em âmbar" },
+    { "t0": 55.70, "t1": 70.03, "tipo": "fixo",  "valor": 65, "cor": "dourado", "descricao": "venda concluída: R$ 65 em dourado" }
+  ],
+  "aluguel": [
+    { "t0": 0.00,  "t1": 55.70, "texto": "ALUGUEL: R$ 600 (4 DIAS)", "cor": "ambar" },
+    { "t0": 55.70, "t1": 70.03, "texto": "FALTAM R$ 535 (3 DIAS)", "cor": "dourado", "vira": true }
+  ],
+  "pulsos": [
+    { "t": 3.60, "alvo": "aluguel" }, { "t": 5.50, "alvo": "aluguel" }, { "t": 17.70, "alvo": "saldo" }, { "t": 26.30, "alvo": "saldo" }, { "t": 48.70, "alvo": "saldo" }, { "t": 59.40, "alvo": "aluguel" }
+  ],
+  "vinheta": [
+    { "t0": 0.00,  "t1": 8.30,  "cor": "vermelho", "forca": 0.30 },
+    { "t0": 47.90, "t1": 53.40, "cor": "vermelho", "forca": 0.22 },
+    { "t0": 53.40, "t1": 63.20, "cor": "ambar",    "forca": 0.20 }
+  ],
+  "compacto_em": 63.20,
+  "legendas_ate": 63.50,
+  "pergunta": {
+    "t0": 63.20,
+    "linhas": ["COM R$ 17 E 4 DIAS", "PRO ALUGUEL,", "O QUE VOCÊ FARIA?"],
+    "palavras_t": [64.90, 65.02, 65.30, 65.90, 66.30, 67.15, 67.50, 67.75, 68.88, 69.00, 69.15, 69.30],
+    "destaque": ["R$", "17", "4"]
+  }
+}

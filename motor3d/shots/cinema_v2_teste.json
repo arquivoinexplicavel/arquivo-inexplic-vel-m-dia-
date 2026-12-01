@@ -1,0 +1,176 @@
+{
+  "nome": "Teste do Motor Cinema v2 — NÃO é episódio. Valida fluidez, câmera (shake/handheld/whip_pan), tintagem, vapor/partículas, túnel do vagão e vinheta.",
+  "cena": "cafe",
+  "timeOfDay": "dia",
+  "fps": 30,
+  "duracao": 4.8,
+  "fala": [
+    [
+      0.3,
+      2.2
+    ],
+    [
+      2.9,
+      4.6
+    ]
+  ],
+  "cinema": {
+    "fluidez": true,
+    "tinta": "auto",
+    "ambiente": "auto"
+  },
+  "shots": [
+    {
+      "id": "c1_cafe_vapor_tinta_quente",
+      "t0": 0.0,
+      "t1": 2.4,
+      "cena": "cafe",
+      "timeOfDay": "dia",
+      "descricao": "Café de dia: vapor subindo da xícara da mesa, partículas de luz, tintagem âmbar no Polo, celular preso à mão, handheld e vinheta de close emocional",
+      "cameraStart": {
+        "fov": 58,
+        "roll": -2,
+        "pos": [
+          1.6,
+          1.05,
+          3.2
+        ]
+      },
+      "cameraEnd": {
+        "fov": 52,
+        "roll": 1.5,
+        "pos": [
+          1.75,
+          1.15,
+          2.9
+        ]
+      },
+      "lookAt": {
+        "start": [
+          1.9,
+          0.98,
+          -0.2
+        ],
+        "end": [
+          1.95,
+          1.0,
+          -0.2
+        ]
+      },
+      "pose": {
+        "tipo": "livre",
+        "x": 1.5,
+        "z": 0.15,
+        "boca": "voz",
+        "d": {
+          "armR": 58,
+          "bendR": 72,
+          "handR": "fist",
+          "armL": 10,
+          "bendL": 14
+        },
+        "osc": {
+          "armR": [
+            5,
+            0.8,
+            0
+          ]
+        },
+        "lean": 4
+      },
+      "face": {
+        "expr": "happy"
+      },
+      "ease": "inOut",
+      "handheld": {
+        "amp": 0.008,
+        "fim": 0.02
+      },
+      "vinheta": {
+        "forca": 0.4,
+        "raio": 0.3
+      },
+      "props": {
+        "celular": {
+          "modo": "mao",
+          "lado": 1,
+          "t0": 0.2
+        }
+      }
+    },
+    {
+      "id": "c2_vagao_noite_tinta_fria_whip",
+      "t0": 2.4,
+      "t1": 4.8,
+      "cena": "vagao",
+      "timeOfDay": "noite",
+      "descricao": "Vagão à noite: tintagem fria, luzes do túnel correndo nas janelas, whip_pan do Polo para o fim do vagão (6 quadros) seguido de shake de 5 quadros",
+      "cameraStart": {
+        "fov": 62,
+        "roll": 0,
+        "pos": [
+          -1.45,
+          1.3,
+          2.9
+        ]
+      },
+      "cameraEnd": {
+        "fov": 58,
+        "roll": 0,
+        "pos": [
+          -1.35,
+          1.35,
+          2.7
+        ]
+      },
+      "lookAt": {
+        "start": [
+          1.2,
+          1.4,
+          0.9
+        ],
+        "end": [
+          0.0,
+          1.5,
+          -6.5
+        ]
+      },
+      "pose": {
+        "tipo": "livre",
+        "x": 0.8,
+        "z": 1.0,
+        "boca": "voz",
+        "d": {
+          "armR": 40,
+          "bendR": 30,
+          "handR": "open",
+          "armL": 10,
+          "bendL": 14
+        },
+        "lean": 3
+      },
+      "face": {
+        "expr": "neutral"
+      },
+      "ease": "inOut",
+      "handheld": {
+        "amp": 0.01,
+        "fim": 0.024
+      },
+      "whip_pan": {
+        "em": 1.0,
+        "frames": 6,
+        "roll": 4,
+        "fov": 5
+      },
+      "shake": [
+        {
+          "frames": 5,
+          "em": 1.2,
+          "amp": 0.05,
+          "roll": 1.5
+        }
+      ]
+    }
+  ]
+}
