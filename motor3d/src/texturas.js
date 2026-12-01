@@ -21,14 +21,14 @@ export function gradienteToon() {
 }
 
 // reboco: cinza claro com manchas sutis (multiplica a cor do material)
-export const rebocoTex = () => canvasTex(256, 256, (g, w, h) => {
+const _rebocoTex = () => canvasTex(256, 256, (g, w, h) => {
   const r = mulberry(3);
   g.fillStyle = '#f4f2f6'; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 700; i++) { g.fillStyle = `rgba(${r() < 0.5 ? '90,80,110' : '255,255,255'},${0.025 + r() * 0.05})`; g.beginPath(); g.ellipse(r() * w, r() * h, 1 + r() * 5, 1 + r() * 3, r() * 3, 0, 7); g.fill(); }
   for (let i = 0; i < 6; i++) { g.strokeStyle = 'rgba(80,70,100,0.06)'; g.lineWidth = 1; g.beginPath(); const x = r() * w, y = r() * h; g.moveTo(x, y); g.quadraticCurveTo(x + r() * 40 - 20, y + 20, x + r() * 30 - 15, y + 50); g.stroke(); }
 }, { repeat: true });
 
-export const tijoloTex = () => canvasTex(256, 128, (g, w, h) => {
+const _tijoloTex = () => canvasTex(256, 128, (g, w, h) => {
   const r = mulberry(8); g.fillStyle = '#f2e8ea'; g.fillRect(0, 0, w, h);
   g.strokeStyle = 'rgba(70,40,60,0.28)'; g.lineWidth = 2;
   for (let y = 0; y <= h; y += 32) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
@@ -37,7 +37,7 @@ export const tijoloTex = () => canvasTex(256, 128, (g, w, h) => {
 }, { repeat: true });
 
 // calçada: lajotas em "junta amarrada"
-export const calcadaTex = () => canvasTex(512, 512, (g, w, h) => {
+const _calcadaTex = () => canvasTex(512, 512, (g, w, h) => {
   const r = mulberry(21); g.fillStyle = '#d9d2e2'; g.fillRect(0, 0, w, h);
   const bw = 128, bh = 64;
   for (let row = 0; row < h / bh; row++) for (let col = -1; col < w / bw + 1; col++) {
@@ -51,14 +51,14 @@ export const calcadaTex = () => canvasTex(512, 512, (g, w, h) => {
   for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${r() < 0.5 ? '70,60,95' : '255,255,255'},${0.04 + r() * 0.06})`; g.fillRect(r() * w, r() * h, 1 + r() * 3, 1 + r() * 3); }
 }, { repeat: true });
 
-export const asfaltoTex = () => canvasTex(512, 512, (g, w, h) => {
+const _asfaltoTex = () => canvasTex(512, 512, (g, w, h) => {
   const r = mulberry(5); g.fillStyle = '#9a96ac'; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 5000; i++) { const v = 120 + r() * 90 | 0; g.fillStyle = `rgba(${v},${v - 4},${v + 14},${0.12 + r() * 0.25})`; g.fillRect(r() * w, r() * h, 1 + r() * 2.2, 1 + r() * 2.2); }
   for (let i = 0; i < 5; i++) { g.strokeStyle = 'rgba(40,36,60,0.35)'; g.lineWidth = 1.5; g.beginPath(); let x = r() * w, y = r() * h; g.moveTo(x, y); for (let k = 0; k < 5; k++) { x += r() * 50 - 25; y += 14 + r() * 28; g.lineTo(x, y); } g.stroke(); }
 }, { repeat: true });
 
 // madeira (banco, portas)
-export const madeiraTex = () => canvasTex(128, 128, (g, w, h) => {
+const _madeiraTex = () => canvasTex(128, 128, (g, w, h) => {
   const r = mulberry(11); g.fillStyle = '#f0e0d4'; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 26; i++) { g.strokeStyle = `rgba(90,50,40,${0.08 + r() * 0.12})`; g.lineWidth = 1 + r() * 1.5; const y = r() * h; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(w * .3, y + r() * 6 - 3, w * .6, y + r() * 6 - 3, w, y + r() * 4 - 2); g.stroke(); }
 }, { repeat: true });
@@ -156,7 +156,7 @@ export const sombraTex = () => canvasTex(128, 128, (g, w, h) => {
 const cl = v => Math.max(0, Math.min(255, v | 0));
 
 // piso de tábuas de madeira (4 tábuas por repetição, emendas desencontradas, veios e nós). Cobre 1,2 m com tile 1.2.
-export const tabuasTex = (base = [176, 112, 70]) => canvasTex(512, 512, (g, w, h) => {
+const _tabuasTex = (base = [176, 112, 70]) => canvasTex(512, 512, (g, w, h) => {
   const r = mulberry(17), n = 4, ph = h / n;
   for (let row = 0; row < n; row++) {
     let x = -r() * 200;
@@ -190,7 +190,7 @@ export const tapeteTex = () => canvasTex(512, 384, (g, w, h) => {
 });
 
 // xadrez vermelho/branco do café (2 x 2 casas por repetição; cada casa com variação sutil)
-export const xadrezTex = (c1 = '#c8383c', c2 = '#f6ecdc') => canvasTex(256, 256, (g, w, h) => {
+const _xadrezTex = (c1 = '#c8383c', c2 = '#f6ecdc') => canvasTex(256, 256, (g, w, h) => {
   const r = mulberry(5);
   for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) {
     g.fillStyle = (i + j) % 2 ? c2 : c1; g.fillRect(i * 128, j * 128, 128, 128);
@@ -201,7 +201,7 @@ export const xadrezTex = (c1 = '#c8383c', c2 = '#f6ecdc') => canvasTex(256, 256,
 }, { repeat: true });
 
 // papel de parede com listras finas e damasco discreto (multiplica a cor da parede; base clara)
-export const papelParedeTex = () => canvasTex(256, 256, (g, w, h) => {
+const _papelParedeTex = () => canvasTex(256, 256, (g, w, h) => {
   const r = mulberry(73); g.fillStyle = '#faf2ee'; g.fillRect(0, 0, w, h);
   for (let x = 0; x < w; x += 32) { g.fillStyle = 'rgba(120,60,70,0.09)'; g.fillRect(x, 0, 14, h); }
   for (let y = 16; y < h; y += 64) for (let x = 16; x < w; x += 64) { g.fillStyle = 'rgba(120,60,70,0.10)'; g.beginPath(); g.ellipse(x + ((y / 64) % 2) * 32, y, 5, 8, 0, 0, 7); g.fill(); }
@@ -230,7 +230,7 @@ export const lousaTex = () => canvasTex(512, 640, (g, w, h) => {
 });
 
 // pedra do caminho da praça (lajes irregulares, cantos desgastados, juntas escuras)
-export const pedraTex = () => canvasTex(512, 512, (g, w, h) => {
+const _pedraTex = () => canvasTex(512, 512, (g, w, h) => {
   const r = mulberry(29); g.fillStyle = '#6a5a6e'; g.fillRect(0, 0, w, h);
   const cols = [[206, 188, 190], [198, 168, 160], [214, 196, 178], [186, 170, 184], [220, 190, 170]];
   let y = 0; while (y < h) { const rh = 90 + r() * 50; let x = -r() * 120; while (x < w) { const rw = 110 + r() * 110, c = cols[(r() * cols.length) | 0], v = 0.9 + r() * 0.16;
@@ -241,7 +241,7 @@ export const pedraTex = () => canvasTex(512, 512, (g, w, h) => {
 }, { repeat: true });
 
 // chão da praça: terra ocre com folhas secas (coral, vinho, ocre) — o "gramado" sem verde
-export const chaoPracaTex = () => canvasTex(512, 512, (g, w, h) => {
+const _chaoPracaTex = () => canvasTex(512, 512, (g, w, h) => {
   const r = mulberry(37); g.fillStyle = '#c89a68'; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 1800; i++) { const v = r(); g.fillStyle = v < 0.4 ? `rgba(150,100,70,${0.08 + r() * 0.12})` : v < 0.8 ? `rgba(230,190,130,${0.08 + r() * 0.12})` : `rgba(110,70,60,${0.08 + r() * 0.1})`; g.beginPath(); g.ellipse(r() * w, r() * h, 2 + r() * 9, 1 + r() * 5, r() * 3, 0, 7); g.fill(); }
   const fol = ['#d8584a', '#e8a03a', '#a83a58', '#e8785a', '#f0c46a', '#8a2e48'];
@@ -249,7 +249,7 @@ export const chaoPracaTex = () => canvasTex(512, 512, (g, w, h) => {
 }, { repeat: true });
 
 // tijolo aparente do beco: tijolos individuais vinho/telha/ocre, argamassa suja, manchas de umidade e fuligem
-export const tijoloBecoTex = () => canvasTex(512, 512, (g, w, h) => {
+const _tijoloBecoTex = () => canvasTex(512, 512, (g, w, h) => {
   const r = mulberry(53); g.fillStyle = '#6a5260'; g.fillRect(0, 0, w, h);
   const cols = [[168, 82, 70], [150, 66, 62], [186, 104, 80], [132, 60, 66], [176, 92, 74], [158, 74, 84]];
   const bh = 32, bw = 80;
@@ -264,7 +264,7 @@ export const tijoloBecoTex = () => canvasTex(512, 512, (g, w, h) => {
 }, { repeat: true });
 
 // paralelepípedo molhado (piso do beco)
-export const paralelepipedoTex = () => canvasTex(512, 512, (g, w, h) => {
+const _paralelepipedoTex = () => canvasTex(512, 512, (g, w, h) => {
   const r = mulberry(91); g.fillStyle = '#3a3450'; g.fillRect(0, 0, w, h);
   const n = 8, s = w / n;
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
@@ -285,7 +285,7 @@ export const pocaMascaraTex = (seed = 1) => canvasTex(256, 256, (g, w, h) => {
 }, { srgb: false });
 
 // azulejo branco "metrô" (parede do café), multiplica a cor
-export const azulejoTex = () => canvasTex(256, 256, (g, w, h) => {
+const _azulejoTex = () => canvasTex(256, 256, (g, w, h) => {
   const r = mulberry(14); g.fillStyle = '#d8c8c0'; g.fillRect(0, 0, w, h);
   const bw = 64, bh = 32;
   for (let row = 0; row < h / bh; row++) for (let col = -1; col < w / bw + 1; col++) {
@@ -296,13 +296,13 @@ export const azulejoTex = () => canvasTex(256, 256, (g, w, h) => {
 }, { repeat: true });
 
 // concreto/reboco sujo (chão de calçada, topo de muro): tom frio com manchas
-export const concretoTex = () => canvasTex(256, 256, (g, w, h) => {
+const _concretoTex = () => canvasTex(256, 256, (g, w, h) => {
   const r = mulberry(66); g.fillStyle = '#d6d0dc'; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${r() < .5 ? '80,70,100' : '255,255,255'},${0.03 + r() * 0.06})`; g.beginPath(); g.ellipse(r() * w, r() * h, 1 + r() * 6, 1 + r() * 4, r() * 3, 0, 7); g.fill(); }
 }, { repeat: true });
 
 // metal ondulado/chapa para latões e portas (multiplica a cor)
-export const metalTex = () => canvasTex(128, 128, (g, w, h) => {
+const _metalTex = () => canvasTex(128, 128, (g, w, h) => {
   const r = mulberry(99); g.fillStyle = '#e6e0ec'; g.fillRect(0, 0, w, h);
   for (let y = 0; y < h; y += 16) { const gr = g.createLinearGradient(0, y, 0, y + 16); gr.addColorStop(0, 'rgba(255,255,255,.22)'); gr.addColorStop(0.5, 'rgba(60,50,80,.18)'); gr.addColorStop(1, 'rgba(255,255,255,.0)'); g.fillStyle = gr; g.fillRect(0, y, w, 16); }
   for (let i = 0; i < 120; i++) { g.fillStyle = `rgba(${r() < .5 ? '120,60,50' : '40,30,60'},${0.05 + r() * 0.1})`; g.fillRect(r() * w, r() * h, 1 + r() * 8, 1 + r() * 3); }
@@ -326,20 +326,20 @@ export const placaTex = (texto, { bg = '#2e3a78', fg = '#fff6e8', w = 512, h = 1
 });
 
 // piso de plataforma / saguão: lajotas cinza-azuladas largas com rejunte
-export const pisoCinzaTex = () => canvasTex(512, 512, (g, w, h) => {
+const _pisoCinzaTex = () => canvasTex(512, 512, (g, w, h) => {
   const r = mulberry(41); g.fillStyle = '#6a6478'; g.fillRect(0, 0, w, h); const n = 4, s = w / n;
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const v = 0.92 + r() * 0.14; g.fillStyle = `rgb(${cl(206 * v)},${cl(200 * v)},${cl(214 * v)})`; g.fillRect(i * s + 3, j * s + 3, s - 6, s - 6);
     for (let k = 0; k < 14; k++) { g.fillStyle = `rgba(${r() < .5 ? '255,255,255' : '70,60,90'},${0.05 + r() * 0.07})`; g.beginPath(); g.ellipse(i * s + 10 + r() * (s - 20), j * s + 10 + r() * (s - 20), 4 + r() * 12, 3 + r() * 8, r() * 3, 0, 7); g.fill(); } }
 }, { repeat: true });
 
 // brita / leito dos trilhos
-export const britaTex = () => canvasTex(256, 256, (g, w, h) => {
+const _britaTex = () => canvasTex(256, 256, (g, w, h) => {
   const r = mulberry(52); g.fillStyle = '#4a4254'; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 1400; i++) { const v = 70 + r() * 110 | 0; g.fillStyle = `rgba(${v + 14},${v},${v + 18},${0.4 + r() * 0.5})`; g.beginPath(); g.ellipse(r() * w, r() * h, 1.5 + r() * 4, 1 + r() * 3, r() * 3, 0, 7); g.fill(); }
 }, { repeat: true });
 
 // linóleo de hospital/escola: salpicado claro (cor-base multiplicada pelo material)
-export const linoleoTex = (c = '#e9e1da') => canvasTex(256, 256, (g, w, h) => {
+const _linoleoTex = (c = '#e9e1da') => canvasTex(256, 256, (g, w, h) => {
   const r = mulberry(23); g.fillStyle = c; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 1500; i++) { g.fillStyle = `rgba(${r() < .5 ? '255,255,255' : '120,100,110'},${0.05 + r() * 0.09})`; g.fillRect(r() * w, r() * h, 1 + r() * 4, 1 + r() * 3); }
   g.strokeStyle = 'rgba(90,70,90,0.28)'; g.lineWidth = 2; g.strokeRect(1, 1, w - 2, h - 2);
@@ -386,7 +386,7 @@ export const fotoTex = (seed = 1) => canvasTex(64, 80, (g, w, h) => {
 // Texturas do Pacote 3 (quarto, cozinha, vagão, terraço, ponte). Sem G dominante: areia, terracota, cinza-lilás, âmbar, vermelho, anil.
 // =====================================================================================================
 // piso de cerâmica quente da cozinha: ladrilhos areia com losango terracota nos cantos e rejunte escuro (2 x 2 ladrilhos por repetição)
-export const ladrilhoQuenteTex = () => canvasTex(512, 512, (g, w, h) => {
+const _ladrilhoQuenteTex = () => canvasTex(512, 512, (g, w, h) => {
   const r = mulberry(61); g.fillStyle = '#9a6e4e'; g.fillRect(0, 0, w, h); const s = w / 2;
   for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) {
     const v = 0.93 + r() * 0.1, x = i * s, y = j * s;
@@ -399,14 +399,14 @@ export const ladrilhoQuenteTex = () => canvasTex(512, 512, (g, w, h) => {
 }, { repeat: true });
 
 // piso de borracha do vagão: cinza-lilás com nervuras longitudinais antiderrapantes e leve desgaste
-export const pisoVagaoTex = () => canvasTex(256, 256, (g, w, h) => {
+const _pisoVagaoTex = () => canvasTex(256, 256, (g, w, h) => {
   const r = mulberry(73); g.fillStyle = '#7e7894'; g.fillRect(0, 0, w, h);
   for (let x = 0; x < w; x += 8) { g.fillStyle = 'rgba(30,24,50,.34)'; g.fillRect(x, 0, 2.5, h); g.fillStyle = 'rgba(255,255,255,.10)'; g.fillRect(x + 4, 0, 1.5, h); }
   for (let i = 0; i < 500; i++) { g.fillStyle = `rgba(${r() < .5 ? '255,255,255' : '40,30,60'},${0.04 + r() * 0.07})`; g.beginPath(); g.ellipse(r() * w, r() * h, 1 + r() * 8, 1 + r() * 4, r() * 3, 0, 7); g.fill(); }
 }, { repeat: true });
 
 // laje de cobertura: concreto cinza-lilás com juntas de dilatação, manchas de umidade e remendos escuros
-export const lajeTex = () => canvasTex(512, 512, (g, w, h) => {
+const _lajeTex = () => canvasTex(512, 512, (g, w, h) => {
   const r = mulberry(83); g.fillStyle = '#d2ccd8'; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(${r() < .5 ? '110,96,126' : '255,255,255'},${0.05 + r() * 0.08})`; g.beginPath(); g.ellipse(r() * w, r() * h, 12 + r() * 60, 8 + r() * 36, r() * 3, 0, 7); g.fill(); }
   for (let i = 0; i < 1400; i++) { g.fillStyle = `rgba(${r() < .5 ? '70,60,92' : '255,255,255'},${0.04 + r() * 0.08})`; g.fillRect(r() * w, r() * h, 1 + r() * 4, 1 + r() * 3); }
@@ -415,7 +415,7 @@ export const lajeTex = () => canvasTex(512, 512, (g, w, h) => {
 }, { repeat: true });
 
 // calçada de pedra da ponte: placas de pedra clara (lilás/rosada) com fileiras desencontradas e faixa de rejunte
-export const calcadaPonteTex = () => canvasTex(512, 512, (g, w, h) => {
+const _calcadaPonteTex = () => canvasTex(512, 512, (g, w, h) => {
   const r = mulberry(91); g.fillStyle = '#6e6078'; g.fillRect(0, 0, w, h);
   const cols = [[212, 196, 204], [202, 184, 196], [220, 204, 200], [196, 184, 206], [214, 192, 190]];
   let y = 0; while (y < h) { const rh = 64 + ((r() * 3) | 0) * 16; let x = -r() * 90;
@@ -457,7 +457,34 @@ export const mapaLinhaTex = () => canvasTex(1024, 128, (g, w, h) => {
 });
 
 // água do rio: base anil/lilás conforme o horário + ondas e riscos de brilho (a margem espelhada aparece por baixo desta camada translúcida)
-export const aguaTex = (base = '#242a58') => canvasTex(512, 512, (g, w, h) => {
+const _aguaTex = (base = '#242a58') => canvasTex(512, 512, (g, w, h) => {
   const r = mulberry(97); g.fillStyle = base; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 260; i++) { const y = r() * h, x = r() * w, l = 20 + r() * 90; g.strokeStyle = `rgba(${r() < .5 ? '190,196,246' : '30,24,70'},${0.08 + r() * 0.14})`; g.lineWidth = 1 + r() * 2; g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + l * .3, y - 2, x + l * .6, y + 2, x + l, y); g.stroke(); }
 }, { repeat: true });
+
+// ---- Visual v3: marca cada textura procedural com o TIPO de superfície (texture.userData.pbr). Não altera pixel nenhum:
+// motor3d/materiais_pbr.js lê a marca para escolher bump/roughness/metalness. Sem o modo v3 a marca é ignorada (render idêntico).
+const _marcar = (tipo, tex) => { tex.userData.pbr = tipo; return tex; };
+export const asfaltoTex = (...a) => _marcar('asfalto', _asfaltoTex(...a));
+export const calcadaTex = (...a) => _marcar('calcada', _calcadaTex(...a));
+export const calcadaPonteTex = (...a) => _marcar('calcada', _calcadaPonteTex(...a));
+export const pedraTex = (...a) => _marcar('calcada', _pedraTex(...a));
+export const chaoPracaTex = (...a) => _marcar('terra', _chaoPracaTex(...a));
+export const paralelepipedoTex = (...a) => _marcar('paralelepipedo', _paralelepipedoTex(...a));
+export const madeiraTex = (...a) => _marcar('madeira', _madeiraTex(...a));
+export const tabuasTex = (...a) => _marcar('madeira', _tabuasTex(...a));
+export const tijoloTex = (...a) => _marcar('tijolo', _tijoloTex(...a));
+export const tijoloBecoTex = (...a) => _marcar('tijolo', _tijoloBecoTex(...a));
+export const rebocoTex = (...a) => _marcar('reboco', _rebocoTex(...a));
+export const concretoTex = (...a) => _marcar('concreto', _concretoTex(...a));
+export const lajeTex = (...a) => _marcar('concreto', _lajeTex(...a));
+export const britaTex = (...a) => _marcar('concreto', _britaTex(...a));
+export const pisoCinzaTex = (...a) => _marcar('piso', _pisoCinzaTex(...a));
+export const linoleoTex = (...a) => _marcar('piso', _linoleoTex(...a));
+export const pisoVagaoTex = (...a) => _marcar('piso', _pisoVagaoTex(...a));
+export const ladrilhoQuenteTex = (...a) => _marcar('ceramica', _ladrilhoQuenteTex(...a));
+export const xadrezTex = (...a) => _marcar('ceramica', _xadrezTex(...a));
+export const azulejoTex = (...a) => _marcar('azulejo', _azulejoTex(...a));
+export const metalTex = (...a) => _marcar('metal', _metalTex(...a));
+export const aguaTex = (...a) => _marcar('agua', _aguaTex(...a));
+export const papelParedeTex = (...a) => _marcar('reboco', _papelParedeTex(...a));

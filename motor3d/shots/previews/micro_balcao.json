@@ -1,0 +1,59 @@
+{
+ "nome": "Preview Micro-cenário Guichê — 1 ângulo (exemplo do padrão de micro-cenários)",
+ "cena": "micro_balcao",
+ "timeOfDay": "dia",
+ "fps": 30,
+ "duracao": 2,
+ "cinema": {
+  "fluidez": true,
+  "tinta": "auto",
+  "visual": "v3"
+ },
+ "shots": [
+  {
+   "id": "preview_micro_balcao",
+   "t0": 0.0,
+   "t1": 2.0,
+   "descricao": "Câmera baixa na frente do guichê: Polo diante do balcão de mármore, pendente com sombra real, janela lateral",
+   "cameraStart": {
+    "pos": [
+     -1.2,
+     0.95,
+     2.4
+    ],
+    "fov": 64,
+    "roll": 2
+   },
+   "cameraEnd": {
+    "pos": [
+     -1.0,
+     1.0,
+     2.2
+    ],
+    "fov": 62,
+    "roll": 1
+   },
+   "lookAt": {
+    "start": [
+     0.1,
+     1.15,
+     -0.2
+    ],
+    "end": [
+     0.1,
+     1.2,
+     -0.2
+    ]
+   },
+   "ease": "out",
+   "pose": {
+    "tipo": "heroi",
+    "leanMax": 12,
+    "z": 0.0
+   },
+   "face": {
+    "expr": "happy"
+   }
+  }
+ ]
+}

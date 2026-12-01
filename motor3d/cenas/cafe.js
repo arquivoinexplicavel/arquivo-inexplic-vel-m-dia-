@@ -29,14 +29,14 @@ export function construir({ scene, kit, L }) {
   const g = new THREE.Group(); scene.add(g);
   const luzes = {}, spots = [];
   const madeira = TX.madeiraTex(), azulejo = TX.azulejoTex();
-  const branco = T('#f6ece0'), cobre = T('#c8884a'), madEsc = T('#7a4a3a', { map: madeira }), vinho = T('#8a2e48', { map: madeira });
-  const paredeBase = T('#e8a878'), paredeFundo = T('#d8785c');
+  const branco = T('#f6ece0'), cobre = T('#c8884a', { pbr: 'metal' }), madEsc = T('#7a4a3a', { map: madeira }), vinho = T('#8a2e48', { map: madeira });
+  const paredeBase = T('#e8a878', { pbr: 'parede' }), paredeFundo = T('#d8785c', { pbr: 'parede' });
 
   // ------------------------------------------------------------------ piso xadrez 3D: rejunte + 16 x 15 ladrilhos instanciados (com leve variação)
   plano(g, X0, X1, Z0, Z1, 0.001, T('#4a2c36'));
   B(g, X0 - ESP, X1 + ESP, -0.3, 0, Z0 - ESP, Z1 + ESP, T('#5a4650'), { cast: false });
   { const nx = 16, nz = 15, t = 0.5, geo = new THREE.BoxGeometry(t - 0.028, 0.034, t - 0.028);
-    const inst = new THREE.InstancedMesh(geo, T('#ffffff'), nx * nz); inst.receiveShadow = true; inst.castShadow = false;
+    const inst = new THREE.InstancedMesh(geo, T('#ffffff', { pbr: 'ladrilho' }), nx * nz); inst.receiveShadow = true; inst.castShadow = false;
     const m = new THREE.Matrix4(), c = new THREE.Color(), vermelho = new THREE.Color('#c8383c'), creme = new THREE.Color('#f6ecdc');
     for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
       m.makeTranslation(X0 + (i + 0.5) * t, 0.017, Z0 + (j + 0.5) * t); inst.setMatrixAt(j * nx + i, m);
@@ -49,7 +49,7 @@ export function construir({ scene, kit, L }) {
   pared(X0 - ESP, X1 + ESP, 0, H + 0.2, Z0 - ESP, Z0, paredeFundo);                                              // fundo
   pared(X0 - ESP, X0, 0, H + 0.2, Z0, Z1 + ESP, paredeBase);                                                       // esquerda
   pared(X0 - ESP, X1 + ESP, 0, H + 0.2, Z1, Z1 + ESP, paredeBase);                                                 // frente
-  pared(X0, X1, H, H + 0.2, Z0, Z1, T('#f2e0c8'), 1.5);                                                            // teto
+  pared(X0, X1, H, H + 0.2, Z0, Z1, T('#f2e0c8', { pbr: 'parede' }), 1.5);                                                            // teto
   // parede direita = vitrine: pilares, peitoril, verga, e vãos de vidro + porta
   const WY0 = 0.55, WY1 = 2.75, GZ0 = -3.2, GZ1 = 1.75, PZ0 = 2.0, PZ1 = 2.95;
   pared(X1, X1 + ESP, 0, H + 0.2, Z0 - ESP, GZ0, paredeBase); pared(X1, X1 + ESP, 0, H + 0.2, GZ1, PZ0, paredeBase); pared(X1, X1 + ESP, 0, H + 0.2, PZ1, Z1 + ESP, paredeBase);
@@ -57,7 +57,7 @@ export function construir({ scene, kit, L }) {
   pared(X1, X1 + ESP, 2.35, H + 0.2, PZ0, PZ1, paredeBase);
   const vid = (z0, z1, y0, y1) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(z1 - z0, y1 - y0), new THREE.MeshBasicMaterial({ color: 0xe4eeff, transparent: true, opacity: 0.07, depthWrite: false })); m.rotation.y = -Math.PI / 2; m.position.set(X1 + 0.1, (y0 + y1) / 2, (z0 + z1) / 2); g.add(m); };
   vid(GZ0, GZ1, WY0, WY1); vid(PZ0, PZ1, 0.05, 2.35);
-  const esq = T('#2a1a26');                                                                                        // esquadrias escuras
+  const esq = T('#2a1a26', { pbr: 'metal' });                                                                                        // esquadrias escuras
   const mont = (y0, y1, z0, z1, dx = 0.05) => B(g, X1 + 0.05 - dx, X1 + 0.05 + dx, y0, y1, z0, z1, esq);
   for (let z = GZ0; z <= GZ1 + 1e-6; z += (GZ1 - GZ0) / 3) mont(WY0, WY1, z - 0.03, z + 0.03);
   mont(WY0, WY0 + 0.05, GZ0, GZ1); mont(WY1 - 0.05, WY1, GZ0, GZ1); mont(2.0, 2.05, GZ0, GZ1);
@@ -82,7 +82,7 @@ export function construir({ scene, kit, L }) {
   { const arv = new THREE.Group(); arv.position.set(5.6, -0.02, -2.4); fora.add(arv);
     cil(arv, 0.1, 0.16, 2.8, T('#6a4034'), 0, 1.4, 0, 8); cil(arv, 0.5, 0.55, 0.06, T('#4a3248'), 0, 0.03, 0, 12);
     [[0, 3.6, 0, 1.25, '#d9704a'], [0.9, 3.2, 0.4, 0.9, '#e8a03a'], [-0.85, 3.3, -0.3, 0.95, '#b8486a'], [0.1, 4.3, 0.1, 0.9, '#e8a03a'], [0.0, 3.1, 0.9, 0.8, '#d9704a']].forEach(([x, y, z, r, c]) => { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 1), T(c)); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; arv.add(m); });
-    const pt = (z) => { const p = new THREE.Group(); p.position.set(6.2, -0.02, z); fora.add(p); const fe = T('#3a3050');
+    const pt = (z) => { const p = new THREE.Group(); p.position.set(6.2, -0.02, z); fora.add(p); const fe = T('#3a3050', { pbr: 'metal' });
       cil(p, 0.22, 0.28, 0.3, T('#2a2236'), 0, 0.15, 0, 12); cil(p, 0.07, 0.09, 3.4, fe, 0, 1.9, 0, 10);
       const vl = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.18, 0.36, 6), Basic(L.lampada())); vl.position.y = 3.75; p.add(vl); cil(p, 0.0, 0.34, 0.2, T('#2a2236'), 0, 4.03, 0, 6); halo(p, 0, 3.75, 0, 2.8, 0.6 * L.K);
       if (L.K > 0.4) { const pl = new THREE.PointLight(0xffb870, 2.0 * L.K, 7, 2); pl.position.set(-0.2, 3.5, 0); p.add(pl); } };
@@ -99,19 +99,19 @@ export function construir({ scene, kit, L }) {
   const BZ0 = -3.1, BZ1 = -2.35, BX0 = -3.8, BX1 = 2.8;
   B(g, BX0, BX1, 0, 0.98, BZ1 - 0.06, BZ1, vinho, { tile: 0.8 }); for (let x = BX0 + 0.12; x < BX1; x += 0.16) B(g, x, x + 0.025, 0.1, 0.9, BZ1, BZ1 + 0.02, T('#6a1e38'), { cast: false });   // ripas
   B(g, BX0, BX1, 0, 0.98, BZ0, BZ1 - 0.06, T('#5a2236'));
-  B(g, BX0 - 0.04, BX1 + 0.04, 0.98, 1.03, BZ0 - 0.04, BZ1 + 0.07, T('#f2e4dc'));                                    // tampo de mármore
-  cil(g, 0.025, 0.025, BX1 - BX0, T('#d8a84a'), 0, 0.14, BZ1 + 0.1, 8).rotation.z = Math.PI / 2;                      // apoio de pés (latão)
+  B(g, BX0 - 0.04, BX1 + 0.04, 0.98, 1.03, BZ0 - 0.04, BZ1 + 0.07, T('#f2e4dc', { pbr: 'marmore' }));                                    // tampo de mármore
+  cil(g, 0.025, 0.025, BX1 - BX0, T('#d8a84a', { pbr: 'metal' }), 0, 0.14, BZ1 + 0.1, 8).rotation.z = Math.PI / 2;                      // apoio de pés (latão)
   for (let i = 0; i < 4; i++) { const sx = -2.7 + i * 1.0, sz = -1.8;
     cil(g, 0.025, 0.025, 0.62, T('#cfc6dc'), sx, 0.33, sz, 8); cil(g, 0.2, 0.2, 0.03, T('#cfc6dc'), sx, 0.015, sz, 16); cil(g, 0.18, 0.17, 0.08, T(i % 2 ? '#e8785a' : '#e8a03a'), sx, 0.68, sz, 18); }
   // máquina de café
-  { const mx = -2.55, my = 1.03, mz = -2.75, corpo = T('#e8d8c4'), cromo = T('#cfc8dc');
+  { const mx = -2.55, my = 1.03, mz = -2.75, corpo = T('#e8d8c4'), cromo = T('#cfc8dc', { pbr: 'metal' });
     caixaR(g, 0.75, 0.46, 0.5, 0.04, T('#c8383c'), mx, my + 0.23, mz); caixaR(g, 0.7, 0.05, 0.46, 0.02, cromo, mx, my + 0.485, mz);
     for (const dx of [-0.2, 0.2]) { cil(g, 0.045, 0.045, 0.07, cromo, mx + dx, my + 0.16, mz + 0.27, 12); B(g, mx + dx - 0.015, mx + dx + 0.015, my + 0.14, my + 0.16, mz + 0.3, mz + 0.42, T('#2a1a26')); cil(g, 0.035, 0.03, 0.055, T('#f6ecdc'), mx + dx, my + 0.05, mz + 0.33, 12); }
     kit.tubo(g, [[mx + 0.3, my + 0.3, mz + 0.22], [mx + 0.36, my + 0.2, mz + 0.34], [mx + 0.34, my + 0.1, mz + 0.4]], 0.012, cromo, 10);
     for (let i = 0; i < 4; i++) cil(g, 0.04, 0.032, 0.05, corpo, mx - 0.24 + i * 0.16, my + 0.535, mz, 12);                                     // xícaras no topo
     caixaR(g, 0.22, 0.4, 0.22, 0.03, T('#2a1a26'), -1.75, my + 0.2, -2.8); cone(g, 0.1, 0.16, T('#e8d8c4'), -1.75, my + 0.48, -2.8, 12); }   // moedor
   // vitrine de pães sobre o balcão
-  { const vx = 0.3, vz = -2.72, vw = 1.7, vd = 0.55, vy = 1.03; const met = T('#cfc8dc');
+  { const vx = 0.3, vz = -2.72, vw = 1.7, vd = 0.55, vy = 1.03; const met = T('#cfc8dc', { pbr: 'metal' });
     B(g, vx - vw / 2, vx + vw / 2, vy, vy + 0.05, vz - vd / 2, vz + vd / 2, T('#3a2630'));
     for (const [x, z] of [[-vw / 2, -vd / 2], [vw / 2, -vd / 2], [-vw / 2, vd / 2], [vw / 2, vd / 2]]) B(g, vx + x - 0.02, vx + x + 0.02, vy, vy + 0.62, vz + z - 0.02, vz + z + 0.02, met);
     B(g, vx - vw / 2, vx + vw / 2, vy + 0.6, vy + 0.64, vz - vd / 2, vz + vd / 2, met);
@@ -145,7 +145,7 @@ export function construir({ scene, kit, L }) {
   // ------------------------------------------------------------------ mesas redondas e cadeiras (centro livre para câmera circular)
   const mesa = (x, z, giro, cores) => {
     const t = new THREE.Group(); t.position.set(x, 0, z); g.add(t);
-    cil(t, 0.42, 0.42, 0.04, T('#f2e4dc'), 0, 0.76, 0, 28); cil(t, 0.46, 0.46, 0.025, T('#8a2e48'), 0, 0.735, 0, 28); cil(t, 0.04, 0.04, 0.7, T('#3a2630'), 0, 0.38, 0, 8); cil(t, 0.27, 0.3, 0.03, T('#3a2630'), 0, 0.015, 0, 20);
+    cil(t, 0.42, 0.42, 0.04, T('#f2e4dc', { pbr: 'marmore' }), 0, 0.76, 0, 28); cil(t, 0.46, 0.46, 0.025, T('#8a2e48'), 0, 0.735, 0, 28); cil(t, 0.04, 0.04, 0.7, T('#3a2630'), 0, 0.38, 0, 8); cil(t, 0.27, 0.3, 0.03, T('#3a2630'), 0, 0.015, 0, 20);
     cil(t, 0.04, 0.032, 0.07, T('#f6ecdc'), 0.12, 0.815, 0.08, 14); cil(t, 0.07, 0.07, 0.008, T('#f6ecdc'), 0.12, 0.783, 0.08, 14);   // xícara + pires
     cil(t, 0.025, 0.03, 0.09, T('#2e3a78'), -0.14, 0.835, -0.06, 10); esf(t, 0.03, T(cores[0]), -0.14, 0.9, -0.06); esf(t, 0.025, T(cores[1]), -0.12, 0.92, -0.04);   // vasinho com florzinha
     [giro, giro + Math.PI * 0.85].forEach((a, k) => cadeira(t, Math.sin(a) * 0.72, Math.cos(a) * 0.72, a + Math.PI + (k ? 0.12 : -0.1), k ? '#c8383c' : '#e8a03a'));

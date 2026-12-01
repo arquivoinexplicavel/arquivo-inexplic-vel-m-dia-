@@ -13,7 +13,8 @@ export const gradToon = () => (_grad = _grad || TX.gradienteToon());
 export function criarKit(seed = 1) {
   const grad = gradToon();
   const R = TX.mulberry(seed);
-  const T = (color, o = {}) => new THREE.MeshToonMaterial(Object.assign({ color, gradientMap: grad }, o));
+  // o.pbr = dica de superfície para o Visual v3 ('metal' | 'marmore' | 'parede' | 'ladrilho' | 'esmalte' | ...; ver materiais_pbr.js). Fica em material.userData e NÃO muda nada no modo v2.
+  const T = (color, o = {}) => { const { pbr, ...resto } = o; const m = new THREE.MeshToonMaterial(Object.assign({ color, gradientMap: grad }, resto)); if (pbr) m.userData.pbr = pbr; return m; };
   const Basic = (color, o = {}) => new THREE.MeshBasicMaterial(Object.assign({ color }, o));
   const Emis = (map, k = 0.55) => new THREE.MeshToonMaterial({ map, gradientMap: grad, emissive: 0xffffff, emissiveMap: map, emissiveIntensity: k });
 

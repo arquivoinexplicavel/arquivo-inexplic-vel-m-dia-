@@ -10,7 +10,7 @@ import { easeInOutCubic } from './fluidez.js';
 
 export const TINTAS = { ambar: [1.0, 0.90, 0.76], fria: [0.84, 0.92, 1.0] };
 // Quais cenários são interiores com lâmpada (âmbar) — exceções por cena/horário em PERFIL.
-const INTERIOR = new Set(['apartamento', 'cafe', 'quarto', 'cozinha', 'hospital', 'mercado', 'escritorio', 'escola', 'metro', 'vagao']);
+export const INTERIOR = new Set(['apartamento', 'cafe', 'quarto', 'cozinha', 'hospital', 'mercado', 'escritorio', 'escola', 'metro', 'vagao']);
 // Perfil automático { tinta, forca } por cena/horário (cinema.tinta = "auto"). Sobrescreva por shot com `tint`.
 // Vagão: luz fluorescente fria e túnel azulado à noite (o vagão é interior, mas a luz dele não é âmbar); de dia/entardecer não tinge.
 const PERFIL = {

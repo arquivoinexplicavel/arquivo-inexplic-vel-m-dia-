@@ -22,7 +22,7 @@ export const meta = {
   },
 };
 
-export function construir({ scene, kit, L }) {
+export function construir({ scene, kit, L, v3 }) {
   const { grad, R, T, Basic, B, plano, cil, esf } = kit;
   const reboco = TX.rebocoTex(), tijolo = TX.tijoloTex(), calcada = TX.calcadaTex(), asfalto = TX.asfaltoTex(), madeira = TX.madeiraTex();
   const mundo = new THREE.Group(); scene.add(mundo);
@@ -36,7 +36,7 @@ export function construir({ scene, kit, L }) {
 
   // ------------------------------------------------------------------ chão: calçada, meio-fio, asfalto, faixas
   const XL = 70;
-  plano(mundo, -XL, XL, ZF, -1.75, FY, calM, 2.2);
+  plano(mundo, -XL, XL, ZF, -1.75, FY + (v3 ? 0.002 : 0), calM, 2.2);   // v3: 2 mm acima da massa da calçada (antes era coplanar e as lajotas nunca apareciam)
   B(mundo, -XL, XL, 0, FY, ZF, -1.75, T('#a79cb8'), { cast: false });                       // massa da calçada (lateral do degrau)
   B(mundo, -XL, XL, 0, FY, -1.75, -1.5, curbM, { tile: 1.5 });                                // meio-fio
   plano(mundo, -XL, XL, -1.75, -1.5, FY + 0.003, T('#efe6f2'));                               // topo claro do meio-fio
@@ -137,7 +137,7 @@ export function construir({ scene, kit, L }) {
       const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.04, bevelEnabled: false }); geo.rotateY(-Math.PI / 2);
       const m = new THREE.Mesh(geo, m1); m.position.set(xe + 0.02, 0, zf); m.castShadow = true; g.add(m);
     }
-    const ferro = T('#2a2236');
+    const ferro = T('#2a2236', { pbr: 'metal' });
     for (let i = 0; i <= 4; i++) { const x = x0 + (x1 - x0) * i / 4; const r = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.035, len + 0.1), ferro); r.position.set(x, (yTop + yFront) / 2 - 0.05, zf + prof / 2); r.rotation.x = ang; g.add(r); }
   }
 
@@ -215,7 +215,7 @@ export function construir({ scene, kit, L }) {
   }
 
   // ------------------------------------------------------------------ poste de luz (luz quente real com sombra)
-  const ferro = T('#2a2236'), ferroC = T('#3a3050');
+  const ferro = T('#2a2236', { pbr: 'metal' }), ferroC = T('#3a3050', { pbr: 'metal' });
   const px = 2.55, pz = -1.98;
   cil(mundo, 0.2, 0.26, 0.28, ferro, px, FY + 0.14, pz, 12); cil(mundo, 0.12, 0.2, 0.3, ferroC, px, FY + 0.43, pz, 12); cil(mundo, 0.065, 0.085, 3.05, ferroC, px, FY + 1.95, pz, 10);
   cil(mundo, 0.13, 0.13, 0.06, ferro, px, FY + 1.0, pz, 12); cil(mundo, 0.1, 0.1, 0.05, ferro, px, FY + 3.45, pz, 12);
