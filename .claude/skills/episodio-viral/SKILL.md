@@ -29,7 +29,11 @@ Ao criar ou revisar qualquer episódio, aplique estas regras na ordem abaixo ant
 - O Polo é o oficial (`person('polo')`, sem barba, fedora, moletom `#FFC928`), gerado pelo `padrao/web/characters2.js` e usado como card no mundo 3D. 1 unidade = 1 m; o Polo mede 1,75 m.
 
 ## 3. Roteiro em shots JSON (`motor3d/shots/<episodio>.json`)
-Todo episódio é uma lista de shots; o JSON manda em tudo. Topo: `cena`, `timeOfDay`, `fps: 30`, `duracao` (= duração exata da narração). Cada shot:
+Todo episódio é uma lista de shots; o JSON manda em tudo. Topo: `cena`, `timeOfDay`, `fps: 30`, `duracao` (= duração exata da narração) e, **por padrão em todo episódio novo**, o bloco do Motor Cinema v2:
+```json
+"cinema": { "fluidez": true, "tinta": "auto", "ambiente": "auto" }
+```
+(fluidez do Polo, tintagem de luz ambiente e movimento secundário: vapor no `cafe`, túnel no `vagao`; guia na seção "Motor Cinema v2" de `motor3d/LEIAME.md`; exemplo completo em `motor3d/shots/cinema_v2_teste.json`). Só deixe de ligar se o usuário pedir o look antigo. Cada shot:
 
 | Campo | O que é |
 |---|---|
@@ -40,7 +44,10 @@ Todo episódio é uma lista de shots; o JSON manda em tudo. Topo: `cena`, `timeO
 | `pose` | `tipo`: `andar` (side), `heroi` (de frente, inclina, gesticula, fala), `reacao` (macro); `x`/`z` omitidos = `cena.palco` |
 | `face` | expressão, boca, olhos (ver `src/atuacao.js`) |
 | `sfx` | efeito(s) do corte, por exemplo `whoosh`, `passos`, `impacto`, `ambiente` |
-| `ease`, `shake` | `lin/in/out/inOut`; tranco que decai no corte |
+| `ease`, `shake` | `lin/in/out/inOut`; `shake` antigo `{amp,decaimento}` = tranco que decai no corte; novo `{frames:4..6, amp, roll, em}` = tremida curta (soco, impacto) |
+| `handheld`, `whip_pan` | `handheld` (`true` ou `{amp, fim}`) = tensão de câmera na mão, pode crescer no shot; `whip_pan` `{em, frames:6}` = giro rápido entre os dois alvos do `lookAt` (`start`→`end`), com borrão |
+| `tint`, `ambiente`, `vinheta` | por shot: `tint` `false\|"ambar"\|"fria"` (o `"auto"` já cobre); `ambiente` `{vapor,particulas,tunel}`; `vinheta` `0.35` só em close emocional |
+| `pose.impactos` | `[{t, amp:0.03–0.05, modo:"susto"\|"pouso"}]` squash & stretch em sustos e pousos |
 
 Estado atual: o renderizador (`src/camshots.js`, `src/atuacao.js`) **ainda não lê o `sfx`**: ele é metadado para o script de som (item 6). Escreva o campo mesmo assim e mantenha-o em sincronia com os cortes.
 
@@ -49,16 +56,18 @@ Estado atual: o renderizador (`src/camshots.js`, `src/atuacao.js`) **ainda não 
 - **PROIBIDO** câmera parada ou zoom tímido (~3%). Todo shot tem movimento 3D visível, escolhido entre: dolly baixo, contra-plongée diagonal, push-in firme, órbita de 20°–30°, ou macro fechado no rosto (overlay de rosto a 7 px/unid., alta resolução).
 - **Continuidade nos cortes:** a saída do shot A e a entrada do B seguem o mesmo eixo, direção e velocidade (A empurra para a direita, B entra vindo da direita; A faz push-in, B entra em push-in). Nunca parar o movimento antes do corte. O whoosh reforça.
 - Câmera sempre **dentro de `cena.limites`** (volume seguro do cenário); se precisar sair, mude de cenário em vez de atravessar parede.
-- Câmera que passa por poste, hidrante, móvel ou figurante nunca pode tampar rosto/chapéu do Polo.
+- Câmera que passa por poste, hidrante, móvel ou figurante nunca pode tampar rosto/chapéu do Polo. **Confira com `zona_livre.js`** (item 7.3).
+- Use `handheld` nos shots de tensão, `shake` de 4–6 quadros no impacto da narração e `whip_pan` para ligar dois alvos num mesmo shot; não empilhe os três no mesmo segundo.
 - Easing sempre (`inOut`, `out`); nada de interpolação linear em câmera.
 
 ## 5. Atuação do Polo 2D
 - **Nunca** deixar o Polo estático em "posição de sentido". Alterne poses: `andar`, `heroi` (gesticulando), inclinado (pitch do `heroi`), `reacao` (macro com gota de suor), boca animada falando.
-- **Desligar o piscar em reação de olhos arregalados** (`blink: 0` e `t` fora das janelas do piscar automático, como já faz `reacao`).
+- **Desligar o piscar em reação de olhos arregalados**: com `cinema.fluidez` o `reacao` (e o `calmo`) já saem sem piscar; nos demais, o piscar é irregular e assíncrono por personagem. Sustos e pousos ganham squash & stretch (`pose.impactos`).
 - Coerência emocional: olhos e sobrancelhas batem com a narração; final sempre calmo/reflexivo.
 
 ## 6. Legendas e áudio
 - **Legenda curta: 1 a 3 palavras por vez**, branca com contorno preto grosso, no **terço inferior** (acima da área de botões do TikTok), sempre como camada por cima (sem faixa reservada) e **nunca sobre o rosto**. Texto do **roteiro do usuário** com o tempo do áudio (reconhecimento automático erra palavras). Uma palavra de clímax por trecho pode ganhar destaque.
+- **HUD/overlay 2D (contador, selo, props de texto): entre com `entradaBack()`** de `motor3d/src/fluidez.js` (`easeOutBack`, passa ~10% do alvo e assenta; use o resultado em escala e `clamp01` em opacidade), nunca aparecer de supetão. Vinheta de close emocional: use a nativa (`shot.vinheta`), que fica **sob** legendas e contador.
 - **SFX em praticamente todo corte:** whoosh, passos, impacto, ambiente.
 - **Narração do usuário é a trilha mestre:** não mudar velocidade, tom nem pausas (limitador leve de pico a −1,5 dBFS é autorizado).
 - **Voz ~22 dB acima da música** (use `duck_music.py` com BASE ≈ −18,5; o padrão `−16,5` dá ~20 dB) e **loudness final −14 LUFS**, pico ≤ −1 dBFS.
@@ -67,7 +76,8 @@ Estado atual: o renderizador (`src/camshots.js`, `src/atuacao.js`) **ainda não 
 ## 7. Fluxo de entrega (economia de cota, com aprovação)
 1. Escrever o shots JSON e o roteiro; dizer o que aproxima/afasta o Polo de casa.
 2. Gerar **previews PNG 1080×1920** dos momentos-chave: **0:00 (gancho)**, **re-hook**, **clímax** e **frame final**. Ex.: `TESTE=<ep> W=1080 node motor3d/tools/render3d.js <saida> <quadros>`.
-3. Rodar `bash motor3d/tools/validar_cenas.sh` nos cenários usados (e `validar_amplo.sh` se a câmera mostra janelas/céu/fachadas) e `python3 motor3d/tools/guarda_verde.py` nos PNGs.
+3. Rodar `bash motor3d/tools/validar_cenas.sh` nos cenários usados (e `validar_amplo.sh` se a câmera mostra janelas/céu/fachadas) e `python3 motor3d/tools/guarda_verde.py` nos PNGs (ela **ajusta** pixels; a prova de zero verde é `varredura_verde.py`).
+   **E rodar a zona livre ANTES do render final:** `TESTE=<ep> node motor3d/tools/zona_livre.js 0.4`. `TAMPADO` (algo entre a câmera e o rosto/chapéu) ou `HUD` (objeto a < 1 m cobrindo contador/legenda) = corrigir o shot no JSON (código de saída 4). `ROSTO-HUD` é **só aviso informativo**: avalie contra o layout real do HUD do episódio, não trava o render.
 4. **Parar e pedir aprovação do usuário** nos previews. Só depois disparar o render final **em paralelo com 3 processos** (`render3d.js <saida> <faixa> <workerIdx> 3`).
 5. Encode, guarda no MP4 e checklist final: skill `/revisar-episodio`.
 6. Em mudança grande de direção, analisar, propor e perguntar antes (regra do usuário).
