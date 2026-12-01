@@ -108,13 +108,14 @@ export function construir({ scene, kit, L }) {
   // ------------------------------------------------------------------ lá fora: cidade (dia/entardecer) ou túnel iluminado (noite)
   if (L.noite) {
     const negro = T('#3a2e58', { map: concreto }), cabo = T('#5a4a72');
+    const tun = scene.userData.tunel = { luzes: [], nervuras: [], z0: -56, z1: 56 };   // Motor Cinema v2 (src/ambiente.js): lâmpadas, halos e nervuras do túnel, para "correr" nas janelas. Só guarda referências: a cena parada é idêntica.
     for (const s of [-1, 1]) { const xw = s * 3.1;
       B(g, xw, xw + s * 0.8, -1.2, 4.5, -60, 60, negro, { tile: 2.5, cast: false });
       for (const y of [0.85, 1.25, 1.65]) { const t = cil(g, 0.05, 0.05, 120, cabo, s * 3.04, y, 0, 8, { cast: false }); t.rotation.x = Math.PI / 2; }
       B(g, s * 3.04 - 0.01, s * 3.04 + 0.01, 1.4, 1.5, -60, 60, T('#c8b8d8'), { cast: false });                              // faixa clara pintada na parede (dá leitura de velocidade)
       for (let z = -56; z < 56; z += 1.5 + R() * 2.6) { const len = 1.4 + R() * 3.4, y = 1.88 + (R() - 0.5) * 0.12;          // lâmpadas viram riscos de velocidade (na faixa visível pela janela)
-        B(g, s * 3.0 - 0.025, s * 3.0 + 0.025, y, y + 0.09, z, z + len, Basic(L.lampada('#ffe4b0', '#ffe4b0'), { fog: false }), { cast: false, recv: false }); if (R() < 0.4) halo(g, s * 2.95, y, z + len / 2, 1.5, 0.5, '255,190,110'); }
-      for (let z = -56; z < 56; z += 7) B(g, xw - 0.0, xw + s * 0.06, 0.2, 3.6, z, z + 0.25, T('#4a3e68'), { cast: false });      // nervuras do túnel
+        const lamp = B(g, s * 3.0 - 0.025, s * 3.0 + 0.025, y, y + 0.09, z, z + len, Basic(L.lampada('#ffe4b0', '#ffe4b0'), { fog: false }), { cast: false, recv: false }); tun.luzes.push({ o: lamp, z0: lamp.position.z }); if (R() < 0.4) { const hl = halo(g, s * 2.95, y, z + len / 2, 1.5, 0.5, '255,190,110'); tun.luzes.push({ o: hl, z0: hl.position.z }); } }
+      for (let z = -56; z < 56; z += 7) { const nv = B(g, xw - 0.0, xw + s * 0.06, 0.2, 3.6, z, z + 0.25, T('#4a3e68'), { cast: false }); tun.nervuras.push({ o: nv, z0: nv.position.z }); }      // nervuras do túnel
       B(g, xw, xw + s * 0.02, 0.0, 0.07, -60, 60, Basic('#ff6a4a'), { cast: false, recv: false });                          // luz de sinalização rente ao piso
     }
     B(g, -3.2, 3.2, 3.9, 4.5, -60, 60, negro, { tile: 2.5, cast: false }); B(g, -3.2, 3.2, -1.2, -0.5, -60, 60, T('#1c162c'), { cast: false });

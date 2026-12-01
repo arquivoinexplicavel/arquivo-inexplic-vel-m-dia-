@@ -63,3 +63,32 @@ TESTE=rickclips node motor3d/tools/render3d.js motor3d/frames_rc 0-179 [workerId
 - Só o necessário para os 5 s: sem carros, sem pedestres, sem legendas/selo/placar/papel/granulação do motor SVG (ainda não portados).
 - O Polo de lado usa a vista `side` do `person()` (olhos e rosto do design atual); 3D só no cenário/câmera/luz.
 - O feixe de luz do poste é um cone aditivo discreto; não é volumétrico de verdade.
+
+## Motor Cinema v2 (opt-in; vale para o Ep. 5 em diante e para qualquer episódio novo)
+Upgrade cinematográfico do `motor3d/`. **Tudo é opt-in**: sem o bloco `cinema` no JSON do episódio (e sem os campos novos nos shots) o render é **idêntico quadro a quadro** ao anterior (provado no Ep. 1 da série Agenor: 8/8 quadros com o mesmo md5). Nada em `padrao/` foi alterado.
+```json
+"cinema": { "fluidez": true, "tinta": "auto", "ambiente": "auto" }
+```
+| Recurso | Onde | O que faz |
+|---|---|---|
+| **Fluidez 2D** (`cinema.fluidez`) | `src/fluidez.js`, `src/atuacao.js` | `easeInOutCubic` em gestos/braços/tronco e no início/fim de caminhada (`pose.ease:"inOut"` em `andar`/`correr`); `easeOutBack` no susto e na entrada de props (celular) e de HUD (`entradaBack()` exportada para o overlay 2D). **Idle orgânico**: respiração (`sin`, mesma frequência do `person()`), micro-balanço de cabeça enquanto fala (±1,6°), **piscar irregular e assíncrono por personagem** (semente = `CAST2[id].seed`; `reacao`/`calmo` ficam sem piscar). **Squash & stretch 3%–5%** (`pose.impactos:[{t,amp,modo:"susto"\|"pouso"}]`; `reacao` ganha um no instante 0). Celular `modo:"mao"` fica **preso à mão** (posição do braço desenhado + roll do antebraço; `preso:false` volta ao antigo). |
+| **`shake` novo** | `src/camshots.js` | `{frames:4..6, amp, roll, em}` = tremida curta, um deslocamento aleatório por quadro decaindo linear (aceita lista `[{...},{...}]`). O formato antigo `{amp, decaimento}` continua igual (é o do Ep. 1). |
+| **`handheld`** | idem | `true` ou `{amp:0.010, fim:0.025, roll:0.35}`: micro-flutuação de câmera na mão (ondas lentas, determinística); `fim > amp` faz a tensão crescer no shot. |
+| **`whip_pan`** | idem + `main.js` | `{em, frames:6, roll, fov, blur}`: giro rápido entre os **dois alvos do `lookAt`** (`start` → `end`) em `frames` quadros a partir de `em`; a posição segue `cameraStart→cameraEnd`. Borrão de movimento por **subquadros** (6 a 16 conforme a velocidade, só nos quadros do giro). |
+| **Tintagem** (`cinema.tinta:"auto"` ou `shot.tint`) | `src/cinema.js` | Multiplica a cor do cartão (map + emissivo): `ambar` (1,.90,.76) em interiores iluminados (força dia .45 / entardecer .6 / noite .7), `fria` (.84,.92,1) em exteriores noturnos (.8). **Exceção por cena**: `vagao` só tinge de **noite** e com `fria` (luz fluorescente + túnel). Por shot: `"tint": false \| "ambar" \| "fria" \| {tinta\|cor, forca}`. `main.js` roda `auditarVerde()` nos materiais tingidos (1× por combinação). |
+| **Movimento secundário** (`cinema.ambiente` ou `shot.ambiente`) | `src/ambiente.js` | `vapor` (fio subindo das xícaras do `cafe`; `fontes` custom em qualquer cena), `particulas` (poeira de luz aditiva, quente, cintilando), `tunel` (luzes, halos, nervuras e rastros do túnel do `vagao` correndo nas janelas, à noite; `forcar:true` para outros horários). `"auto"`: cafe = vapor + partículas, vagao = túnel. |
+| **Vinheta** | `src/cinema.js` | `shot.vinheta: 0.35` ou `{forca, raio, entra, sai}`: passada final em tela cheia, roxo-escuro (sem verde), com dither; entra **antes** do HUD 2D (legendas e contador ficam limpos). |
+| **Zona livre** | `src/zonalivre.js`, `tools/zona_livre.js` | `TESTE=<json> node motor3d/tools/zona_livre.js [passo=0.4]`: por raios, acusa `TAMPADO` (cenário/adereço entre a câmera e chapéu/rosto/queixo), `HUD` (objeto a < 1 m da câmera cobrindo > 30% da zona de contador ou de legenda) e `ROSTO-HUD` (aviso: rosto dentro de uma zona de HUD). Código de saída 4 se houver `TAMPADO`/`HUD`. Controle positivo: `shots/cinema_v2_zona_controle.json` **deve** reprovar. |
+
+Teste/exemplo de uso de tudo: `shots/cinema_v2_teste.json` (café de dia + vagão à noite com whip e shake). Provas (guardadas, 1080×1920): `previews_cinema_v2/`.
+```bash
+TESTE=cinema_v2_teste node motor3d/tools/render3d.js /tmp/cv2 36,90,105      # café/vapor, vagão/túnel, whip com borrão
+python3 motor3d/tools/guarda_verde.py /tmp/cv2 /tmp/cv2_guard && python3 motor3d/tools/varredura_verde.py /tmp/cv2_guard   # 0 px nos critérios A e B
+```
+**Cuidados**
+- `guarda_verde.py` **ajusta** pixels (não conta verde): em cenas claras mexe em 20%–30% do quadro (já era assim no Ep. 1; ex.: ponte 32%). A prova de zero verde é `varredura_verde.py`, e no MP4 decodificado.
+- A tintagem só *multiplica* a cor do cartão (G nunca passa a dominar), mas o realce quente quase branco continua sendo o risco do H.264 4:2:0: a varredura no MP4 segue obrigatória.
+- `whip_pan` com `blur` custa 6–16 renders por quadro do giro (~0,35 s cada em SwiftShader): só são ~6 quadros por whip.
+- Vapor/partículas/rastros só usam cores quentes (R ≥ G ≥ B) e entram na auditoria de verde.
+- O vapor do `cafe` assume as 3 mesas atuais (`FONTES` em `ambiente.js`); se mexer nas mesas, ajuste lá. `cenas/vagao.js` só passou a expor `scene.userData.tunel` (referências), a cena parada é a mesma.
+- Fora do escopo desta entrega (de propósito): `padrao/` (legado), HUD/legendas 2D do episódio (use `entradaBack()` lá), episódio novo.

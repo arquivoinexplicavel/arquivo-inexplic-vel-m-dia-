@@ -1,7 +1,12 @@
 // Atuação do Polo guiada por shot (JSON): pose.tipo = "andar" | "heroi" | "reacao".
 // Tudo é função pura do tempo local do shot (s, em segundos) — render determinístico.
 // Retorna o mesmo formato de poloEstado(): posição no mundo, vista (side/front), opções do person(), e extras 3D.
-const smooth = u => u * u * (3 - 2 * u);
+import { easeInOutCubic, aplicarFluidez, idleOrganico } from './fluidez.js';
+// Motor Cinema v2: com "cinema.fluidez" no JSON do episódio, smoothstep vira easeInOutCubic (gestos/braços/tronco/start-stop de caminhada) e
+// poseShot() passa por aplicarFluidez() (idle orgânico, squash & stretch, piscar assíncrono). Desligado = comportamento antigo, quadro a quadro igual.
+const smoothLeg = u => u * u * (3 - 2 * u);
+let smooth = smoothLeg, CINEMA = false;
+export function modoCinema(on) { CINEMA = !!on; smooth = on ? easeInOutCubic : smoothLeg; }
 const env = (t, a, b, r = 0.07) => clamp((t - a) / r) * clamp((b - t) / r);
 const osc = (hz, t, ph = 0) => Math.sin(2 * Math.PI * hz * t + ph);
 // Boca na narração: ctx.fala = [[t0,t1],...] (trechos em que a voz do usuário está falando, medidos do próprio áudio).
@@ -24,13 +29,18 @@ function gotaSuor(s, k) {
 }
 
 export function poseShot(shot, tGlobal, ctx) {
+  const st = poseBase(shot, tGlobal, ctx);
+  return CINEMA ? aplicarFluidez(st, shot, tGlobal, ctx, (globalThis.CAST2 && CAST2[shot.pose.id || 'polo'] && CAST2[shot.pose.id || 'polo'].seed) || 0) : st;
+}
+
+function poseBase(shot, tGlobal, ctx) {
   const s = tGlobal - shot.t0, dur = shot.t1 - shot.t0, u = clamp(s / dur);
   const P = shot.pose, F = shot.face || {};
   const st = { x: P.x ?? P.x0 ?? 0, z: P.z ?? -3.1, view: 'front', yaw: 0, hop: 0, roll: 0, sx: 1, sy: 1, lean: 0, d: null, extra: '', macro: !!P.macro };
 
   if (P.tipo === 'andar') {
     // anda em linha reta a velocidade constante; fase do passo presa à distância (pé não escorrega)
-    const x = lerp(P.x0, P.x1, u), dist = Math.abs(x - P.x0), passo = P.passo || 0.8;
+    const x = lerp(P.x0, P.x1, (CINEMA && P.ease === 'inOut') ? easeInOutCubic(u) : u), dist = Math.abs(x - P.x0), passo = P.passo || 0.8;   // cinema: pose.ease:"inOut" = arranca e freia (a fase do passo segue a distância: o pé não escorrega)
     const fase = (P.fase0 || 0) + 2 * Math.PI * dist / passo;
     st.x = x; st.view = 'side';
     st.d = { side: true, face: 1, walk: fase, t: tGlobal, expr: F.expr || 'neutral', mouth: 0, ly: F.olhar ? F.olhar[1] : -0.1, lx: F.olhar ? F.olhar[0] : 0,
@@ -159,6 +169,10 @@ export function poseShot(shot, tGlobal, ctx) {
 
 // Segundo card: o pai do Polo, SENTADO no sofá (vista de frente com `sit`). Calmo e cansado; no abraço levanta os braços e chora de leve.
 export function paiEstado(shot, tGlobal) {
+  const st = paiBase(shot, tGlobal);
+  return CINEMA ? idleOrganico(st, tGlobal, { seed: (globalThis.CAST2 && CAST2.pai && CAST2.pai.seed) || 0, amp: 0.8 }) : st;
+}
+function paiBase(shot, tGlobal) {
   const P = shot.pai, s = tGlobal - shot.t0;
   const ab = P.abracaEm === undefined ? 0 : smooth(clamp((s - P.abracaEm) / 0.5));
   const olha = P.olhar || [-0.7, 0.05];

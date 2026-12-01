@@ -5,10 +5,14 @@
 import * as THREE from 'three';
 import { criarKit } from '../cenas/kit.js';
 import { criarPropsSerie } from './props_serie.js';
+import { maoPos } from './personagens.js';
+import { entradaBack } from './fluidez.js';
 
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const smooth = u => u * u * (3 - 2 * u);
 const lerp = (a, b, k) => a + (b - a) * k;
+const _v = new THREE.Vector3();
+function naMao(card, xy, dz = 0.1) { card.group.updateMatrixWorld(true); return card.pivot.localToWorld(_v.set(xy[0], xy[1], dz)).clone(); }   // ponto da mão (coordenadas do cartão) → mundo
 
 // ------------------------------------------------------------------------------------------------ celular
 function criarCelular(kit) {
@@ -93,7 +97,14 @@ export function criarProps(cena) {
       const lado = c.lado ?? 1, pulso = 0.5 + 0.5 * Math.sin(t * 9);
       ph.userData.tela.material.color.set(c.cor || '#dbe6ff');
       ph.scale.setScalar(1.35);                                                              // celular de desenho animado: um pouco maior que o real para ler a 2,5 m
-      if (c.modo === 'mao') {
+      if (c.modo === 'mao' && ctx && ctx.cinema && ctx.polo && st.d && c.preso !== false) {
+        // Motor Cinema v2: PRESO À MÃO — a posição vem do braço desenhado (ombro → cotovelo → mão, igual ao person()), então o celular acompanha o gesto,
+        // gira junto com o antebraço (ângulo = armR + bendR) e entra com "pop" (easeOutBack). c.preso:false volta ao modo antigo.
+        const d = st.d, ang = ((lado > 0 ? d.armR : d.armL) ?? 8) + ((lado > 0 ? d.bendR : d.bendL) ?? 12), B = Math.max(0, Math.min(2.2, ang * Math.PI / 180 - 0.2)), mp = maoPos(d, lado, 1);
+        ph.position.copy(naMao(ctx.polo, [mp[0] + (c.dx ?? 0), mp[1] + (c.dy ?? 0.02)], c.dz ?? 0.1));
+        ph.rotation.set(-0.25, poloGroup.rotation.y, lado * (0.12 + 0.3 * B));
+        ph.scale.setScalar(1.35 * Math.max(0.001, entradaBack(s, c.t0 ?? 0, 0.25)));
+      } else if (c.modo === 'mao') {
         // na mão do Polo (acompanha o card): altura do peito, balançando com a passada
         const w = poloGroup.position, yaw = poloGroup.rotation.y;
         const dx = (c.dx ?? 0.24) * lado, dy = (c.dy ?? 0.66) + 0.015 * Math.sin(t * 13), dz = 0.1;
