@@ -43,7 +43,7 @@ def S(id, t0, t1, desc, c0, c1, la0, la1, pose, face=None, ease='out', exp=1.8, 
     s['ease'] = ease; s['easeExp'] = exp; s['shake'] = shake if isinstance(shake, (dict, list)) else {'amp': shake[0], 'decaimento': shake[1]}; s['sfx'] = list(sfx)
     s.update(extra); shots.append(s)
 
-MAO_CEL = {'celular': {'modo': 'mao', 'lado': 1, 't0': -0.3}}          # celular preso à mão direita, já assentado no frame 0
+MAO_CEL = {'celular': {'smartphone': True, 'modo': 'mao', 'lado': 1, 't0': -0.3, 'dx': -0.06, 'dy': -0.05}}          # celular preso à mão direita, já assentado no frame 0
 APT, RUA, MER, CAF = 'apartamento', 'rua', 'mercado', 'cafe'
 
 # ================================================================== 1. GANCHO — apartamento (noite) 0,0–5,0
@@ -56,7 +56,7 @@ S('s02_gancho_irmao', 2.5, 5.0, 'CONTRA-PLONGÉE diagonal: Polo recua com o celu
   cam([-0.95, 0.62, 1.75], fov=58, roll=3), cam([-0.15, 0.78, 1.25], fov=48, roll=-2), [0.2, 1.45, 0.2], [0.2, 1.5, 0.2],
   {'tipo': 'livre', 'x': 0.2, 'z': 0.2, 'd': {'armR': 118, 'bendR': 140, 'handR': 'fist', 'armL': 14, 'bendL': 20}, 'kf': {'armR': [[0, 96], [0.8, 124]]}, 'lean': 8, 'boca': 'voz', 'bocaMax': 0.3},
   {'expr': 'worried', 'olhar': [0.3, -0.2]}, ease='inOut', exp=1.7, shake=(0.05, 0.12), sfx=['whoosh', 'impacto_grave', 'ambiente_noite'],
-  props={'celular': {'modo': 'mao', 'lado': 1, 'preso': True}}, handheld={'amp': 0.006, 'fim': 0.016}, vinheta=0.3)
+  props={'celular': {'smartphone': True, 'modo': 'mao', 'lado': 1, 'preso': True, 't0': -0.3, 'dx': -0.06, 'dy': -0.05}}, handheld={'amp': 0.006, 'fim': 0.016}, vinheta=0.3)
 
 # ================================================================== 2. A REGRA — rua (dia) 5,0–14,8
 S('s03_regra_saida', 5.0, 7.4, 'A REGRA — PLONGÉE LEVE, plano médio: Polo sai de casa andando para a câmera sob sol quente; a sombra dele se projeta no asfalto; contador sobe de 3 para PALAVRAS: 100',
@@ -69,8 +69,8 @@ S('s04_regra_gastar', 7.4, 9.9, 'DOLLY BAIXO lateral: Polo gesticula ("se você 
   {'expr': 'smug', 'olhar': [-0.4, 0.05]}, ease='inOut', exp=1.8, sfx=['whoosh', 'ambiente_rua_dia', 'passos'], cena=RUA, hora='dia')
 S('s05_regra_trava', 9.9, 12.4, 'PUSH-IN firme: "sua boca simplesmente trava até a meia-noite" — Polo leva a mão à boca (travada), olhos arregalados',
   cam([1.9, 1.35, -0.1], fov=50, roll=-3), cam([1.25, 1.38, -1.15], fov=40, roll=2), [0.8, 1.45, -3.0], [0.8, 1.52, -3.0],
-  {'tipo': 'livre', 'x': 0.8, 'z': -3.0, 'd': {'armL': 12, 'bendL': 18, 'handR': 'open'}, 'kf': {'armR': [[0, 16], [0.7, 128]], 'bendR': [[0, 18], [0.7, 156]]}, 'lean': 4, 'boca': 'voz', 'bocaMax': 0.15},
-  {'expr': 'worried', 'olhar': [-0.4, -0.1]}, ease='in', exp=1.6, shake=(0.05, 0.12), sfx=['whoosh', 'lacre', 'ambiente_rua_dia'], cena=RUA, hora='dia')
+  {'tipo': 'livre', 'x': 0.8, 'z': -3.0, 'd': {'armL': 12, 'bendL': 18, 'handR': 'open'}, 'kf': {'armR': [[0, 16], [0.5, 90]], 'bendR': [[0, 18], [0.5, 112]]}, 'lean': 4, 'boca': 'voz', 'bocaMax': 0.15},
+  {'expr': 'worried', 'olhar': [-0.4, -0.1], 'maoBoca': True}, ease='in', exp=1.6, shake=(0.05, 0.12), sfx=['whoosh', 'lacre', 'ambiente_rua_dia'], cena=RUA, hora='dia')
 S('s06_regra_desperdicio', 12.4, 14.8, 'PULL-BACK subindo (guindaste): "e eu desperdicei o meu dia inteiro" — o Polo fica pequeno e cabisbaixo, a sombra comprida no asfalto',
   cam([-0.4, 1.0, -0.3], fov=48, roll=-3), cam([1.9, 3.1, 1.9], fov=62, roll=2), [0.8, 1.2, -3.0], [0.8, 0.9, -3.0],
   {'tipo': 'livre', 'x': 0.8, 'z': -3.0, 'd': {'armL': 10, 'bendL': 16, 'armR': 10, 'bendR': 16}, 'lean': 8, 'boca': 'voz', 'bocaMax': 0.2},
@@ -105,27 +105,27 @@ S('s12_celular_toca', 26.5, 28.5, 'O CELULAR TOCA — macro baixo na mesinha: o 
   cam([2.1, 1.05, 0.5], fov=48, roll=-3), cam([1.7, 0.95, 0.1], fov=44, roll=2), [-0.2, 0.95, -2.3], [-0.1, 1.05, -2.3],
   {'tipo': 'livre', 'x': -0.45, 'z': -2.0, 'd': {'armL': 10, 'bendL': 16, 'armR': 10, 'bendR': 16}, 'lean': 4}, {'expr': 'worried', 'olhar': [0.9, 0.0]},
   ease='in', exp=1.6, shake={'frames': 4, 'amp': 0.03, 'roll': 1.2, 'em': 0.22}, sfx=['celular_toca', 'celular_vibra', 'impacto', 'ambiente_noite'], cena=APT, hora='noite',
-  props={'celular': {'modo': 'mesa', 'x': 0.12, 'y': 0.575, 'z': -2.58, 'rot': 0.6}})
+  props={'celular': {'smartphone': True, 'modo': 'mesa', 'x': 0.12, 'y': 0.575, 'z': -2.58, 'rot': 0.6}})
 S('s13_atende', 28.5, 30.9, 'Polo ATENDE preocupado — plano médio na altura dos olhos, celular na orelha, sobrancelhas tortas; push-in',
   cam([1.1, 1.38, 2.0], fov=52, roll=-2), cam([0.55, 1.42, 1.4], fov=42, roll=2), [0.2, 1.45, 0.2], [0.2, 1.5, 0.2],
   {'tipo': 'livre', 'x': 0.2, 'z': 0.2, 'd': {'armR': 150, 'bendR': 150, 'handR': 'fist', 'armL': 14, 'bendL': 20}, 'lean': 5, 'boca': 'voz', 'bocaMax': 0.2},
   {'expr': 'worried', 'olhar': [0.2, -0.1]}, ease='inOut', exp=1.8, shake=(0.04, 0.12), sfx=['whoosh', 'celular_atende', 'ambiente_noite'], cena=APT, hora='noite',
-  props={'celular': {'modo': 'mao', 'lado': 1, 't0': 0.0, 'dx': 0.1, 'dy': 0.12}}, handheld={'amp': 0.005, 'fim': 0.012}, vinheta=0.25)
+  props={'celular': {'smartphone': True, 'modo': 'mao', 'lado': 1, 't0': 0.0, 'dx': 0.04, 'dy': 0.03}}, handheld={'amp': 0.005, 'fim': 0.012}, vinheta=0.25)
 S('s14_ninguem', 30.9, 33.4, 'CONTRA-PLONGÉE com órbita: "ninguém se importava com ele" — Polo cabisbaixo, a mão do celular treme; handheld crescendo',
   cam(orb=(34, 2.3, 0.72), fov=60, roll=3), cam(orb=(8, 1.7, 0.95), fov=50, roll=-2), [0.2, 1.4, 0.2], [0.2, 1.45, 0.2],
   {'tipo': 'livre', 'x': 0.2, 'z': 0.2, 'd': {'armR': 148, 'bendR': 150, 'handR': 'fist', 'armL': 10, 'bendL': 16}, 'osc': {'armR': [2, 4.0, 0]}, 'lean': 9, 'boca': 'voz', 'bocaMax': 0.15},
   {'expr': 'sad', 'olhar': [0.2, 0.5]}, ease='inOut', exp=1.8, shake=(0.04, 0.12), sfx=['whoosh', 'ambiente_noite', 'coracao'], cena=APT, hora='noite',
-  props={'celular': {'modo': 'mao', 'lado': 1, 't0': -0.3, 'dx': 0.1, 'dy': 0.12}}, handheld={'amp': 0.008, 'fim': 0.02}, vinheta=0.3)
+  props={'celular': {'smartphone': True, 'modo': 'mao', 'lado': 1, 't0': -0.3, 'dx': 0.04, 'dy': 0.03}}, handheld={'amp': 0.008, 'fim': 0.02}, vinheta=0.3)
 S('s15_explicar', 33.4, 35.6, 'TENTA EXPLICAR — push-in lateral: Polo abre a mão livre, gesticula procurando as palavras; contador pulsa em vermelho (3)',
   cam([-1.5, 1.35, 2.2], fov=54, roll=-2), cam([-0.4, 1.4, 1.45], fov=44, roll=2), [0.2, 1.45, 0.2], [0.2, 1.5, 0.2],
   {'tipo': 'livre', 'x': 0.2, 'z': 0.2, 'd': {'armR': 148, 'bendR': 150, 'handR': 'fist', 'handL': 'open', 'bendL': 70}, 'kf': {'armL': [[0, 30], [0.5, 80], [1.0, 50], [1.6, 86]]}, 'lean': 6, 'boca': 'voz', 'bocaMax': 0.35},
   {'expr': 'worried', 'olhar': [-0.3, 0.05]}, ease='inOut', exp=1.8, shake=(0.04, 0.12), sfx=['whoosh', 'ambiente_noite'], cena=APT, hora='noite',
-  props={'celular': {'modo': 'mao', 'lado': 1, 't0': -0.3, 'dx': 0.1, 'dy': 0.12}}, vinheta=0.3)
+  props={'celular': {'smartphone': True, 'modo': 'mao', 'lado': 1, 't0': -0.3, 'dx': 0.04, 'dy': 0.03}}, vinheta=0.3)
 S('s16_conselho', 35.6, 37.8, 'TENTA DAR UM CONSELHO — dedo em riste que murcha; câmera baixa fazendo push-in diagonal',
   cam([0.9, 0.7, 2.1], fov=58, roll=3), cam([0.5, 0.95, 1.4], fov=46, roll=-2), [0.2, 1.4, 0.2], [0.2, 1.45, 0.2],
   {'tipo': 'livre', 'x': 0.2, 'z': 0.2, 'd': {'armR': 148, 'bendR': 150, 'handR': 'fist', 'handL': 'point', 'bendL': 40}, 'kf': {'armL': [[0, 20], [0.5, 110], [1.1, 112], [1.7, 40]]}, 'lean': 4, 'boca': 'voz', 'bocaMax': 0.3},
   {'expr': 'worried', 'olhar': [0, 0.0]}, ease='inOut', exp=1.8, shake=(0.04, 0.12), sfx=['whoosh', 'ambiente_noite', 'batida'], cena=APT, hora='noite',
-  props={'celular': {'modo': 'mao', 'lado': 1, 't0': -0.3, 'dx': 0.1, 'dy': 0.12}}, vinheta=0.3)
+  props={'celular': {'smartphone': True, 'modo': 'mao', 'lado': 1, 't0': -0.3, 'dx': 0.04, 'dy': 0.03}}, vinheta=0.3)
 S('s17_trava', 37.8, 40.9, 'A TRAVA — MACRO no rosto, zoom LENTO e vinheta fechando: o contador pisca em vermelho (3); corte seco de som ~0,4 s (39,3–39,7) antes do "três"; boca tenta abrir e não sai',
   cam([0.45, 1.46, 2.0], fov=60, roll=0), cam([0.25, 1.44, 1.6], fov=51, roll=0),   # cartão plano: abrir o fov = afastar sem sair do cômodo
    [0.2, 1.48, 0.2], [0.2, 1.64, 0.2],

@@ -15,6 +15,15 @@ const voz = (ctx, t) => ctx && ctx.fala ? ctx.fala.reduce((m, [a, b]) => Math.ma
 const sil = (t) => Math.abs(Math.sin(t * 11.3 + 0.8 * Math.sin(t * 3.1))) * (0.55 + 0.45 * Math.pow(Math.sin(t * 2.7 + 1), 2));
 const boca = (ctx, t, modo, padrao) => { const v = voz(ctx, t); if (modo === 'fechada') return 0; return v === null ? padrao : clamp(v * (0.3 + 0.7 * sil(t))); };
 
+// luva preta com polegar por cima da BOCA (opt-in: face.maoBoca): entra pela direita em ~0,4 s e fica tapando a boca ("sua boca simplesmente trava").
+// O person() desenha a mão atrás da cabeça (a mão real fica ao lado da bochecha); esta sobreposição fecha o gesto. Coordenadas da cabeça: centro (0,-320), boca ≈ (0,-290).
+function maoBoca(s) {
+  const OL = '#0b080e', e = smooth(clamp(s / 0.4)), dx = 70 * (1 - e), a = clamp(s / 0.12), tr = 1.6 * Math.sin(s * 23) * Math.min(1, e);   // tremidinha de quem trava
+  return `<g transform="translate(${f2(30 + dx + tr)} -276) scale(0.7)" opacity="${f2(a)}"><ellipse cx="-40" cy="-4" rx="13" ry="19" transform="rotate(-18 -40 -4)" fill="#17121c" stroke="${OL}" stroke-width="6"/>`
+    + `<path d="M -50 6 C -56 -22 -30 -38 6 -36 C 40 -40 66 -26 62 4 C 60 30 30 40 0 38 C -28 38 -46 28 -50 6 Z" fill="#17121c" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/>`
+    + `<path d="M -26 -26 C -20 -12 -20 4 -26 14 M -4 -32 C 2 -16 2 8 -4 22 M 18 -32 C 24 -16 24 6 18 22" stroke="#3a3044" stroke-width="5" stroke-linecap="round" fill="none"/></g>`;
+}
+
 // gota de suor cartunesca (desenhada por cima do Polo, em coordenadas 2D da cabeça: centro (0,-320), r=84)
 function gotaSuor(s, k) {
   const OL = '#1e1820';
@@ -161,6 +170,7 @@ function poseBase(shot, tGlobal, ctx) {
     st.d = d; st.lean = (P.lean || 0) * smooth(clamp(s / (P.leanEm ?? 0.45))) * Math.PI / 180; st.sy = 1 + 0.006 * osc(0.45, s); st.roll = 0.4 * Math.PI / 180 * osc(0.6, s);
     if (P.ox !== undefined) { const e = clamp(s / dur); st.x = lerp(P.x ?? 0, P.ox, e); } if (P.oz !== undefined) { const e = clamp(s / dur); st.z = lerp(P.z ?? -3.1, P.oz, e); }
     if (F.suor) st.extra = gotaSuor(s, 1.15);
+    if (F.maoBoca) st.extra = (st.extra || '') + maoBoca(s);
     return st;
   }
   throw new Error('pose desconhecida: ' + P.tipo);

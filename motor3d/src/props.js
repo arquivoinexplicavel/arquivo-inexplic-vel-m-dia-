@@ -7,6 +7,7 @@ import { criarKit } from '../cenas/kit.js';
 import { criarPropsSerie } from './props_serie.js';
 import { maoPos } from './personagens.js';
 import { entradaBack } from './fluidez.js';
+import * as TX from './texturas.js';
 
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const smooth = u => u * u * (3 - 2 * u);
@@ -22,6 +23,34 @@ function criarCelular(kit) {
   const tela = new THREE.Mesh(new THREE.PlaneGeometry(0.067, 0.143), Basic('#dbe6ff', { fog: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 }));
   tela.position.z = 0.009; g.add(tela);
   g.userData.tela = tela;
+  return g;
+}
+
+// ------------------------------------------------------------------------------------------------ smartphone (opt-in: "celular": { "smartphone": true, ... })
+// Mesmo tamanho e mesmos modos do celular simples, mas com cara de aparelho: corpo escuro com aro, entalhe, tela azul-clara de CHAMADA RECEBIDA
+// (avatar, nome, botão vermelho de recusar e botão branco de atender: SEM verde, nem no ícone de atender) e um halo frio sutil.
+function criarSmartphone(kit) {
+  const { T, caixaR, halo } = kit, g = new THREE.Group();
+  caixaR(g, 0.077, 0.157, 0.005, 0.010, T('#4a4458'), 0, 0, -0.001, { cast: false });                 // aro
+  caixaR(g, 0.075, 0.155, 0.006, 0.008, T('#14111a'), 0, 0, 0, { cast: false });                       // corpo
+  const tex = TX.canvasTex(256, 544, (c, w, h) => {
+    const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#e6eeff'); gr.addColorStop(1, '#86aaf4'); c.fillStyle = gr; c.fillRect(0, 0, w, h);
+    c.fillStyle = '#14111a'; c.beginPath(); c.roundRect(w / 2 - 34, 10, 68, 16, 8); c.fill();             // entalhe da câmera
+    c.strokeStyle = 'rgba(255,255,255,0.75)'; c.lineWidth = 6; c.beginPath(); c.arc(w / 2, 188, 66, 0, 7); c.stroke();   // anel da chamada
+    c.fillStyle = '#f2c4a2'; c.beginPath(); c.arc(w / 2, 188, 52, 0, 7); c.fill();                       // avatar
+    c.fillStyle = '#6b4a3c'; c.beginPath(); c.arc(w / 2, 178, 34, Math.PI, 0); c.fill();
+    c.fillStyle = '#ff4a3c'; c.beginPath(); c.arc(w / 2 - 6, 224, 30, 0.1, Math.PI - 0.1); c.fill(); c.fillStyle = '#f2c4a2'; c.beginPath(); c.arc(w / 2, 214, 26, 0, 7); c.fill();   // ombros/rosto simples
+    c.fillStyle = '#1f2f6b'; c.font = '700 40px sans-serif'; c.textAlign = 'center'; c.fillText('IRMÃO', w / 2, 300);
+    c.fillStyle = '#3d57a8'; c.font = '600 26px sans-serif'; c.fillText('chamando…', w / 2, 340);
+    c.fillStyle = '#ff4a3c'; c.beginPath(); c.arc(w / 2 - 62, 470, 38, 0, 7); c.fill();                 // recusar (vermelho)
+    c.fillStyle = '#fff'; c.beginPath(); c.roundRect(w / 2 - 82, 462, 40, 14, 7); c.fill();
+    c.fillStyle = '#ffffff'; c.beginPath(); c.arc(w / 2 + 62, 470, 38, 0, 7); c.fill();                 // atender (branco com ícone azul; nunca verde)
+    c.fillStyle = '#3d57a8'; c.beginPath(); c.roundRect(w / 2 + 46, 452, 32, 36, 8); c.fill();
+  });
+  const tela = new THREE.Mesh(new THREE.PlaneGeometry(0.067, 0.143), new THREE.MeshBasicMaterial({ map: tex, fog: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 }));
+  tela.position.z = 0.009; g.add(tela);
+  halo(g, 0, 0, 0.02, 0.42, 0.20, '150,190,255');                                                      // brilho frio sutil ao redor da tela
+  g.userData.tela = tela; g.userData.smart = true;
   return g;
 }
 
@@ -53,6 +82,7 @@ export function criarProps(cena) {
 
   // ---- celular (um só objeto, vários modos)
   P.celular = add(criarCelular(kit));
+  P.celularSmart = add(criarSmartphone(kit));                // só aparece com "celular": { "smartphone": true }
   // ---- xícaras na mesa de centro do apartamento (cx=1.9, cz=-1.0; tampo a y=0.425; revista a y=0.452)
   if (cena.nome === 'apartamento') {
     P.xicaras = new THREE.Group();
@@ -93,9 +123,9 @@ export function criarProps(cena) {
 
     const c = cfg.celular;
     if (c) {
-      const ph = P.celular; ph.visible = true; ph.parent !== S && S.add(ph); ph.rotation.order = 'YXZ';
+      const ph = c.smartphone ? P.celularSmart : P.celular; ph.visible = true; ph.parent !== S && S.add(ph); ph.rotation.order = 'YXZ';
       const lado = c.lado ?? 1, pulso = 0.5 + 0.5 * Math.sin(t * 9);
-      ph.userData.tela.material.color.set(c.cor || '#dbe6ff');
+      ph.userData.tela.material.color.set(ph.userData.smart ? '#ffffff' : (c.cor || '#dbe6ff'));
       ph.scale.setScalar(1.35);                                                              // celular de desenho animado: um pouco maior que o real para ler a 2,5 m
       if (c.modo === 'mao' && ctx && ctx.cinema && ctx.polo && st.d && c.preso !== false) {
         // Motor Cinema v2: PRESO À MÃO — a posição vem do braço desenhado (ombro → cotovelo → mão, igual ao person()), então o celular acompanha o gesto,
