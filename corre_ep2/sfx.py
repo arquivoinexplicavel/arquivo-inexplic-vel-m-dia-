@@ -186,7 +186,7 @@ for i, s in enumerate(SH):
     if tem(s, 'risinho'): add(t0 + 0.35, chuckle(0.07), 'risinho do Seu Agenor', f"{id_}: sorriso de quem adora ver os outros por baixo")
     if tem(s, 'gargalhada'): add(t0 + 0.05, laugh(1.1, 0.08, 150), 'gargalhada do Seu Agenor', f"{id_}: ele ri do Polo")
     if tem(s, 'coracao'): ev.append((t0 + 0.2, heartbeat(0.22), 'coração', f"{id_}: o sangue ferve")); ev.append((t0 + 1.4, heartbeat(0.18), None, None))
-    if tem(s, 'impacto_grave'): ev.append((t0 + (0.4 if id_.startswith('s28') else 0.7), impact(0.34), 'impacto grave', f"{id_}: " + ('a música volta depois do silêncio seco' if id_.startswith('s28') else 'o carro preto')))
+    if tem(s, 'impacto_grave'): ev.append((t0 + (0.4 if id_.startswith('s28') else 0.7), impact(0.24), 'impacto grave', f"{id_}: " + ('a música volta depois do silêncio seco' if id_.startswith('s28') else 'o carro preto')))
     if tem(s, 'porta_abre'): add(t0 + 0.12, creak(0.55), 'porta de vidro', f"{id_}: abre"); add(t0 + 0.62, clunk(0.2), None)
     if tem(s, 'sino_porta'): add(t0 + 0.2, bell_door(0.09), 'sininho da porta', f"{id_}: Seu Agenor entra")
     if tem(s, 'passos_sapato'): steps(t0, t1, 1.8 * math.pi, 0.17, 'passos de sapato social', f"{id_}: Seu Agenor entra com ar superior")

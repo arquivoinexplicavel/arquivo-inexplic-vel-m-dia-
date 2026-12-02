@@ -64,7 +64,7 @@ BECO = 96.95; CARD = 101.60
 i0 = int(BECO * SR); i1 = int(CARD * SR); tt = np.arange(i1 - i0) / SR; ramp = (tt / (CARD - BECO)) ** 1.6
 drone = 0.5 * (np.sin(2 * np.pi * 55 * tt) + 0.5 * np.sin(2 * np.pi * 110.5 * tt) + 0.25 * np.sin(2 * np.pi * 82.4 * tt + 1)) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.7 * tt)) * ramp
 L[i0:i1] *= np.linspace(1, 0.25, i1 - i0); R[i0:i1] *= np.linspace(1, 0.25, i1 - i0)
-L[i0:i1] += drone * 0.6; R[i0:i1] += drone * 0.6
+L[i0:i1] += drone * 0.1; R[i0:i1] += drone * 0.1
 k = int(0.01 * SR); L[i1 - k:i1] *= np.linspace(1, 0, k); R[i1 - k:i1] *= np.linspace(1, 0, k); L[i1:] = 0; R[i1:] = 0
 # fade in first 0.3 s, out last 0.6 s
 fi = int(0.3 * SR); L[:fi] *= np.linspace(0, 1, fi); R[:fi] *= np.linspace(0, 1, fi)
