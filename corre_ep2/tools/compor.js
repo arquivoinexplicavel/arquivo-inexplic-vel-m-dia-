@@ -17,6 +17,9 @@ const servidor = () => new Promise(ok => {
   let frames = [];
   if (spec.includes('-')) { const [a, b] = spec.split('-').map(Number); for (let f = a; f <= b; f++) frames.push(f); } else frames = spec.split(',').map(Number);
   frames = frames.filter((f, i) => i % +wc === +wi);
+  const pronto = f => { const q = path.join(saida, `f${String(f).padStart(5, '0')}.png`); return fs.existsSync(q) && fs.statSync(q).size > 1000; };
+  frames = frames.filter(f => !pronto(f)); // retomável: pula quadros prontos
+  if (!frames.length) process.exit(0);
   const srv = await servidor(), port = srv.address().port;
   // as imagens de entrada podem estar fora da raiz (scratchpad): copiamos para uma pasta servida? Não: lemos o arquivo e passamos como data URL.
   const browser = await chromium.launch(); const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
