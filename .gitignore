@@ -83,3 +83,10 @@ ep5_agenor_ep1/audio/*.wav
 ep5_agenor_ep1/renders/
 ep5_agenor_ep1/work/*.log
 ep5_agenor_ep1/work/fix/
+corre_ep2/work/pv/
+corre_ep2/work/pv2/
+corre_ep2/work/frames*/
+corre_ep2/work/dec_*/
+corre_ep2/work/*.log
+corre_ep2/audio/*.wav
+corre_ep2/renders/

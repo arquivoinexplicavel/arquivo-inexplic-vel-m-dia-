@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { criarKit } from '../cenas/kit.js';
 import { criarPropsSerie } from './props_serie.js';
+import { criarPropsCorre } from './props_corre.js';
 import { maoPos } from './personagens.js';
 import { entradaBack } from './fluidez.js';
 
@@ -71,6 +72,7 @@ export function criarProps(cena) {
   if (cena.nome === 'rua') P.janelaVermelha = add(criarJanelaVermelha(kit));
 
   const serie = criarPropsSerie(cena, kit, S);   // série Seu Agenor: aviso, porta, geladeira, notas, copo, cadeado, mesa de venda (só aparecem se o shot pedir)
+  const corre = globalThis.__PROPS_CORRE ? criarPropsCorre(cena) : null;   // "O Corre do Polo" Ep. 2: só nasce com "propsCorre": true no JSON (outros episódios: nada muda)
   // atualiza o que o shot pede; `st` = estado do Polo (posição/vista) e `poloGroup` = card do Polo (o celular na mão acompanha o card)
   function atualizar(shot, t, st, poloGroup, ctx) {
     const cfg = shot.props || {}, s = t - shot.t0, dur = shot.t1 - shot.t0, u = clamp(s / dur);
@@ -135,6 +137,7 @@ export function criarProps(cena) {
       }
     }
     serie.atualizar(shot, t, st, poloGroup, ctx || {});
+    if (corre) corre.atualizar(shot, t, st, ctx || {});
   }
   return { P, atualizar };
 }

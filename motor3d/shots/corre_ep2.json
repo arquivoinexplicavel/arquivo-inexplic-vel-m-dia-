@@ -1,0 +1,5595 @@
+{
+ "nome": "O Corre do Polo — Ep. 2: A Humilhação no Café",
+ "premissa": "Polo quer voltar pra casa. Aqui \"casa\" é o barraco que ele está prestes a perder (3 dias, faltam R$ 535). AFASTA: a humilhação do Seu Agenor no café cheio (s01–s05, s20–s27) e a raiva que quase faz o Polo jogar a diária fora (s28–s32). APROXIMA: o bico de R$ 60 (s12–s16), o autocontrole de servir sem derrubar (s33–s39), não pegar a nota (s44–s45) e sair com R$ 125 (s46): faltam R$ 475 e 2 dias. GANCHO do Ep. 3: quem espera o Seu Agenor no carro preto (s49–s50).",
+ "cena": "cafe",
+ "timeOfDay": "dia",
+ "fps": 30,
+ "duracao": 101.88,
+ "unidades": "metros; 1 u = 1 m; Polo mede 1,75 m",
+ "cinema": {
+  "fluidez": true,
+  "tinta": "auto",
+  "ambiente": "auto",
+  "visual": "v3",
+  "articulacao": true
+ },
+ "propsCorre": true,
+ "audio": "corre_ep2/input/voiceover_original.wav (somente leitura) — 101,88 s, 24 kHz mono; 3057 quadros a 30 fps",
+ "fala": [
+  [
+   0.0,
+   3.92
+  ],
+  [
+   4.78,
+   8.9
+  ],
+  [
+   9.73,
+   14.33
+  ],
+  [
+   14.63,
+   16.98
+  ],
+  [
+   17.77,
+   19.28
+  ],
+  [
+   19.73,
+   21.36
+  ],
+  [
+   22.39,
+   25.95
+  ],
+  [
+   26.56,
+   27.91
+  ],
+  [
+   28.79,
+   31.27
+  ],
+  [
+   32.77,
+   33.72
+  ],
+  [
+   34.0,
+   34.82
+  ],
+  [
+   35.11,
+   36.09
+  ],
+  [
+   36.73,
+   38.54
+  ],
+  [
+   39.48,
+   40.65
+  ],
+  [
+   40.96,
+   44.58
+  ],
+  [
+   45.19,
+   47.04
+  ],
+  [
+   47.58,
+   49.61
+  ],
+  [
+   50.08,
+   53.61
+  ],
+  [
+   54.85,
+   56.18
+  ],
+  [
+   57.09,
+   57.98
+  ],
+  [
+   58.27,
+   61.25
+  ],
+  [
+   61.57,
+   61.61
+  ],
+  [
+   62.2,
+   67.06
+  ],
+  [
+   68.05,
+   68.68
+  ],
+  [
+   69.71,
+   72.57
+  ],
+  [
+   73.2,
+   74.93
+  ],
+  [
+   75.77,
+   77.39
+  ],
+  [
+   78.14,
+   80.27
+  ],
+  [
+   81.56,
+   81.91
+  ],
+  [
+   82.69,
+   85.88
+  ],
+  [
+   86.37,
+   87.24
+  ],
+  [
+   88.25,
+   89.02
+  ],
+  [
+   89.66,
+   94.09
+  ],
+  [
+   94.43,
+   96.05
+  ],
+  [
+   97.13,
+   98.78
+  ],
+  [
+   99.12,
+   101.59
+  ]
+ ],
+ "shots": [
+  {
+   "id": "s01_close_polo",
+   "t0": 0.0,
+   "t1": 1.1,
+   "descricao": "GANCHO 0:00 — MACRO no rosto do Polo, sobrancelhas franzidas e dentes cerrados (angry do Rig 2), bandeja fora de quadro; PUSH-IN agressivo + câmera na mão",
+   "plano": "close",
+   "hud": false,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 46,
+    "roll": -5,
+    "pos": [
+     1.75,
+     1.4,
+     2.85
+    ]
+   },
+   "cameraEnd": {
+    "fov": 38,
+    "roll": 3,
+    "pos": [
+     1.45,
+     1.44,
+     2.45
+    ]
+   },
+   "lookAt": {
+    "start": [
+     1.0,
+     1.24,
+     1.42
+    ],
+    "end": [
+     1.0,
+     1.27,
+     1.42
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 1.0,
+    "z": 1.42,
+    "d": {
+     "gestoR": "bandeja",
+     "gestoK": 1,
+     "armL": 10,
+     "bendL": 16
+    },
+    "lean": 3,
+    "macro": true
+   },
+   "face": {
+    "expr": "angry",
+    "olhar": [
+     -0.5,
+     0.0
+    ]
+   },
+   "ease": "in",
+   "easeExp": 1.6,
+   "sfx": [
+    "impacto",
+    "ambiente_cafe"
+   ],
+   "handheld": {
+    "amp": 0.012,
+    "fim": 0.02
+   },
+   "shake": {
+    "frames": 5,
+    "amp": 0.02,
+    "em": 0.0
+   },
+   "props": {
+    "corre": {
+     "mesa": true,
+     "bandeja": {
+      "treme": 0.6
+     }
+    }
+   },
+   "agenor": {
+    "x": 0.3,
+    "z": 0.3,
+    "d": {
+     "sit": 1,
+     "sitH": 140,
+     "armL": 14,
+     "bendL": 40,
+     "armR": 22,
+     "bendR": 60,
+     "handR": "open"
+    },
+    "expr": "smug"
+   },
+   "figurantes": [
+    {
+     "cast": "gelo0",
+     "x": -1.87,
+     "z": 0.77,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.4,
+      "expr": "neutral",
+      "armL": 30,
+      "bendL": 90,
+      "armR": 20,
+      "bendR": 60
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo3",
+     "x": 1.56,
+     "z": -0.16,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.3,
+      "expr": "neutral",
+      "armL": 20,
+      "bendL": 60,
+      "armR": 34,
+      "bendR": 100
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo4",
+     "x": 2.38,
+     "z": 1.28,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.5,
+      "expr": "neutral",
+      "armL": 22,
+      "bendL": 70,
+      "armR": 22,
+      "bendR": 70
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo6",
+     "x": -3.26,
+     "z": 0.9,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.5,
+      "expr": "neutral",
+      "armL": 26,
+      "bendL": 80,
+      "armR": 18,
+      "bendR": 50
+     },
+     "tremor": 0.0
+    }
+   ]
+  },
+  {
+   "id": "s02_cafe_cheio",
+   "t0": 1.1,
+   "t1": 3.95,
+   "descricao": "PLONGÉE ALTA descendo (crane) na diagonal: café cheio, Seu Agenor sentado na mesa do meio, Polo de pé com a bandeja. PLACAR entra (easeOutBack) em \"65\" e pulsa em \"três dias\"",
+   "plano": "aberto",
+   "hud": true,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 60,
+    "roll": -3,
+    "pos": [
+     -2.9,
+     2.85,
+     3.1
+    ]
+   },
+   "cameraEnd": {
+    "fov": 54,
+    "roll": 2,
+    "pos": [
+     -1.6,
+     2.05,
+     2.75
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.5,
+     0.7,
+     0.9
+    ],
+    "end": [
+     0.6,
+     0.9,
+     0.95
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 1.0,
+    "z": 1.42,
+    "d": {
+     "gestoR": "bandeja",
+     "gestoK": 1,
+     "armL": 10,
+     "bendL": 16
+    },
+    "lean": 3
+   },
+   "face": {
+    "expr": "worried",
+    "olhar": [
+     -0.4,
+     0.1
+    ]
+   },
+   "ease": "inOut",
+   "easeExp": 1.8,
+   "sfx": [
+    "whoosh",
+    "ambiente_cafe",
+    "xicaras"
+   ],
+   "props": {
+    "corre": {
+     "mesa": true,
+     "bandeja": {}
+    }
+   },
+   "agenor": {
+    "x": 0.3,
+    "z": 0.3,
+    "d": {
+     "sit": 1,
+     "sitH": 140,
+     "armL": 14,
+     "bendL": 40,
+     "armR": 22,
+     "bendR": 60,
+     "handR": "open"
+    },
+    "expr": "smug"
+   },
+   "figurantes": [
+    {
+     "cast": "gelo0",
+     "x": -1.87,
+     "z": 0.77,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.4,
+      "expr": "neutral",
+      "armL": 30,
+      "bendL": 90,
+      "armR": 20,
+      "bendR": 60
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo3",
+     "x": 1.56,
+     "z": -0.16,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.3,
+      "expr": "neutral",
+      "armL": 20,
+      "bendL": 60,
+      "armR": 34,
+      "bendR": 100
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo4",
+     "x": 2.38,
+     "z": 1.28,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.5,
+      "expr": "neutral",
+      "armL": 22,
+      "bendL": 70,
+      "armR": 22,
+      "bendR": 70
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo6",
+     "x": -3.26,
+     "z": 0.9,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.5,
+      "expr": "neutral",
+      "armL": 26,
+      "bendL": 80,
+      "armR": 18,
+      "bendR": 50
+     },
+     "tremor": 0.0
+    }
+   ]
+  },
+  {
+   "id": "s03_agenor_contra",
+   "t0": 3.95,
+   "t1": 5.75,
+   "descricao": "CONTRA-PLONGÉE no Seu Agenor sentado, sorrisinho de canto (smug): câmera na altura do tampo subindo, push-in — \"E o Seu Agenor...\"",
+   "plano": "close",
+   "hud": false,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 52,
+    "roll": 4,
+    "pos": [
+     1.25,
+     0.5,
+     0.7
+    ]
+   },
+   "cameraEnd": {
+    "fov": 44,
+    "roll": -2,
+    "pos": [
+     1.0,
+     0.68,
+     0.55
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.3,
+     1.05,
+     0.3
+    ],
+    "end": [
+     0.3,
+     1.12,
+     0.3
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 1.0,
+    "z": 1.42,
+    "d": {
+     "gestoR": "bandeja",
+     "gestoK": 1,
+     "armL": 10,
+     "bendL": 16
+    },
+    "lean": 3
+   },
+   "face": {
+    "expr": "worried"
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "sfx": [
+    "whoosh",
+    "grave"
+   ],
+   "props": {
+    "corre": {
+     "mesa": true,
+     "bandeja": {}
+    }
+   },
+   "agenor": {
+    "x": 0.3,
+    "z": 0.3,
+    "d": {
+     "sit": 1,
+     "sitH": 140,
+     "armL": 14,
+     "bendL": 40,
+     "armR": 22,
+     "bendR": 60,
+     "handR": "open"
+    },
+    "expr": "smug",
+    "olhar": [
+     0.5,
+     0.0
+    ]
+   },
+   "figurantes": [
+    {
+     "cast": "gelo0",
+     "x": -1.87,
+     "z": 0.77,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.4,
+      "expr": "neutral",
+      "armL": 30,
+      "bendL": 90,
+      "armR": 20,
+      "bendR": 60
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo3",
+     "x": 1.56,
+     "z": -0.16,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.3,
+      "expr": "neutral",
+      "armL": 20,
+      "bendL": 60,
+      "armR": 34,
+      "bendR": 100
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo4",
+     "x": 2.38,
+     "z": 1.28,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.5,
+      "expr": "neutral",
+      "armL": 22,
+      "bendL": 70,
+      "armR": 22,
+      "bendR": 70
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo6",
+     "x": -3.26,
+     "z": 0.9,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.5,
+      "expr": "neutral",
+      "armL": 26,
+      "bendL": 80,
+      "armR": 18,
+      "bendR": 50
+     },
+     "tremor": 0.0
+    }
+   ]
+  },
+  {
+   "id": "s04_whip_clientes",
+   "t0": 5.75,
+   "t1": 7.25,
+   "descricao": "WHIP-PAN dos clientes para o Polo: \"o café mais cheio da rua\" — as mesas cheias passam num borrão e param no Polo de bandeja",
+   "plano": "aberto",
+   "hud": true,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 58,
+    "roll": -2,
+    "pos": [
+     -0.4,
+     1.35,
+     2.9
+    ]
+   },
+   "cameraEnd": {
+    "fov": 56,
+    "roll": 2,
+    "pos": [
+     -0.1,
+     1.3,
+     2.7
+    ]
+   },
+   "lookAt": {
+    "start": [
+     -2.4,
+     1.0,
+     0.8
+    ],
+    "end": [
+     1.0,
+     1.2,
+     1.42
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 1.0,
+    "z": 1.42,
+    "d": {
+     "gestoR": "bandeja",
+     "gestoK": 1,
+     "armL": 10,
+     "bendL": 16
+    },
+    "lean": 3
+   },
+   "face": {
+    "expr": "worried",
+    "olhar": [
+     -0.3,
+     0.1
+    ]
+   },
+   "ease": "inOut",
+   "easeExp": 1.8,
+   "sfx": [
+    "whip",
+    "ambiente_cafe"
+   ],
+   "whip_pan": {
+    "em": 0.55,
+    "frames": 7,
+    "blur": true
+   },
+   "props": {
+    "corre": {
+     "mesa": true,
+     "bandeja": {}
+    }
+   },
+   "agenor": {
+    "x": 0.3,
+    "z": 0.3,
+    "d": {
+     "sit": 1,
+     "sitH": 140,
+     "armL": 14,
+     "bendL": 40,
+     "armR": 22,
+     "bendR": 60,
+     "handR": "open"
+    },
+    "expr": "smug"
+   },
+   "figurantes": [
+    {
+     "cast": "gelo0",
+     "x": -1.87,
+     "z": 0.77,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.4,
+      "expr": "neutral",
+      "armL": 30,
+      "bendL": 90,
+      "armR": 20,
+      "bendR": 60
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo3",
+     "x": 1.56,
+     "z": -0.16,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.3,
+      "expr": "neutral",
+      "armL": 20,
+      "bendL": 60,
+      "armR": 34,
+      "bendR": 100
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo4",
+     "x": 2.38,
+     "z": 1.28,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.5,
+      "expr": "neutral",
+      "armL": 22,
+      "bendL": 70,
+      "armR": 22,
+      "bendR": 70
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo6",
+     "x": -3.26,
+     "z": 0.9,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.5,
+      "expr": "neutral",
+      "armL": 26,
+      "bendL": 80,
+      "armR": 18,
+      "bendR": 50
+     },
+     "tremor": 0.0
+    }
+   ]
+  },
+  {
+   "id": "s05_ots_agenor",
+   "t0": 7.25,
+   "t1": 8.95,
+   "descricao": "OVER-THE-SHOULDER por cima do ombro do Seu Agenor (de costas, sentado, desfocado no 1º plano): o Polo de frente, encurralado — \"pra me humilhar na frente de todo mundo\"",
+   "plano": "medio",
+   "hud": true,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 50,
+    "roll": -3,
+    "pos": [
+     -0.1,
+     1.5,
+     -1.3
+    ]
+   },
+   "cameraEnd": {
+    "fov": 44,
+    "roll": 2,
+    "pos": [
+     0.05,
+     1.47,
+     -1.0
+    ]
+   },
+   "lookAt": {
+    "start": [
+     1.0,
+     1.3,
+     1.42
+    ],
+    "end": [
+     1.0,
+     1.35,
+     1.42
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 1.0,
+    "z": 1.42,
+    "d": {
+     "gestoR": "bandeja",
+     "gestoK": 1,
+     "armL": 10,
+     "bendL": 16
+    },
+    "lean": 3
+   },
+   "face": {
+    "expr": "worried",
+    "olhar": [
+     -0.4,
+     0.05
+    ]
+   },
+   "ease": "inOut",
+   "easeExp": 1.8,
+   "sfx": [
+    "whoosh",
+    "batida"
+   ],
+   "props": {
+    "corre": {
+     "mesa": true,
+     "bandeja": {}
+    }
+   },
+   "agenor": {
+    "x": 0.3,
+    "z": 0.3,
+    "d": {
+     "sit": 1,
+     "sitH": 140,
+     "armL": 14,
+     "bendL": 40,
+     "armR": 22,
+     "bendR": 60,
+     "handR": "open"
+    },
+    "costas": true
+   },
+   "figurantes": [
+    {
+     "cast": "gelo0",
+     "x": -1.87,
+     "z": 0.77,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.4,
+      "expr": "neutral",
+      "armL": 30,
+      "bendL": 90,
+      "armR": 20,
+      "bendR": 60
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo3",
+     "x": 1.56,
+     "z": -0.16,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.3,
+      "expr": "neutral",
+      "armL": 20,
+      "bendL": 60,
+      "armR": 34,
+      "bendR": 100
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo4",
+     "x": 2.38,
+     "z": 1.28,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.5,
+      "expr": "neutral",
+      "armL": 22,
+      "bendL": 70,
+      "armR": 22,
+      "bendR": 70
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo6",
+     "x": -3.26,
+     "z": 0.9,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.5,
+      "expr": "neutral",
+      "armL": 26,
+      "bendL": 80,
+      "armR": 18,
+      "bendR": 50
+     },
+     "tremor": 0.0
+    }
+   ]
+  },
+  {
+   "id": "s06_rua_madrugada",
+   "t0": 8.95,
+   "t1": 11.55,
+   "descricao": "FLASHBACK (rua, entardecer) — DOLLY BAIXO lateral acompanhando o Polo cansado, copinho de café na mão: \"No dia anterior, eu tinha virado a madrugada\"",
+   "plano": "medio",
+   "hud": false,
+   "cena": "rua",
+   "timeOfDay": "entardecer",
+   "cameraStart": {
+    "fov": 56,
+    "roll": -2,
+    "pos": [
+     -2.4,
+     0.45,
+     0.9
+    ]
+   },
+   "cameraEnd": {
+    "fov": 56,
+    "roll": 2,
+    "pos": [
+     0.3,
+     0.55,
+     0.9
+    ]
+   },
+   "lookAt": {
+    "start": [
+     -1.6,
+     0.9,
+     -2.2
+    ],
+    "end": [
+     1.0,
+     0.95,
+     -2.2
+    ]
+   },
+   "pose": {
+    "tipo": "correr",
+    "corre": false,
+    "vista": "lado",
+    "x0": -1.8,
+    "x1": 1.1,
+    "z0": -2.2,
+    "z1": -2.2,
+    "passo": 1.2,
+    "inclina": 6
+   },
+   "face": {
+    "expr": "neutral"
+   },
+   "ease": "lin",
+   "easeExp": 1.0,
+   "sfx": [
+    "whoosh",
+    "passos",
+    "vento"
+   ]
+  },
+  {
+   "id": "s07_copo_macro",
+   "t0": 11.55,
+   "t1": 13.95,
+   "descricao": "INSERT — MACRO no copinho de café fumegando na mão do Polo (vendendo café no metrô); push-in até o vapor",
+   "plano": "insert",
+   "hud": false,
+   "cena": "rua",
+   "timeOfDay": "entardecer",
+   "cameraStart": {
+    "fov": 44,
+    "roll": 4,
+    "pos": [
+     1.6,
+     1.1,
+     -0.85
+    ]
+   },
+   "cameraEnd": {
+    "fov": 36,
+    "roll": -2,
+    "pos": [
+     1.35,
+     1.02,
+     -1.3
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.85,
+     0.92,
+     -2.1
+    ],
+    "end": [
+     0.85,
+     0.95,
+     -2.1
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 0.4,
+    "z": -2.2,
+    "d": {
+     "armL": 10,
+     "bendL": 16,
+     "armR": 60,
+     "bendR": 70,
+     "handR": "fist"
+    },
+    "lean": 4
+   },
+   "face": {
+    "expr": "neutral"
+   },
+   "ease": "in",
+   "easeExp": 1.5,
+   "sfx": [
+    "whoosh",
+    "vapor"
+   ],
+   "props": {
+    "copo": {
+     "lado": 1,
+     "esc": 1.6
+    }
+   }
+  },
+  {
+   "id": "s08_plongee_faltam",
+   "t0": 13.95,
+   "t1": 15.45,
+   "descricao": "PLONGÉE ALTA (guindaste subindo): o Polo para no meio da calçada, pequeno — \"Mas ainda faltavam...\"",
+   "plano": "aberto",
+   "hud": false,
+   "cena": "rua",
+   "timeOfDay": "entardecer",
+   "cameraStart": {
+    "fov": 56,
+    "roll": 3,
+    "pos": [
+     0.9,
+     2.2,
+     -0.6
+    ]
+   },
+   "cameraEnd": {
+    "fov": 60,
+    "roll": -2,
+    "pos": [
+     1.4,
+     3.3,
+     0.1
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.4,
+     0.8,
+     -2.2
+    ],
+    "end": [
+     0.4,
+     0.6,
+     -2.2
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 0.4,
+    "z": -2.2,
+    "d": {
+     "armL": 12,
+     "bendL": 18,
+     "armR": 12,
+     "bendR": 18
+    },
+    "lean": 6
+   },
+   "face": {
+    "expr": "worried",
+    "olhar": [
+     0,
+     0.5
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "sfx": [
+    "whoosh",
+    "grave"
+   ]
+  },
+  {
+   "id": "s09_notas17",
+   "t0": 15.45,
+   "t1": 17.45,
+   "descricao": "INSERT — MACRO nas notas de R$ 17 (10 + 5 + 2) na mão do Polo: \"R$ 535 pro aluguel\" — push-in com roll",
+   "plano": "insert",
+   "hud": false,
+   "cena": "rua",
+   "timeOfDay": "entardecer",
+   "cameraStart": {
+    "fov": 44,
+    "roll": -4,
+    "pos": [
+     1.35,
+     1.12,
+     -1.0
+    ]
+   },
+   "cameraEnd": {
+    "fov": 36,
+    "roll": 3,
+    "pos": [
+     1.15,
+     1.05,
+     -1.4
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.78,
+     0.98,
+     -2.1
+    ],
+    "end": [
+     0.78,
+     0.98,
+     -2.1
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 0.4,
+    "z": -2.2,
+    "d": {
+     "armL": 10,
+     "bendL": 16,
+     "armR": 66,
+     "bendR": 100,
+     "handR": "fist"
+    },
+    "lean": 6
+   },
+   "face": {
+    "expr": "sad",
+    "olhar": [
+     0.2,
+     0.7
+    ]
+   },
+   "ease": "in",
+   "easeExp": 1.5,
+   "sfx": [
+    "whoosh",
+    "papel"
+   ],
+   "props": {
+    "notas": {
+     "total": 17,
+     "lado": 1,
+     "esc": 1.05,
+     "dy": 0.03,
+     "abre": 0.4,
+     "leque": 0.36
+    }
+   }
+  },
+  {
+   "id": "s10_rua_corre",
+   "t0": 17.45,
+   "t1": 19.65,
+   "descricao": "RE-HOOK DE LUZ (dia) — DOLLY BAIXO RECUANDO: o Polo vem correndo para a câmera, 5 da manhã (\"Então, acordei às 5 da manhã\")",
+   "plano": "medio",
+   "hud": true,
+   "cena": "rua",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 60,
+    "roll": -3,
+    "pos": [
+     0.3,
+     0.35,
+     1.2
+    ]
+   },
+   "cameraEnd": {
+    "fov": 56,
+    "roll": 2,
+    "pos": [
+     0.35,
+     0.5,
+     2.6
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.3,
+     0.9,
+     -2.0
+    ],
+    "end": [
+     0.3,
+     1.0,
+     0.4
+    ]
+   },
+   "pose": {
+    "tipo": "correr",
+    "corre": true,
+    "vista": "frente",
+    "x0": 0.3,
+    "x1": 0.3,
+    "z0": -5.0,
+    "z1": -0.4,
+    "passo": 2.2,
+    "ease": "out"
+   },
+   "face": {
+    "expr": "worried"
+   },
+   "ease": "out",
+   "easeExp": 1.5,
+   "sfx": [
+    "whoosh",
+    "passos_corrida",
+    "cidade_manha"
+   ]
+  },
+  {
+   "id": "s11_rua_orbita",
+   "t0": 19.65,
+   "t1": 22.1,
+   "descricao": "ÓRBITA de 30° em volta do Polo andando decidido de lado — \"aceitei qualquer bico que apareceu\"",
+   "plano": "medio",
+   "hud": true,
+   "cena": "rua",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 54,
+    "roll": -2,
+    "orbita": {
+     "az": 40,
+     "dist": 3.0,
+     "y": 1.0
+    }
+   },
+   "cameraEnd": {
+    "fov": 50,
+    "roll": 2,
+    "orbita": {
+     "az": 70,
+     "dist": 2.6,
+     "y": 1.15
+    }
+   },
+   "lookAt": {
+    "start": [
+     0,
+     1.0,
+     0
+    ],
+    "end": [
+     0,
+     1.05,
+     0
+    ],
+    "segue": "polo"
+   },
+   "pose": {
+    "tipo": "andar",
+    "x0": -0.9,
+    "x1": 0.8,
+    "z": -2.2,
+    "passo": 0.8,
+    "ease": "inOut"
+   },
+   "face": {
+    "expr": "neutral"
+   },
+   "ease": "inOut",
+   "easeExp": 1.8,
+   "sfx": [
+    "whoosh",
+    "passos"
+   ]
+  },
+  {
+   "id": "s12_xicaras_balcao",
+   "t0": 22.1,
+   "t1": 24.4,
+   "descricao": "INSERT — MACRO PLONGÉE nas xícaras fumegando no balcão de mármore (\"lavando xícara\"); push-in descendo",
+   "plano": "insert",
+   "hud": false,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 44,
+    "roll": -3,
+    "pos": [
+     1.25,
+     1.8,
+     -1.25
+    ]
+   },
+   "cameraEnd": {
+    "fov": 38,
+    "roll": 2,
+    "pos": [
+     1.5,
+     1.5,
+     -1.6
+    ]
+   },
+   "lookAt": {
+    "start": [
+     1.75,
+     1.04,
+     -2.6
+    ],
+    "end": [
+     1.72,
+     1.05,
+     -2.62
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 1.5,
+    "z": -1.7,
+    "vista": "costas"
+   },
+   "face": {
+    "expr": "neutral"
+   },
+   "ease": "in",
+   "easeExp": 1.5,
+   "sfx": [
+    "whoosh",
+    "xicaras",
+    "agua"
+   ],
+   "semPolo": true,
+   "props": {
+    "corre": {
+     "xicaras": [
+      [
+       1.55,
+       1.03,
+       -2.55
+      ],
+      [
+       1.78,
+       1.03,
+       -2.7
+      ],
+      [
+       1.98,
+       1.03,
+       -2.5
+      ],
+      [
+       2.2,
+       1.03,
+       -2.66
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "s13_servindo",
+   "t0": 24.4,
+   "t1": 26.35,
+   "descricao": "DOLLY LATERAL BAIXO: o Polo de avental de serviço levando a bandeja até a mesa do cliente (\"servindo mesa no café da esquina\")",
+   "plano": "medio",
+   "hud": true,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 56,
+    "roll": -2,
+    "pos": [
+     0.6,
+     0.75,
+     1.9
+    ]
+   },
+   "cameraEnd": {
+    "fov": 54,
+    "roll": 2,
+    "pos": [
+     1.6,
+     0.85,
+     2.0
+    ]
+   },
+   "lookAt": {
+    "start": [
+     2.0,
+     1.0,
+     0.3
+    ],
+    "end": [
+     2.4,
+     1.05,
+     0.3
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 2.35,
+    "z": 0.45,
+    "d": {
+     "gestoR": "bandeja",
+     "gestoK": 1,
+     "armL": 10,
+     "bendL": 16
+    },
+    "lean": 6
+   },
+   "face": {
+    "expr": "neutral",
+    "olhar": [
+     -0.4,
+     0.2
+    ]
+   },
+   "ease": "inOut",
+   "easeExp": 1.8,
+   "sfx": [
+    "whoosh",
+    "xicaras",
+    "ambiente_cafe"
+   ],
+   "props": {
+    "corre": {
+     "bandeja": {}
+    }
+   },
+   "figurantes": [
+    {
+     "cast": "gelo0",
+     "x": -1.87,
+     "z": 0.77,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.4,
+      "expr": "neutral",
+      "armL": 30,
+      "bendL": 90,
+      "armR": 20,
+      "bendR": 60
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo3",
+     "x": 1.56,
+     "z": -0.16,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.3,
+      "expr": "neutral",
+      "armL": 20,
+      "bendL": 60,
+      "armR": 34,
+      "bendR": 100
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo4",
+     "x": 2.38,
+     "z": 1.28,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.5,
+      "expr": "neutral",
+      "armL": 22,
+      "bendL": 70,
+      "armR": 22,
+      "bendR": 70
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo6",
+     "x": -3.26,
+     "z": 0.9,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.5,
+      "expr": "neutral",
+      "armL": 26,
+      "bendL": 80,
+      "armR": 18,
+      "bendR": 50
+     },
+     "tremor": 0.0
+    }
+   ]
+  },
+  {
+   "id": "s14_diaria",
+   "t0": 26.35,
+   "t1": 28.35,
+   "descricao": "INSERT — PLONGÉE nas notas da diária (R$ 50 + R$ 10 = R$ 60) pousadas no balcão; elas entram com pop e a câmera desce em espiral",
+   "plano": "insert",
+   "hud": false,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 42,
+    "roll": 6,
+    "pos": [
+     1.45,
+     1.85,
+     -1.6
+    ]
+   },
+   "cameraEnd": {
+    "fov": 36,
+    "roll": -3,
+    "pos": [
+     1.7,
+     1.5,
+     -1.9
+    ]
+   },
+   "lookAt": {
+    "start": [
+     1.8,
+     1.03,
+     -2.62
+    ],
+    "end": [
+     1.82,
+     1.03,
+     -2.62
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 1.0,
+    "z": -1.4
+   },
+   "face": {
+    "expr": "neutral"
+   },
+   "ease": "inOut",
+   "easeExp": 1.6,
+   "sfx": [
+    "whoosh",
+    "papel",
+    "moedas"
+   ],
+   "semPolo": true,
+   "props": {
+    "corre": {
+     "notasBalcao": {
+      "valores": [
+       50,
+       10
+      ],
+      "x": 1.72,
+      "y": 1.031,
+      "z": -2.66,
+      "rot": 0.3,
+      "t0": 0.15
+     }
+    }
+   }
+  },
+  {
+   "id": "s15_close_lateral",
+   "t0": 28.35,
+   "t1": 30.45,
+   "descricao": "CLOSE LATERAL 3/4 no Polo de bandeja, contido (\"Não resolvia tudo...\") — push-in com leve órbita",
+   "plano": "close",
+   "hud": false,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 44,
+    "roll": 3,
+    "pos": [
+     2.45,
+     1.45,
+     2.6
+    ]
+   },
+   "cameraEnd": {
+    "fov": 38,
+    "roll": -2,
+    "pos": [
+     2.1,
+     1.45,
+     2.35
+    ]
+   },
+   "lookAt": {
+    "start": [
+     1.0,
+     1.24,
+     1.42
+    ],
+    "end": [
+     1.0,
+     1.26,
+     1.42
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 1.0,
+    "z": 1.42,
+    "d": {
+     "gestoR": "bandeja",
+     "gestoK": 1,
+     "armL": 10,
+     "bendL": 16
+    },
+    "lean": 3,
+    "macro": true
+   },
+   "face": {
+    "expr": "neutral",
+    "olhar": [
+     -0.6,
+     0.15
+    ]
+   },
+   "ease": "inOut",
+   "easeExp": 1.8,
+   "sfx": [
+    "whoosh",
+    "ambiente_cafe"
+   ],
+   "props": {
+    "corre": {
+     "mesa": true,
+     "bandeja": {}
+    }
+   },
+   "figurantes": [
+    {
+     "cast": "gelo0",
+     "x": -1.87,
+     "z": 0.77,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.4,
+      "expr": "neutral",
+      "armL": 30,
+      "bendL": 90,
+      "armR": 20,
+      "bendR": 60
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo3",
+     "x": 1.56,
+     "z": -0.16,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.3,
+      "expr": "neutral",
+      "armL": 20,
+      "bendL": 60,
+      "armR": 34,
+      "bendR": 100
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo4",
+     "x": 2.38,
+     "z": 1.28,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.5,
+      "expr": "neutral",
+      "armL": 22,
+      "bendL": 70,
+      "armR": 22,
+      "bendR": 70
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo6",
+     "x": -3.26,
+     "z": 0.9,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.5,
+      "expr": "neutral",
+      "armL": 26,
+      "bendL": 80,
+      "armR": 18,
+      "bendR": 50
+     },
+     "tremor": 0.0
+    }
+   ]
+  },
+  {
+   "id": "s16_crane_perto",
+   "t0": 30.45,
+   "t1": 32.4,
+   "descricao": "PLANO ABERTO — GUINDASTE SUBINDO sobre o salão: o Polo pequeno entre as mesas (\"mas já me deixava mais perto\")",
+   "plano": "aberto",
+   "hud": true,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 56,
+    "roll": -2,
+    "pos": [
+     -0.2,
+     1.6,
+     3.1
+    ]
+   },
+   "cameraEnd": {
+    "fov": 64,
+    "roll": 2,
+    "pos": [
+     -1.2,
+     2.85,
+     3.2
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.8,
+     1.0,
+     0.8
+    ],
+    "end": [
+     0.6,
+     0.6,
+     0.2
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 1.0,
+    "z": 1.42,
+    "d": {
+     "gestoR": "bandeja",
+     "gestoK": 1,
+     "armL": 10,
+     "bendL": 16
+    },
+    "lean": 3
+   },
+   "face": {
+    "expr": "neutral"
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "sfx": [
+    "whoosh",
+    "ambiente_cafe"
+   ],
+   "props": {
+    "corre": {
+     "mesa": true,
+     "bandeja": {}
+    }
+   },
+   "figurantes": [
+    {
+     "cast": "gelo0",
+     "x": -1.87,
+     "z": 0.77,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.4,
+      "expr": "neutral",
+      "armL": 30,
+      "bendL": 90,
+      "armR": 20,
+      "bendR": 60
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo3",
+     "x": 1.56,
+     "z": -0.16,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.3,
+      "expr": "neutral",
+      "armL": 20,
+      "bendL": 60,
+      "armR": 34,
+      "bendR": 100
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo4",
+     "x": 2.38,
+     "z": 1.28,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.5,
+      "expr": "neutral",
+      "armL": 22,
+      "bendL": 70,
+      "armR": 22,
+      "bendR": 70
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo6",
+     "x": -3.26,
+     "z": 0.9,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.5,
+      "expr": "neutral",
+      "armL": 26,
+      "bendL": 80,
+      "armR": 18,
+      "bendR": 50
+     },
+     "tremor": 0.0
+    }
+   ]
+  },
+  {
+   "id": "s17_espresso",
+   "t0": 32.4,
+   "t1": 34.85,
+   "descricao": "INSERT — MACRO na xícara sob a máquina de espresso, vapor subindo (\"O problema é que às 9 da manhã\"): push-in lento-firme com roll",
+   "plano": "insert",
+   "hud": false,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 44,
+    "roll": -4,
+    "pos": [
+     -2.05,
+     1.3,
+     -1.6
+    ]
+   },
+   "cameraEnd": {
+    "fov": 34,
+    "roll": 3,
+    "pos": [
+     -2.25,
+     1.2,
+     -1.95
+    ]
+   },
+   "lookAt": {
+    "start": [
+     -2.35,
+     1.12,
+     -2.42
+    ],
+    "end": [
+     -2.35,
+     1.13,
+     -2.42
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 1.0,
+    "z": -1.4
+   },
+   "face": {
+    "expr": "neutral"
+   },
+   "ease": "in",
+   "easeExp": 1.5,
+   "sfx": [
+    "whoosh",
+    "espresso"
+   ],
+   "semPolo": true,
+   "props": {
+    "corre": {
+     "xicaras": [
+      [
+       -2.35,
+       1.03,
+       -2.42
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "s18_porta_abre",
+   "t0": 34.85,
+   "t1": 36.45,
+   "descricao": "CORTE SECO — INSERT na PORTA DE VIDRO abrindo para dentro (câmera baixa, de dentro): a luz da rua entra e uma silhueta aparece no vão",
+   "plano": "insert",
+   "hud": false,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 58,
+    "roll": -4,
+    "pos": [
+     2.7,
+     0.45,
+     0.6
+    ]
+   },
+   "cameraEnd": {
+    "fov": 52,
+    "roll": 3,
+    "pos": [
+     2.95,
+     0.55,
+     0.95
+    ]
+   },
+   "lookAt": {
+    "start": [
+     4.0,
+     1.15,
+     2.45
+    ],
+    "end": [
+     4.0,
+     1.25,
+     2.45
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": -1.0,
+    "z": -1.4
+   },
+   "face": {
+    "expr": "neutral"
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "sfx": [
+    "porta_abre",
+    "sino_porta",
+    "impacto"
+   ],
+   "semPolo": true,
+   "shake": {
+    "frames": 4,
+    "amp": 0.012,
+    "em": 0.35
+   },
+   "props": {
+    "corre": {
+     "portaCafe": {
+      "de": 0.0,
+      "para": 1.0,
+      "t0": 0.12,
+      "dur": 0.55
+     }
+    }
+   },
+   "agenor": {
+    "x": 4.9,
+    "z": 2.45,
+    "x1": 4.25,
+    "andaEm": 0.5,
+    "anda": 1.1,
+    "expr": "smug",
+    "lean": -4,
+    "braco": 12,
+    "cotovelo": 18
+   }
+  },
+  {
+   "id": "s19_agenor_entra",
+   "t0": 36.45,
+   "t1": 39.3,
+   "descricao": "CONTRA-PLONGÉE (câmera no chão olhando para cima): Seu Agenor entra com ar superior, peito estufado e sorrisinho; câmera sobe em diagonal",
+   "plano": "close",
+   "hud": false,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 60,
+    "roll": -6,
+    "pos": [
+     2.95,
+     0.18,
+     0.75
+    ]
+   },
+   "cameraEnd": {
+    "fov": 52,
+    "roll": 2,
+    "pos": [
+     2.8,
+     0.38,
+     0.6
+    ]
+   },
+   "lookAt": {
+    "start": [
+     3.6,
+     1.17,
+     2.35
+    ],
+    "end": [
+     3.15,
+     1.37,
+     2.2
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": -1.0,
+    "z": -1.4
+   },
+   "face": {
+    "expr": "neutral"
+   },
+   "ease": "out",
+   "easeExp": 1.5,
+   "sfx": [
+    "passos_sapato",
+    "grave"
+   ],
+   "semPolo": true,
+   "props": {
+    "corre": {
+     "portaCafe": 1.0
+    }
+   },
+   "agenor": {
+    "x": 4.15,
+    "z": 2.45,
+    "x1": 3.1,
+    "z1": 2.2,
+    "anda": 2.2,
+    "expr": "smug",
+    "lean": -5,
+    "braco": 12,
+    "cotovelo": 18,
+    "olhar": [
+     -0.3,
+     0.1
+    ]
+   },
+   "figurantes": [
+    {
+     "cast": "gelo0",
+     "x": -1.87,
+     "z": 0.77,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.4,
+      "expr": "neutral",
+      "armL": 30,
+      "bendL": 90,
+      "armR": 20,
+      "bendR": 60
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo3",
+     "x": 1.56,
+     "z": -0.16,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.3,
+      "expr": "neutral",
+      "armL": 20,
+      "bendL": 60,
+      "armR": 34,
+      "bendR": 100
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo4",
+     "x": 2.38,
+     "z": 1.28,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.5,
+      "expr": "neutral",
+      "armL": 22,
+      "bendL": 70,
+      "armR": 22,
+      "bendR": 70
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo6",
+     "x": -3.26,
+     "z": 0.9,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.5,
+      "expr": "neutral",
+      "armL": 26,
+      "bendL": 80,
+      "armR": 18,
+      "bendR": 50
+     },
+     "tremor": 0.0
+    }
+   ]
+  },
+  {
+   "id": "s20_senta",
+   "t0": 39.3,
+   "t1": 40.9,
+   "descricao": "PLANO ABERTO PLONGÉE (crane descendo): Seu Agenor sentado na mesa do meio; o Polo com a bandeja ao fundo, perto do balcão",
+   "plano": "aberto",
+   "hud": true,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 60,
+    "roll": 3,
+    "pos": [
+     2.9,
+     2.8,
+     3.1
+    ]
+   },
+   "cameraEnd": {
+    "fov": 56,
+    "roll": -2,
+    "pos": [
+     2.3,
+     2.2,
+     2.85
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.4,
+     0.8,
+     0.2
+    ],
+    "end": [
+     0.5,
+     0.9,
+     0.1
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": -0.6,
+    "z": -1.6,
+    "d": {
+     "gestoR": "bandeja",
+     "gestoK": 1,
+     "armL": 10,
+     "bendL": 16
+    },
+    "lean": 3
+   },
+   "face": {
+    "expr": "neutral"
+   },
+   "ease": "inOut",
+   "easeExp": 1.7,
+   "sfx": [
+    "whoosh",
+    "cadeira"
+   ],
+   "props": {
+    "corre": {
+     "mesa": true,
+     "bandeja": {}
+    }
+   },
+   "agenor": {
+    "x": 0.3,
+    "z": 0.3,
+    "d": {
+     "sit": 1,
+     "sitH": 140,
+     "armL": 14,
+     "bendL": 40,
+     "armR": 22,
+     "bendR": 60,
+     "handR": "open"
+    },
+    "expr": "smug"
+   },
+   "figurantes": [
+    {
+     "cast": "gelo0",
+     "x": -1.87,
+     "z": 0.77,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.4,
+      "expr": "neutral",
+      "armL": 30,
+      "bendL": 90,
+      "armR": 20,
+      "bendR": 60
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo3",
+     "x": 1.56,
+     "z": -0.16,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.3,
+      "expr": "neutral",
+      "armL": 20,
+      "bendL": 60,
+      "armR": 34,
+      "bendR": 100
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo4",
+     "x": 2.38,
+     "z": 1.28,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.5,
+      "expr": "neutral",
+      "armL": 22,
+      "bendL": 70,
+      "armR": 22,
+      "bendR": 70
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo6",
+     "x": -3.26,
+     "z": 0.9,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.5,
+      "expr": "neutral",
+      "armL": 26,
+      "bendL": 80,
+      "armR": 18,
+      "bendR": 50
+     },
+     "tremor": 0.0
+    }
+   ]
+  },
+  {
+   "id": "s21_ots_avental",
+   "t0": 40.9,
+   "t1": 42.7,
+   "descricao": "OVER-THE-SHOULDER por cima do ombro do Seu Agenor (de costas): o Polo de frente, pego de surpresa de bandeja na mão (\"me viu de avental\")",
+   "plano": "medio",
+   "hud": true,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 46,
+    "roll": 3,
+    "pos": [
+     1.25,
+     1.55,
+     2.1
+    ]
+   },
+   "cameraEnd": {
+    "fov": 40,
+    "roll": -2,
+    "pos": [
+     1.1,
+     1.52,
+     1.85
+    ]
+   },
+   "lookAt": {
+    "start": [
+     -0.55,
+     1.3,
+     -1.55
+    ],
+    "end": [
+     -0.55,
+     1.35,
+     -1.55
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": -0.6,
+    "z": -1.6,
+    "d": {
+     "gestoR": "bandeja",
+     "gestoK": 1,
+     "armL": 10,
+     "bendL": 16
+    },
+    "lean": 3,
+    "eventos": [
+     {
+      "t": 0.25,
+      "tipo": "susto",
+      "amp": 0.6
+     }
+    ]
+   },
+   "face": {
+    "expr": "worried",
+    "olhar": [
+     0.5,
+     0.0
+    ]
+   },
+   "ease": "inOut",
+   "easeExp": 1.8,
+   "sfx": [
+    "whoosh",
+    "batida"
+   ],
+   "props": {
+    "corre": {
+     "mesa": true,
+     "bandeja": {}
+    }
+   },
+   "agenor": {
+    "x": 0.3,
+    "z": 0.3,
+    "d": {
+     "sit": 1,
+     "sitH": 140,
+     "armL": 14,
+     "bendL": 40,
+     "armR": 22,
+     "bendR": 60,
+     "handR": "open"
+    },
+    "costas": true
+   },
+   "figurantes": [
+    {
+     "cast": "gelo0",
+     "x": -1.87,
+     "z": 0.77,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.4,
+      "expr": "neutral",
+      "armL": 30,
+      "bendL": 90,
+      "armR": 20,
+      "bendR": 60
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo3",
+     "x": 1.56,
+     "z": -0.16,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.3,
+      "expr": "neutral",
+      "armL": 20,
+      "bendL": 60,
+      "armR": 34,
+      "bendR": 100
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo4",
+     "x": 2.38,
+     "z": 1.28,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.5,
+      "expr": "neutral",
+      "armL": 22,
+      "bendL": 70,
+      "armR": 22,
+      "bendR": 70
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo6",
+     "x": -3.26,
+     "z": 0.9,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.5,
+      "expr": "neutral",
+      "armL": 26,
+      "bendL": 80,
+      "armR": 18,
+      "bendR": 50
+     },
+     "tremor": 0.0
+    }
+   ]
+  },
+  {
+   "id": "s22_sorriso_macro",
+   "t0": 42.7,
+   "t1": 44.95,
+   "descricao": "MACRO no rosto do Seu Agenor: o sorriso de canto de quem adora ver os outros por baixo — push-in agressivo + roll",
+   "plano": "close",
+   "hud": false,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 44,
+    "roll": -4,
+    "pos": [
+     0.8,
+     1.2,
+     1.95
+    ]
+   },
+   "cameraEnd": {
+    "fov": 36,
+    "roll": 3,
+    "pos": [
+     0.5,
+     1.18,
+     1.4
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.3,
+     1.12,
+     0.3
+    ],
+    "end": [
+     0.3,
+     1.15,
+     0.3
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": -0.6,
+    "z": -1.6,
+    "d": {
+     "gestoR": "bandeja",
+     "gestoK": 1,
+     "armL": 10,
+     "bendL": 16
+    },
+    "lean": 3
+   },
+   "face": {
+    "expr": "worried"
+   },
+   "ease": "in",
+   "easeExp": 1.6,
+   "sfx": [
+    "whoosh",
+    "risinho"
+   ],
+   "vinheta": {
+    "forca": 0.3,
+    "raio": 0.5,
+    "entra": 0.3
+   },
+   "props": {
+    "corre": {
+     "mesa": true
+    }
+   },
+   "agenor": {
+    "x": 0.3,
+    "z": 0.3,
+    "d": {
+     "sit": 1,
+     "sitH": 140,
+     "armL": 14,
+     "bendL": 40,
+     "armR": 22,
+     "bendR": 60,
+     "handR": "open",
+     "headTilt": -6
+    },
+    "expr": "smug",
+    "olhar": [
+     -0.5,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "s23_chama_alto",
+   "t0": 44.95,
+   "t1": 47.45,
+   "descricao": "ÓRBITA de 30° em volta do Seu Agenor, braço erguido chamando alto; as mesas em volta param e olham (\"pro salão inteiro ouvir\")",
+   "plano": "medio",
+   "hud": true,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 56,
+    "roll": -3,
+    "orbita": {
+     "az": -35,
+     "dist": 2.6,
+     "y": 1.35
+    }
+   },
+   "cameraEnd": {
+    "fov": 52,
+    "roll": 2,
+    "orbita": {
+     "az": -5,
+     "dist": 2.3,
+     "y": 1.25
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.3,
+     1.0,
+     0.3
+    ],
+    "end": [
+     0.3,
+     1.05,
+     0.3
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": -0.6,
+    "z": -1.6,
+    "d": {
+     "gestoR": "bandeja",
+     "gestoK": 1,
+     "armL": 10,
+     "bendL": 16
+    },
+    "lean": 3
+   },
+   "face": {
+    "expr": "worried"
+   },
+   "ease": "inOut",
+   "easeExp": 1.8,
+   "sfx": [
+    "whoosh",
+    "voz_ecoa"
+   ],
+   "props": {
+    "corre": {
+     "mesa": true,
+     "bandeja": {}
+    }
+   },
+   "agenor": {
+    "x": 0.3,
+    "z": 0.3,
+    "d": {
+     "sit": 1,
+     "sitH": 140,
+     "armL": 14,
+     "bendL": 40,
+     "armR": 150,
+     "bendR": 20,
+     "handR": "open"
+    },
+    "expr": "angry",
+    "rosna": true
+   },
+   "figurantes": [
+    {
+     "cast": "gelo0",
+     "x": -1.87,
+     "z": 0.77,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.4,
+      "expr": "neutral",
+      "armL": 30,
+      "bendL": 90,
+      "armR": 20,
+      "bendR": 60
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo3",
+     "x": 1.56,
+     "z": -0.16,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.3,
+      "expr": "neutral",
+      "armL": 20,
+      "bendL": 60,
+      "armR": 34,
+      "bendR": 100
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo4",
+     "x": 2.38,
+     "z": 1.28,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.5,
+      "expr": "neutral",
+      "armL": 22,
+      "bendL": 70,
+      "armR": 22,
+      "bendR": 70
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo6",
+     "x": -3.26,
+     "z": 0.9,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.5,
+      "expr": "neutral",
+      "armL": 26,
+      "bendL": 80,
+      "armR": 18,
+      "bendR": 50
+     },
+     "tremor": 0.0
+    }
+   ]
+  },
+  {
+   "id": "s24_inquilino",
+   "t0": 47.45,
+   "t1": 49.9,
+   "descricao": "CONTRA-PLONGÉE DIAGONAL com os DOIS em quadro: Seu Agenor aponta o Polo e fala (\"Olha só, o inquilino virou garçom\"); o Polo de bandeja, encolhido",
+   "plano": "medio",
+   "hud": true,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 60,
+    "roll": -5,
+    "pos": [
+     -0.95,
+     0.5,
+     2.75
+    ]
+   },
+   "cameraEnd": {
+    "fov": 54,
+    "roll": 2,
+    "pos": [
+     -0.7,
+     0.62,
+     2.45
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.6,
+     1.1,
+     0.85
+    ],
+    "end": [
+     0.65,
+     1.15,
+     0.9
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 1.0,
+    "z": 1.42,
+    "d": {
+     "gestoR": "bandeja",
+     "gestoK": 1,
+     "armL": 10,
+     "bendL": 16
+    },
+    "lean": 3
+   },
+   "face": {
+    "expr": "worried",
+    "olhar": [
+     -0.6,
+     0.1
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "sfx": [
+    "whoosh",
+    "riso_salao"
+   ],
+   "props": {
+    "corre": {
+     "mesa": true,
+     "bandeja": {}
+    }
+   },
+   "agenor": {
+    "x": 0.3,
+    "z": 0.3,
+    "d": {
+     "sit": 1,
+     "sitH": 140,
+     "armL": 14,
+     "bendL": 40,
+     "armR": 96,
+     "bendR": 4,
+     "handR": "point"
+    },
+    "expr": "smug",
+    "rosna": true
+   },
+   "figurantes": [
+    {
+     "cast": "gelo0",
+     "x": -1.87,
+     "z": 0.77,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.4,
+      "expr": "neutral",
+      "armL": 30,
+      "bendL": 90,
+      "armR": 20,
+      "bendR": 60
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo3",
+     "x": 1.56,
+     "z": -0.16,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.3,
+      "expr": "neutral",
+      "armL": 20,
+      "bendL": 60,
+      "armR": 34,
+      "bendR": 100
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo4",
+     "x": 2.38,
+     "z": 1.28,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.5,
+      "expr": "neutral",
+      "armL": 22,
+      "bendL": 70,
+      "armR": 22,
+      "bendR": 70
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo6",
+     "x": -3.26,
+     "z": 0.9,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.5,
+      "expr": "neutral",
+      "armL": 26,
+      "bendL": 80,
+      "armR": 18,
+      "bendR": 50
+     },
+     "tremor": 0.0
+    }
+   ]
+  },
+  {
+   "id": "s25_bandeja_macro",
+   "t0": 49.9,
+   "t1": 51.85,
+   "descricao": "INSERT — MACRO na bandeja com a xícara cheia na mão do Polo (\"vê se não derruba\"): a xícara balança de leve; push-in",
+   "plano": "insert",
+   "hud": false,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 42,
+    "roll": 4,
+    "pos": [
+     1.55,
+     0.95,
+     2.3
+    ]
+   },
+   "cameraEnd": {
+    "fov": 34,
+    "roll": -2,
+    "pos": [
+     1.38,
+     0.88,
+     1.98
+    ]
+   },
+   "lookAt": {
+    "start": [
+     1.15,
+     0.62,
+     1.52
+    ],
+    "end": [
+     1.15,
+     0.62,
+     1.52
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 1.0,
+    "z": 1.42,
+    "d": {
+     "gestoR": "bandeja",
+     "gestoK": 1,
+     "armL": 10,
+     "bendL": 16
+    },
+    "lean": 3
+   },
+   "face": {
+    "expr": "worried"
+   },
+   "ease": "in",
+   "easeExp": 1.5,
+   "sfx": [
+    "whoosh",
+    "xicara_tilinta"
+   ],
+   "props": {
+    "corre": {
+     "mesa": true,
+     "bandeja": {
+      "treme": 0.35
+     }
+    }
+   },
+   "agenor": {
+    "x": 0.3,
+    "z": 0.3,
+    "d": {
+     "sit": 1,
+     "sitH": 140,
+     "armL": 14,
+     "bendL": 40,
+     "armR": 22,
+     "bendR": 60,
+     "handR": "open"
+    },
+    "expr": "smug"
+   }
+  },
+  {
+   "id": "s26_whip_agenor",
+   "t0": 51.85,
+   "t1": 54.45,
+   "descricao": "WHIP-PAN do Polo para o Seu Agenor rindo (\"que você não tem dinheiro pra pagar a xícara\"): os dois em quadro na diagonal",
+   "plano": "medio",
+   "hud": true,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 56,
+    "roll": 2,
+    "pos": [
+     -1.0,
+     1.25,
+     2.4
+    ]
+   },
+   "cameraEnd": {
+    "fov": 52,
+    "roll": -3,
+    "pos": [
+     -0.8,
+     1.2,
+     2.1
+    ]
+   },
+   "lookAt": {
+    "start": [
+     1.0,
+     1.3,
+     1.42
+    ],
+    "end": [
+     0.3,
+     1.05,
+     0.3
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 1.0,
+    "z": 1.42,
+    "d": {
+     "gestoR": "bandeja",
+     "gestoK": 1,
+     "armL": 10,
+     "bendL": 16
+    },
+    "lean": 3
+   },
+   "face": {
+    "expr": "worried"
+   },
+   "ease": "inOut",
+   "easeExp": 1.8,
+   "sfx": [
+    "whip",
+    "riso_salao"
+   ],
+   "whip_pan": {
+    "em": 0.7,
+    "frames": 7,
+    "blur": true
+   },
+   "props": {
+    "corre": {
+     "mesa": true,
+     "bandeja": {}
+    }
+   },
+   "agenor": {
+    "x": 0.3,
+    "z": 0.3,
+    "d": {
+     "sit": 1,
+     "sitH": 140,
+     "armL": 14,
+     "bendL": 40,
+     "armR": 22,
+     "bendR": 60,
+     "handR": "open"
+    },
+    "expr": "laugh",
+    "rosna": true
+   },
+   "figurantes": [
+    {
+     "cast": "gelo0",
+     "x": -1.87,
+     "z": 0.77,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.4,
+      "expr": "neutral",
+      "armL": 30,
+      "bendL": 90,
+      "armR": 20,
+      "bendR": 60
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo3",
+     "x": 1.56,
+     "z": -0.16,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.3,
+      "expr": "neutral",
+      "armL": 20,
+      "bendL": 60,
+      "armR": 34,
+      "bendR": 100
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo4",
+     "x": 2.38,
+     "z": 1.28,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.5,
+      "expr": "neutral",
+      "armL": 22,
+      "bendL": 70,
+      "armR": 22,
+      "bendR": 70
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo6",
+     "x": -3.26,
+     "z": 0.9,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.5,
+      "expr": "neutral",
+      "armL": 26,
+      "bendL": 80,
+      "armR": 18,
+      "bendR": 50
+     },
+     "tremor": 0.0
+    }
+   ]
+  },
+  {
+   "id": "s27_mesas_riem",
+   "t0": 54.45,
+   "t1": 56.7,
+   "descricao": "DOLLY LATERAL pelas mesas: os clientes rindo do Polo (\"As mesas do lado começaram a rir\"); o Polo ao fundo, sozinho com a bandeja",
+   "plano": "aberto",
+   "hud": true,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 56,
+    "roll": -2,
+    "pos": [
+     -2.95,
+     1.15,
+     2.75
+    ]
+   },
+   "cameraEnd": {
+    "fov": 56,
+    "roll": 2,
+    "pos": [
+     -1.2,
+     1.1,
+     2.6
+    ]
+   },
+   "lookAt": {
+    "start": [
+     -2.4,
+     1.0,
+     0.8
+    ],
+    "end": [
+     0.2,
+     1.0,
+     0.6
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 1.0,
+    "z": 1.42,
+    "d": {
+     "gestoR": "bandeja",
+     "gestoK": 1,
+     "armL": 10,
+     "bendL": 16
+    },
+    "lean": 3
+   },
+   "face": {
+    "expr": "sad",
+    "olhar": [
+     0,
+     0.3
+    ]
+   },
+   "ease": "inOut",
+   "easeExp": 1.6,
+   "sfx": [
+    "riso_salao",
+    "riso_salao"
+   ],
+   "props": {
+    "corre": {
+     "mesa": true,
+     "bandeja": {}
+    }
+   },
+   "agenor": {
+    "x": 0.3,
+    "z": 0.3,
+    "d": {
+     "sit": 1,
+     "sitH": 140,
+     "armL": 14,
+     "bendL": 40,
+     "armR": 22,
+     "bendR": 60,
+     "handR": "open"
+    },
+    "expr": "laugh",
+    "rosna": true
+   },
+   "figurantes": [
+    {
+     "cast": "gelo0",
+     "x": -1.87,
+     "z": 0.77,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.4,
+      "expr": "laugh",
+      "armL": 30,
+      "bendL": 90,
+      "armR": 60,
+      "bendR": 120,
+      "handR": "open"
+     },
+     "tremor": 0.6
+    },
+    {
+     "cast": "gelo3",
+     "x": 1.56,
+     "z": -0.16,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.3,
+      "expr": "laugh",
+      "armL": 20,
+      "bendL": 60,
+      "armR": 60,
+      "bendR": 120,
+      "handR": "open"
+     },
+     "tremor": 0.6
+    },
+    {
+     "cast": "gelo4",
+     "x": 2.38,
+     "z": 1.28,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.5,
+      "expr": "laugh",
+      "armL": 22,
+      "bendL": 70,
+      "armR": 60,
+      "bendR": 120,
+      "handR": "open"
+     },
+     "tremor": 0.6
+    },
+    {
+     "cast": "gelo6",
+     "x": -3.26,
+     "z": 0.9,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.5,
+      "expr": "laugh",
+      "armL": 26,
+      "bendL": 80,
+      "armR": 60,
+      "bendR": 120,
+      "handR": "open"
+     },
+     "tremor": 0.6
+    }
+   ]
+  },
+  {
+   "id": "s28_sangue_ferveu",
+   "t0": 56.7,
+   "t1": 58.25,
+   "descricao": "SILÊNCIO SECO (música corta 0,4 s) — ZOOM RÁPIDO no Polo + VINHETA FECHANDO: troca seca para o rosto de raiva novo (dentes cerrados, sobrancelhas franzidas), corpo comprime",
+   "plano": "close",
+   "hud": false,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 54,
+    "roll": -3,
+    "pos": [
+     2.05,
+     1.38,
+     3.35
+    ]
+   },
+   "cameraEnd": {
+    "fov": 38,
+    "roll": 4,
+    "pos": [
+     1.6,
+     1.4,
+     2.7
+    ]
+   },
+   "lookAt": {
+    "start": [
+     1.0,
+     1.16,
+     1.42
+    ],
+    "end": [
+     1.0,
+     1.16,
+     1.42
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 1.0,
+    "z": 1.42,
+    "d": {
+     "gestoR": "bandeja",
+     "gestoK": 1,
+     "armL": 10,
+     "bendL": 16
+    },
+    "lean": 3,
+    "macro": true,
+    "eventos": [
+     {
+      "t": 0.15,
+      "tipo": "raiva",
+      "expr": "angry"
+     }
+    ]
+   },
+   "face": {
+    "expr": "worried"
+   },
+   "ease": "in",
+   "easeExp": 2.4,
+   "sfx": [
+    "silencio_seco",
+    "coracao",
+    "impacto_grave"
+   ],
+   "vinheta": {
+    "forca": 0.62,
+    "raio": 0.36,
+    "entra": 0.45
+   },
+   "shake": {
+    "frames": 6,
+    "amp": 0.018,
+    "roll": 1.2,
+    "em": 0.15
+   },
+   "props": {
+    "corre": {
+     "mesa": true,
+     "bandeja": {
+      "treme": 0.5,
+      "tremeEm": 0.2
+     }
+    }
+   },
+   "tint": {
+    "tinta": "ambar",
+    "forca": 0.55
+   }
+  },
+  {
+   "id": "s29_mao_treme",
+   "t0": 58.25,
+   "t1": 60.95,
+   "descricao": "INSERT — MACRO na mão do Polo apertando a bandeja: a bandeja e a xícara TREMEM (câmera na mão crescendo) — \"minha mão tremeu\"",
+   "plano": "insert",
+   "hud": false,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 40,
+    "roll": -4,
+    "pos": [
+     1.62,
+     0.78,
+     2.05
+    ]
+   },
+   "cameraEnd": {
+    "fov": 32,
+    "roll": 3,
+    "pos": [
+     1.42,
+     0.72,
+     1.85
+    ]
+   },
+   "lookAt": {
+    "start": [
+     1.1400000000000001,
+     0.6,
+     1.5
+    ],
+    "end": [
+     1.1400000000000001,
+     0.6,
+     1.5
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 1.0,
+    "z": 1.42,
+    "d": {
+     "gestoR": "bandeja",
+     "gestoK": 1,
+     "gestoL": "punho",
+     "armL": 10,
+     "bendL": 16
+    },
+    "lean": 3
+   },
+   "face": {
+    "expr": "angry"
+   },
+   "ease": "in",
+   "easeExp": 1.4,
+   "sfx": [
+    "tremor",
+    "xicara_tilinta",
+    "coracao"
+   ],
+   "handheld": {
+    "amp": 0.006,
+    "fim": 0.022
+   },
+   "props": {
+    "corre": {
+     "mesa": true,
+     "bandeja": {
+      "treme": 1.0
+     }
+    }
+   }
+  },
+  {
+   "id": "s30_jogasse",
+   "t0": 60.95,
+   "t1": 63.8,
+   "descricao": "CONTRA-PLONGÉE no Polo com raiva, de baixo, a xícara na bandeja em primeiro plano: \"Se eu jogasse aquele café na cara dele\"",
+   "plano": "close",
+   "hud": false,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 54,
+    "roll": 5,
+    "pos": [
+     1.75,
+     0.35,
+     2.55
+    ]
+   },
+   "cameraEnd": {
+    "fov": 46,
+    "roll": -3,
+    "pos": [
+     1.5,
+     0.45,
+     2.2
+    ]
+   },
+   "lookAt": {
+    "start": [
+     1.0,
+     1.17,
+     1.42
+    ],
+    "end": [
+     1.0,
+     1.24,
+     1.42
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 1.0,
+    "z": 1.42,
+    "d": {
+     "gestoR": "bandeja",
+     "gestoK": 1,
+     "armL": 10,
+     "bendL": 16
+    },
+    "lean": 3,
+    "eventos": [
+     {
+      "t": 0.1,
+      "tipo": "raiva",
+      "expr": "angry",
+      "amp": 0.7
+     }
+    ]
+   },
+   "face": {
+    "expr": "angry",
+    "olhar": [
+     -0.6,
+     0.15
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "sfx": [
+    "whoosh",
+    "grave",
+    "coracao"
+   ],
+   "handheld": {
+    "amp": 0.008,
+    "fim": 0.014
+   },
+   "props": {
+    "corre": {
+     "mesa": true,
+     "bandeja": {
+      "treme": 0.4
+     }
+    }
+   },
+   "agenor": {
+    "x": 0.3,
+    "z": 0.3,
+    "d": {
+     "sit": 1,
+     "sitH": 140,
+     "armL": 14,
+     "bendL": 40,
+     "armR": 22,
+     "bendR": 60,
+     "handR": "open"
+    },
+    "expr": "smug"
+   }
+  },
+  {
+   "id": "s31_perdia_diaria",
+   "t0": 63.8,
+   "t1": 65.0,
+   "descricao": "PLANO ABERTO — PLONGÉE do teto (crane alto): o Polo, a bandeja e o Seu Agenor vistos de cima; o placar volta e o SALDO pulsa (\"eu perdia a diária\")",
+   "plano": "aberto",
+   "hud": true,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 62,
+    "roll": 8,
+    "pos": [
+     1.5,
+     2.95,
+     2.6
+    ]
+   },
+   "cameraEnd": {
+    "fov": 58,
+    "roll": 2,
+    "pos": [
+     1.1,
+     2.85,
+     2.1
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.6,
+     0.5,
+     0.9
+    ],
+    "end": [
+     0.65,
+     0.6,
+     0.85
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 1.0,
+    "z": 1.42,
+    "d": {
+     "gestoR": "bandeja",
+     "gestoK": 1,
+     "armL": 10,
+     "bendL": 16
+    },
+    "lean": 3,
+    "eventos": [
+     {
+      "t": 0.0,
+      "tipo": "raiva",
+      "expr": "angry",
+      "amp": 0.5
+     }
+    ]
+   },
+   "face": {
+    "expr": "angry"
+   },
+   "ease": "out",
+   "easeExp": 1.5,
+   "sfx": [
+    "whoosh",
+    "batida"
+   ],
+   "props": {
+    "corre": {
+     "mesa": true,
+     "bandeja": {
+      "treme": 0.3
+     }
+    }
+   },
+   "agenor": {
+    "x": 0.3,
+    "z": 0.3,
+    "d": {
+     "sit": 1,
+     "sitH": 140,
+     "armL": 14,
+     "bendL": 40,
+     "armR": 22,
+     "bendR": 60,
+     "handR": "open"
+    },
+    "expr": "smug"
+   },
+   "figurantes": [
+    {
+     "cast": "gelo0",
+     "x": -1.87,
+     "z": 0.77,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.4,
+      "expr": "neutral",
+      "armL": 30,
+      "bendL": 90,
+      "armR": 20,
+      "bendR": 60
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo3",
+     "x": 1.56,
+     "z": -0.16,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.3,
+      "expr": "neutral",
+      "armL": 20,
+      "bendL": 60,
+      "armR": 34,
+      "bendR": 100
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo4",
+     "x": 2.38,
+     "z": 1.28,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.5,
+      "expr": "neutral",
+      "armL": 22,
+      "bendL": 70,
+      "armR": 22,
+      "bendR": 70
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo6",
+     "x": -3.26,
+     "z": 0.9,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.5,
+      "expr": "neutral",
+      "armL": 26,
+      "bendL": 80,
+      "armR": 18,
+      "bendR": 50
+     },
+     "tremor": 0.0
+    }
+   ]
+  },
+  {
+   "id": "s32_dormir_rua",
+   "t0": 65.0,
+   "t1": 67.9,
+   "descricao": "ÓRBITA LATERAL (25°) em volta do Polo; o Seu Agenor desfocado no 1º plano. A raiva vira medo de perder tudo (\"e ia dormir na rua\")",
+   "plano": "medio",
+   "hud": true,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 50,
+    "roll": 3,
+    "orbita": {
+     "az": 55,
+     "dist": 2.3,
+     "y": 1.35
+    }
+   },
+   "cameraEnd": {
+    "fov": 46,
+    "roll": -2,
+    "orbita": {
+     "az": 28,
+     "dist": 2.0,
+     "y": 1.4
+    }
+   },
+   "lookAt": {
+    "start": [
+     1.0,
+     1.3,
+     1.42
+    ],
+    "end": [
+     1.0,
+     1.35,
+     1.42
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 1.0,
+    "z": 1.42,
+    "d": {
+     "gestoR": "bandeja",
+     "gestoK": 1,
+     "armL": 10,
+     "bendL": 16
+    },
+    "lean": 3,
+    "eventos": [
+     {
+      "t": 1.1,
+      "tipo": "preocupado",
+      "expr": "worried"
+     }
+    ]
+   },
+   "face": {
+    "expr": "angry",
+    "olhar": [
+     -0.4,
+     0.2
+    ]
+   },
+   "ease": "inOut",
+   "easeExp": 1.8,
+   "sfx": [
+    "whoosh",
+    "vento_grave"
+   ],
+   "props": {
+    "corre": {
+     "mesa": true,
+     "bandeja": {
+      "treme": 0.2
+     }
+    }
+   },
+   "agenor": {
+    "x": 0.3,
+    "z": 0.3,
+    "d": {
+     "sit": 1,
+     "sitH": 140,
+     "armL": 14,
+     "bendL": 40,
+     "armR": 22,
+     "bendR": 60,
+     "handR": "open"
+    },
+    "expr": "smug"
+   }
+  },
+  {
+   "id": "s33_respira",
+   "t0": 67.9,
+   "t1": 69.6,
+   "descricao": "MACRO no rosto do Polo: \"Respirei fundo\" — olhos fecham e abrem; push-in firme",
+   "plano": "close",
+   "hud": false,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 44,
+    "roll": 3,
+    "pos": [
+     1.85,
+     1.42,
+     3.1
+    ]
+   },
+   "cameraEnd": {
+    "fov": 38,
+    "roll": -2,
+    "pos": [
+     1.6,
+     1.44,
+     2.8
+    ]
+   },
+   "lookAt": {
+    "start": [
+     1.0,
+     1.26,
+     1.42
+    ],
+    "end": [
+     1.0,
+     1.27,
+     1.42
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 1.0,
+    "z": 1.42,
+    "d": {
+     "gestoR": "bandeja",
+     "gestoK": 1,
+     "armL": 10,
+     "bendL": 16
+    },
+    "lean": 3,
+    "macro": true,
+    "kf": {
+     "blink": [
+      [
+       0,
+       0
+      ],
+      [
+       0.25,
+       0
+      ],
+      [
+       0.45,
+       1
+      ],
+      [
+       1.05,
+       1
+      ],
+      [
+       1.3,
+       0
+      ]
+     ]
+    }
+   },
+   "face": {
+    "expr": "neutral",
+    "olhar": [
+     -0.3,
+     0.1
+    ]
+   },
+   "ease": "in",
+   "easeExp": 1.4,
+   "sfx": [
+    "respiracao",
+    "ambiente_cafe"
+   ],
+   "props": {
+    "corre": {
+     "mesa": true,
+     "bandeja": {}
+    }
+   }
+  },
+  {
+   "id": "s34_xicara_pousa",
+   "t0": 69.6,
+   "t1": 71.4,
+   "descricao": "INSERT — DOLLY BAIXO na altura do tampo: a xícara desce da bandeja e POUSA na mesa do Seu Agenor sem derramar",
+   "plano": "insert",
+   "hud": false,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 44,
+    "roll": -3,
+    "pos": [
+     -0.35,
+     0.95,
+     1.8
+    ]
+   },
+   "cameraEnd": {
+    "fov": 38,
+    "roll": 2,
+    "pos": [
+     -0.15,
+     0.9,
+     1.55
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.46,
+     0.8,
+     1.08
+    ],
+    "end": [
+     0.46,
+     0.8,
+     1.08
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 1.0,
+    "z": 1.42,
+    "d": {
+     "gestoR": "bandeja",
+     "gestoK": 1,
+     "armL": 40,
+     "bendL": 60
+    },
+    "lean": 3
+   },
+   "face": {
+    "expr": "neutral"
+   },
+   "ease": "inOut",
+   "easeExp": 1.6,
+   "sfx": [
+    "whoosh",
+    "xicara_pousa"
+   ],
+   "props": {
+    "corre": {
+     "mesa": true,
+     "bandeja": {
+      "xicara": false
+     },
+     "xicaraMesa": {
+      "de": [
+       0.66,
+       1.02,
+       1.3
+      ],
+      "t0": 0.25,
+      "dur": 1.0,
+      "treme": 0.6
+     }
+    }
+   },
+   "agenor": {
+    "x": 0.3,
+    "z": 0.3,
+    "d": {
+     "sit": 1,
+     "sitH": 140,
+     "armL": 14,
+     "bendL": 40,
+     "armR": 22,
+     "bendR": 60,
+     "handR": "open"
+    },
+    "expr": "smug"
+   }
+  },
+  {
+   "id": "s35_nem_uma_gota",
+   "t0": 71.4,
+   "t1": 73.1,
+   "descricao": "INSERT — PLONGÉE ZENITAL na xícara parada na mesa: a superfície do café lisa, \"sem derrubar uma gota\" — câmera desce girando",
+   "plano": "insert",
+   "hud": false,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 40,
+    "roll": 0,
+    "pos": [
+     0.55,
+     1.75,
+     1.2
+    ]
+   },
+   "cameraEnd": {
+    "fov": 32,
+    "roll": 25,
+    "pos": [
+     0.5,
+     1.25,
+     1.12
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.46,
+     0.78,
+     1.08
+    ],
+    "end": [
+     0.46,
+     0.78,
+     1.08
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 1.0,
+    "z": 1.42,
+    "d": {
+     "gestoR": "bandeja",
+     "gestoK": 1,
+     "armL": 10,
+     "bendL": 16
+    },
+    "lean": 3
+   },
+   "face": {
+    "expr": "neutral"
+   },
+   "ease": "inOut",
+   "easeExp": 1.6,
+   "sfx": [
+    "silencio",
+    "tic"
+   ],
+   "props": {
+    "corre": {
+     "mesa": true,
+     "bandeja": {
+      "xicara": false
+     },
+     "xicaraMesa": {
+      "vapor": 0
+     }
+    }
+   },
+   "agenor": {
+    "x": 0.3,
+    "z": 0.3,
+    "d": {
+     "sit": 1,
+     "sitH": 140,
+     "armL": 14,
+     "bendL": 40,
+     "armR": 22,
+     "bendR": 60,
+     "handR": "open"
+    },
+    "expr": "smug"
+   }
+  },
+  {
+   "id": "s36_ots_olho",
+   "t0": 73.1,
+   "t1": 75.75,
+   "descricao": "OVER-THE-SHOULDER por cima do ombro do Seu Agenor (de costas): o Polo encara firme, sobrancelhas franzidas (\"Olhei no fundo do olho dele\")",
+   "plano": "close",
+   "hud": false,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 44,
+    "roll": -3,
+    "pos": [
+     0.4,
+     1.5,
+     -1.25
+    ]
+   },
+   "cameraEnd": {
+    "fov": 38,
+    "roll": 2,
+    "pos": [
+     0.42,
+     1.48,
+     -1.0
+    ]
+   },
+   "lookAt": {
+    "start": [
+     1.0,
+     1.22,
+     1.42
+    ],
+    "end": [
+     1.0,
+     1.25,
+     1.42
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 1.0,
+    "z": 1.42,
+    "d": {
+     "gestoR": "bandeja",
+     "gestoK": 1,
+     "armL": 10,
+     "bendL": 16
+    },
+    "lean": 3
+   },
+   "face": {
+    "expr": "angry",
+    "olhar": [
+     -0.5,
+     0.0
+    ]
+   },
+   "ease": "inOut",
+   "easeExp": 1.8,
+   "sfx": [
+    "whoosh",
+    "grave"
+   ],
+   "props": {
+    "corre": {
+     "mesa": true,
+     "bandeja": {
+      "xicara": false
+     },
+     "xicaraMesa": true
+    }
+   },
+   "agenor": {
+    "x": 0.3,
+    "z": 0.3,
+    "d": {
+     "sit": 1,
+     "sitH": 140,
+     "armL": 14,
+     "bendL": 40,
+     "armR": 22,
+     "bendR": 60,
+     "handR": "open"
+    },
+    "costas": true
+   }
+  },
+  {
+   "id": "s37_servido",
+   "t0": 75.75,
+   "t1": 77.95,
+   "descricao": "CONTRA-PLONGÉE no Polo falando baixo e firme (\"O seu café está servido, Seu Agenor\") — câmera sobe da mesa, a xícara no 1º plano",
+   "plano": "close",
+   "hud": false,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 50,
+    "roll": 4,
+    "pos": [
+     1.55,
+     0.62,
+     3.0
+    ]
+   },
+   "cameraEnd": {
+    "fov": 42,
+    "roll": -2,
+    "pos": [
+     1.45,
+     0.75,
+     2.7
+    ]
+   },
+   "lookAt": {
+    "start": [
+     1.0,
+     1.17,
+     1.42
+    ],
+    "end": [
+     1.0,
+     1.24,
+     1.42
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 1.0,
+    "z": 1.42,
+    "d": {
+     "gestoR": "bandeja",
+     "gestoK": 1,
+     "armL": 10,
+     "bendL": 16
+    },
+    "lean": 8,
+    "boca": "voz",
+    "bocaMax": 0.18
+   },
+   "face": {
+    "expr": "angry",
+    "olhar": [
+     -0.6,
+     0.15
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.5,
+   "sfx": [
+    "whoosh"
+   ],
+   "props": {
+    "corre": {
+     "mesa": true,
+     "bandeja": {
+      "xicara": false
+     },
+     "xicaraMesa": true
+    }
+   }
+  },
+  {
+   "id": "s38_dinheiro",
+   "t0": 77.95,
+   "t1": 79.45,
+   "descricao": "DIAGONAL COM OS DOIS: o Polo se inclina por cima da mesa (\"E o seu dinheiro vai estar...\") — PUSH-IN agressivo; o placar pulsa no ALUGUEL",
+   "plano": "medio",
+   "hud": true,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 58,
+    "roll": -3,
+    "pos": [
+     -0.6,
+     1.2,
+     2.9
+    ]
+   },
+   "cameraEnd": {
+    "fov": 50,
+    "roll": 2,
+    "pos": [
+     -0.35,
+     1.18,
+     2.4
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.8,
+     1.15,
+     0.95
+    ],
+    "end": [
+     0.8,
+     1.18,
+     0.95
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 1.0,
+    "z": 1.42,
+    "d": {
+     "gestoR": "bandeja",
+     "gestoK": 1,
+     "armL": 10,
+     "bendL": 16
+    },
+    "lean": 12,
+    "boca": "voz",
+    "bocaMax": 0.2
+   },
+   "face": {
+    "expr": "angry",
+    "olhar": [
+     -0.7,
+     0.2
+    ]
+   },
+   "ease": "in",
+   "easeExp": 1.6,
+   "sfx": [
+    "whoosh",
+    "batida"
+   ],
+   "props": {
+    "corre": {
+     "mesa": true,
+     "bandeja": {
+      "xicara": false
+     },
+     "xicaraMesa": true
+    }
+   },
+   "agenor": {
+    "x": 0.3,
+    "z": 0.3,
+    "d": {
+     "sit": 1,
+     "sitH": 140,
+     "armL": 14,
+     "bendL": 40,
+     "armR": 22,
+     "bendR": 60,
+     "handR": "open"
+    },
+    "expr": "neutral",
+    "olhar": [
+     0.6,
+     -0.1
+    ]
+   },
+   "figurantes": [
+    {
+     "cast": "gelo0",
+     "x": -1.87,
+     "z": 0.77,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.4,
+      "expr": "neutral",
+      "armL": 30,
+      "bendL": 90,
+      "armR": 20,
+      "bendR": 60
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo3",
+     "x": 1.56,
+     "z": -0.16,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.3,
+      "expr": "neutral",
+      "armL": 20,
+      "bendL": 60,
+      "armR": 34,
+      "bendR": 100
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo4",
+     "x": 2.38,
+     "z": 1.28,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.5,
+      "expr": "neutral",
+      "armL": 22,
+      "bendL": 70,
+      "armR": 22,
+      "bendR": 70
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo6",
+     "x": -3.26,
+     "z": 0.9,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.5,
+      "expr": "neutral",
+      "armL": 26,
+      "bendL": 80,
+      "armR": 18,
+      "bendR": 50
+     },
+     "tremor": 0.0
+    }
+   ]
+  },
+  {
+   "id": "s39_ate_sexta",
+   "t0": 79.45,
+   "t1": 81.25,
+   "descricao": "CLOSE no Seu Agenor sentado, o sorriso some por um instante (\"na sua mão antes de sexta\") — push-in lateral",
+   "plano": "close",
+   "hud": false,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 44,
+    "roll": 3,
+    "pos": [
+     -0.55,
+     1.12,
+     1.75
+    ]
+   },
+   "cameraEnd": {
+    "fov": 38,
+    "roll": -3,
+    "pos": [
+     -0.3,
+     1.13,
+     1.4
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.3,
+     1.12,
+     0.3
+    ],
+    "end": [
+     0.3,
+     1.13,
+     0.3
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 1.0,
+    "z": 1.42,
+    "d": {
+     "gestoR": "bandeja",
+     "gestoK": 1,
+     "armL": 10,
+     "bendL": 16
+    },
+    "lean": 3
+   },
+   "face": {
+    "expr": "angry"
+   },
+   "ease": "in",
+   "easeExp": 1.5,
+   "sfx": [
+    "whoosh",
+    "tic"
+   ],
+   "props": {
+    "corre": {
+     "mesa": true,
+     "xicaraMesa": true
+    }
+   },
+   "agenor": {
+    "x": 0.3,
+    "z": 0.3,
+    "d": {
+     "sit": 1,
+     "sitH": 140,
+     "armL": 14,
+     "bendL": 40,
+     "armR": 22,
+     "bendR": 60,
+     "handR": "open"
+    },
+    "expr": "neutral",
+    "olhar": [
+     0.7,
+     -0.15
+    ]
+   }
+  },
+  {
+   "id": "s40_riu",
+   "t0": 81.25,
+   "t1": 82.55,
+   "descricao": "CONTRA-PLONGÉE no Seu Agenor GARGALHANDO (\"Ele riu\"), câmera baixa girando",
+   "plano": "close",
+   "hud": false,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 54,
+    "roll": -6,
+    "pos": [
+     -1.15,
+     0.5,
+     0.5
+    ]
+   },
+   "cameraEnd": {
+    "fov": 46,
+    "roll": 4,
+    "pos": [
+     -0.85,
+     0.58,
+     0.4
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.3,
+     1.1,
+     0.3
+    ],
+    "end": [
+     0.3,
+     1.14,
+     0.3
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 1.0,
+    "z": 1.42,
+    "d": {
+     "gestoR": "bandeja",
+     "gestoK": 1,
+     "armL": 10,
+     "bendL": 16
+    },
+    "lean": 3
+   },
+   "face": {
+    "expr": "angry"
+   },
+   "ease": "out",
+   "easeExp": 1.5,
+   "sfx": [
+    "gargalhada",
+    "whoosh"
+   ],
+   "shake": {
+    "frames": 4,
+    "amp": 0.01,
+    "em": 0.05
+   },
+   "semPolo": true,
+   "props": {
+    "corre": {
+     "mesa": true,
+     "xicaraMesa": true
+    }
+   },
+   "agenor": {
+    "x": 0.3,
+    "z": 0.3,
+    "d": {
+     "sit": 1,
+     "sitH": 140,
+     "armL": 14,
+     "bendL": 40,
+     "armR": 22,
+     "bendR": 60,
+     "handR": "open"
+    },
+    "expr": "laugh",
+    "rosna": true
+   }
+  },
+  {
+   "id": "s41_joga_nota",
+   "t0": 82.55,
+   "t1": 84.25,
+   "descricao": "DIAGONAL BAIXA com os dois: o Seu Agenor tira a nota amassada e JOGA no chão, aos pés do Polo (\"jogou uma nota amassada de R$ 5\")",
+   "plano": "medio",
+   "hud": true,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 58,
+    "roll": 3,
+    "pos": [
+     -0.8,
+     0.7,
+     2.6
+    ]
+   },
+   "cameraEnd": {
+    "fov": 54,
+    "roll": -2,
+    "pos": [
+     -0.4,
+     0.62,
+     2.3
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.6,
+     0.85,
+     0.9
+    ],
+    "end": [
+     0.9,
+     0.5,
+     1.3
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 1.0,
+    "z": 1.42,
+    "d": {
+     "gestoR": "bandeja",
+     "gestoK": 1,
+     "armL": 10,
+     "bendL": 16
+    },
+    "lean": 3
+   },
+   "face": {
+    "expr": "angry",
+    "olhar": [
+     -0.3,
+     0.4
+    ]
+   },
+   "ease": "inOut",
+   "easeExp": 1.6,
+   "sfx": [
+    "whoosh",
+    "papel_amassa"
+   ],
+   "props": {
+    "corre": {
+     "mesa": true,
+     "xicaraMesa": true,
+     "nota": {
+      "de": "agenor",
+      "para": [
+       1.22,
+       1.68
+      ],
+      "t0": 0.55,
+      "dur": 0.75,
+      "rot": 0.7
+     }
+    }
+   },
+   "agenor": {
+    "x": 0.3,
+    "z": 0.3,
+    "d": {
+     "sit": 1,
+     "sitH": 140,
+     "armL": 14,
+     "bendL": 40,
+     "armR": 22,
+     "bendR": 60,
+     "handR": "fist"
+    },
+    "expr": "smug",
+    "kf": {
+     "armR": [
+      [
+       0,
+       22
+      ],
+      [
+       0.35,
+       70
+      ],
+      [
+       0.6,
+       120
+      ],
+      [
+       0.9,
+       40
+      ]
+     ],
+     "bendR": [
+      [
+       0,
+       60
+      ],
+      [
+       0.4,
+       90
+      ],
+      [
+       0.6,
+       10
+      ],
+      [
+       0.9,
+       40
+      ]
+     ]
+    }
+   },
+   "figurantes": [
+    {
+     "cast": "gelo0",
+     "x": -1.87,
+     "z": 0.77,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.4,
+      "expr": "neutral",
+      "armL": 30,
+      "bendL": 90,
+      "armR": 20,
+      "bendR": 60
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo3",
+     "x": 1.56,
+     "z": -0.16,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.3,
+      "expr": "neutral",
+      "armL": 20,
+      "bendL": 60,
+      "armR": 34,
+      "bendR": 100
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo4",
+     "x": 2.38,
+     "z": 1.28,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.5,
+      "expr": "neutral",
+      "armL": 22,
+      "bendL": 70,
+      "armR": 22,
+      "bendR": 70
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo6",
+     "x": -3.26,
+     "z": 0.9,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.5,
+      "expr": "neutral",
+      "armL": 26,
+      "bendL": 80,
+      "armR": 18,
+      "bendR": 50
+     },
+     "tremor": 0.0
+    }
+   ]
+  },
+  {
+   "id": "s42_nota_cai",
+   "t0": 84.25,
+   "t1": 86.05,
+   "descricao": "INSERT — PLONGÉE DE CIMA PARA BAIXO: a nota de R$ 5 amassada cai e quica no piso xadrez, ao lado do tênis branco do Polo",
+   "plano": "insert",
+   "hud": false,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 46,
+    "roll": 8,
+    "pos": [
+     1.45,
+     1.25,
+     2.1
+    ]
+   },
+   "cameraEnd": {
+    "fov": 38,
+    "roll": -4,
+    "pos": [
+     1.3,
+     0.85,
+     1.95
+    ]
+   },
+   "lookAt": {
+    "start": [
+     1.2,
+     0.02,
+     1.6
+    ],
+    "end": [
+     1.18,
+     0.02,
+     1.6
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 1.0,
+    "z": 1.42,
+    "d": {
+     "gestoR": "bandeja",
+     "gestoK": 1,
+     "armL": 10,
+     "bendL": 16
+    },
+    "lean": 3
+   },
+   "face": {
+    "expr": "angry"
+   },
+   "ease": "in",
+   "easeExp": 1.5,
+   "sfx": [
+    "papel_cai",
+    "impacto_suave"
+   ],
+   "props": {
+    "corre": {
+     "mesa": true,
+     "xicaraMesa": true,
+     "nota": {
+      "de": [
+       1.12,
+       0.95,
+       1.55
+      ],
+      "para": [
+       1.22,
+       1.68
+      ],
+      "t0": 0.0,
+      "dur": 0.55,
+      "rot": 0.7
+     }
+    }
+   }
+  },
+  {
+   "id": "s43_fica_troco",
+   "t0": 86.05,
+   "t1": 87.85,
+   "descricao": "MACRO no Seu Agenor debochando (\"Fica com o troco\"): push-in com roll, sorriso torto",
+   "plano": "close",
+   "hud": false,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 42,
+    "roll": 5,
+    "pos": [
+     0.0,
+     1.15,
+     1.75
+    ]
+   },
+   "cameraEnd": {
+    "fov": 36,
+    "roll": -3,
+    "pos": [
+     0.15,
+     1.15,
+     1.4
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.3,
+     1.13,
+     0.3
+    ],
+    "end": [
+     0.3,
+     1.15,
+     0.3
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 1.0,
+    "z": 1.42,
+    "d": {
+     "gestoR": "bandeja",
+     "gestoK": 1,
+     "armL": 10,
+     "bendL": 16
+    },
+    "lean": 3
+   },
+   "face": {
+    "expr": "angry"
+   },
+   "ease": "in",
+   "easeExp": 1.5,
+   "sfx": [
+    "whoosh",
+    "risinho"
+   ],
+   "props": {
+    "corre": {
+     "mesa": true,
+     "xicaraMesa": true
+    }
+   },
+   "agenor": {
+    "x": 0.3,
+    "z": 0.3,
+    "d": {
+     "sit": 1,
+     "sitH": 140,
+     "armL": 14,
+     "bendL": 40,
+     "armR": 22,
+     "bendR": 60,
+     "handR": "open"
+    },
+    "expr": "smug",
+    "rosna": true,
+    "olhar": [
+     0.6,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "s44_nao_peguei",
+   "t0": 87.85,
+   "t1": 89.5,
+   "descricao": "INSERT — DOLLY RENTE AO CHÃO: a nota amassada no 1º plano, nítida; o tênis do Polo parado atrás, sem se abaixar (\"Eu não peguei a nota\")",
+   "plano": "insert",
+   "hud": false,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 44,
+    "roll": -2,
+    "pos": [
+     2.0,
+     0.12,
+     2.15
+    ]
+   },
+   "cameraEnd": {
+    "fov": 40,
+    "roll": 2,
+    "pos": [
+     1.75,
+     0.14,
+     2.3
+    ]
+   },
+   "lookAt": {
+    "start": [
+     1.22,
+     0.05,
+     1.68
+    ],
+    "end": [
+     1.1,
+     0.15,
+     1.5
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 1.0,
+    "z": 1.42,
+    "d": {
+     "gestoR": "bandeja",
+     "gestoK": 1,
+     "armL": 10,
+     "bendL": 16
+    },
+    "lean": 3
+   },
+   "face": {
+    "expr": "angry"
+   },
+   "ease": "inOut",
+   "easeExp": 1.6,
+   "sfx": [
+    "grave",
+    "tic"
+   ],
+   "props": {
+    "corre": {
+     "mesa": true,
+     "xicaraMesa": true,
+     "nota": {
+      "para": [
+       1.22,
+       1.68
+      ],
+      "rot": 0.7
+     }
+    }
+   }
+  },
+  {
+   "id": "s45_vira_costas",
+   "t0": 89.5,
+   "t1": 91.7,
+   "descricao": "O Polo VIRA AS COSTAS e sai andando até o fundo; a câmera fica baixa atrás da nota esquecida no chão e o Polo sai de quadro (\"só virei as costas\")",
+   "plano": "aberto",
+   "hud": true,
+   "cena": "cafe",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 56,
+    "roll": 2,
+    "pos": [
+     1.8,
+     0.62,
+     2.75
+    ]
+   },
+   "cameraEnd": {
+    "fov": 58,
+    "roll": -2,
+    "pos": [
+     1.6,
+     0.72,
+     2.9
+    ]
+   },
+   "lookAt": {
+    "start": [
+     1.2,
+     0.3,
+     1.5
+    ],
+    "end": [
+     0.6,
+     0.9,
+     -1.2
+    ]
+   },
+   "pose": {
+    "tipo": "correr",
+    "corre": false,
+    "vista": "costas",
+    "x0": 1.0,
+    "z0": 1.42,
+    "x1": 0.1,
+    "z1": -2.3,
+    "passo": 1.2,
+    "ease": "inOut"
+   },
+   "face": {
+    "expr": "neutral"
+   },
+   "ease": "inOut",
+   "easeExp": 1.6,
+   "sfx": [
+    "passos",
+    "ambiente_cafe"
+   ],
+   "props": {
+    "corre": {
+     "mesa": true,
+     "xicaraMesa": true,
+     "nota": {
+      "para": [
+       1.22,
+       1.68
+      ],
+      "rot": 0.7
+     }
+    }
+   },
+   "agenor": {
+    "x": 0.3,
+    "z": 0.3,
+    "d": {
+     "sit": 1,
+     "sitH": 140,
+     "armL": 14,
+     "bendL": 40,
+     "armR": 22,
+     "bendR": 60,
+     "handR": "open"
+    },
+    "expr": "neutral",
+    "olhar": [
+     0.6,
+     -0.1
+    ]
+   },
+   "figurantes": [
+    {
+     "cast": "gelo0",
+     "x": -1.87,
+     "z": 0.77,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.4,
+      "expr": "neutral",
+      "armL": 30,
+      "bendL": 90,
+      "armR": 20,
+      "bendR": 60
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo3",
+     "x": 1.56,
+     "z": -0.16,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.3,
+      "expr": "neutral",
+      "armL": 20,
+      "bendL": 60,
+      "armR": 34,
+      "bendR": 100
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo4",
+     "x": 2.38,
+     "z": 1.28,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": -0.5,
+      "expr": "neutral",
+      "armL": 22,
+      "bendL": 70,
+      "armR": 22,
+      "bendR": 70
+     },
+     "tremor": 0.0
+    },
+    {
+     "cast": "gelo6",
+     "x": -3.26,
+     "z": 0.9,
+     "d": {
+      "sit": 1,
+      "sitH": 140,
+      "face": 0.5,
+      "expr": "neutral",
+      "armL": 26,
+      "bendL": 80,
+      "armR": 18,
+      "bendR": 50
+     },
+     "tremor": 0.0
+    }
+   ]
+  },
+  {
+   "id": "s46_sai_125",
+   "t0": 91.7,
+   "t1": 94.2,
+   "descricao": "RUA (entardecer) — o Polo SAI DO CAFÉ vindo para a câmera com R$ 125 em leque na mão; dolly recuando. O PLACAR SOBE para R$ 125 | FALTAM R$ 475 (2 DIAS)",
+   "plano": "medio",
+   "hud": true,
+   "cena": "rua",
+   "timeOfDay": "entardecer",
+   "cameraStart": {
+    "fov": 56,
+    "roll": -2,
+    "pos": [
+     0.35,
+     1.05,
+     0.9
+    ]
+   },
+   "cameraEnd": {
+    "fov": 52,
+    "roll": 2,
+    "pos": [
+     0.4,
+     1.0,
+     2.1
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.3,
+     1.0,
+     -2.6
+    ],
+    "end": [
+     0.3,
+     1.0,
+     -0.5
+    ]
+   },
+   "pose": {
+    "tipo": "correr",
+    "corre": false,
+    "vista": "frente",
+    "x0": 0.3,
+    "x1": 0.3,
+    "z0": -3.8,
+    "z1": -1.3,
+    "passo": 1.25,
+    "ease": "out"
+   },
+   "face": {
+    "expr": "neutral"
+   },
+   "ease": "out",
+   "easeExp": 1.5,
+   "sfx": [
+    "whoosh",
+    "passos",
+    "moedas",
+    "subida"
+   ],
+   "props": {
+    "corre": {
+     "leque": {
+      "valores": [
+       100,
+       20,
+       5
+      ],
+      "esc": 1.0,
+      "dy": 0.02,
+      "t0": 0.6,
+      "abre": 0.4,
+      "leque": 0.34
+     }
+    }
+   }
+  },
+  {
+   "id": "s47_ideia",
+   "t0": 94.2,
+   "t1": 96.95,
+   "descricao": "CONTRA-PLONGÉE no Polo, peito para cima, olhar firme para longe (\"E uma ideia que ia virar esse jogo\") — push-in, céu do fim de tarde atrás",
+   "plano": "medio",
+   "hud": true,
+   "cena": "rua",
+   "timeOfDay": "entardecer",
+   "cameraStart": {
+    "fov": 52,
+    "roll": 4,
+    "pos": [
+     0.85,
+     0.55,
+     0.3
+    ]
+   },
+   "cameraEnd": {
+    "fov": 44,
+    "roll": -2,
+    "pos": [
+     0.7,
+     0.68,
+     -0.05
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.3,
+     1.38,
+     -1.3
+    ],
+    "end": [
+     0.3,
+     1.43,
+     -1.3
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 0.3,
+    "z": -1.3,
+    "d": {
+     "armL": 10,
+     "bendL": 16,
+     "armR": 12,
+     "bendR": 18
+    },
+    "lean": 3
+   },
+   "face": {
+    "expr": "angry",
+    "olhar": [
+     0.4,
+     -0.25
+    ]
+   },
+   "ease": "in",
+   "easeExp": 1.5,
+   "sfx": [
+    "whoosh",
+    "grave_sobe"
+   ]
+  },
+  {
+   "id": "s48_poca",
+   "t0": 96.95,
+   "t1": 98.85,
+   "descricao": "BECO (noite) — INSERT RENTE À POÇA: o tênis do Polo pisa a água e o reflexo dele treme; câmera no chão (\"Porque na hora em que eu saí pro bico à noite\")",
+   "plano": "insert",
+   "hud": false,
+   "cena": "beco",
+   "timeOfDay": "noite",
+   "cameraStart": {
+    "fov": 50,
+    "roll": -3,
+    "pos": [
+     0.95,
+     0.12,
+     1.75
+    ]
+   },
+   "cameraEnd": {
+    "fov": 44,
+    "roll": 2,
+    "pos": [
+     0.75,
+     0.14,
+     1.45
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.2,
+     0.15,
+     0.4
+    ],
+    "end": [
+     0.15,
+     0.3,
+     -0.2
+    ]
+   },
+   "pose": {
+    "tipo": "correr",
+    "corre": false,
+    "vista": "costas",
+    "x0": 0.25,
+    "z0": 1.6,
+    "x1": 0.15,
+    "z1": -0.9,
+    "passo": 1.15
+   },
+   "face": {
+    "expr": "neutral"
+   },
+   "ease": "lin",
+   "easeExp": 1.0,
+   "sfx": [
+    "whoosh",
+    "passo_agua",
+    "chuva_fina"
+   ],
+   "props": {
+    "corre": {
+     "carro": {
+      "x": 0.45,
+      "z": -12.6,
+      "rot": 0.0,
+      "farol": 1.0
+     }
+    }
+   }
+  },
+  {
+   "id": "s49_sombra",
+   "t0": 98.85,
+   "t1": 100.15,
+   "descricao": "O Polo PARADO NA SOMBRA, de costas no 1º plano, entre os latões; lá no fundo, o vulto do Seu Agenor ao lado de um carro preto de faróis acesos — push-in lento por cima do ombro (\"eu vi quem estava esperando...\")",
+   "plano": "aberto",
+   "hud": false,
+   "cena": "beco",
+   "timeOfDay": "noite",
+   "cameraStart": {
+    "fov": 50,
+    "roll": -2,
+    "pos": [
+     0.3,
+     1.5,
+     0.4
+    ]
+   },
+   "cameraEnd": {
+    "fov": 44,
+    "roll": 2,
+    "pos": [
+     0.25,
+     1.45,
+     -0.3
+    ]
+   },
+   "lookAt": {
+    "start": [
+     -0.2,
+     1.0,
+     -10.8
+    ],
+    "end": [
+     -0.25,
+     1.0,
+     -11.0
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 0.72,
+    "z": -1.9,
+    "vista": "costas",
+    "d": {
+     "armL": 10,
+     "bendL": 16,
+     "armR": 10,
+     "bendR": 16
+    }
+   },
+   "face": {
+    "expr": "neutral"
+   },
+   "ease": "inOut",
+   "easeExp": 1.6,
+   "sfx": [
+    "motor_ligado",
+    "chuva_fina",
+    "grave"
+   ],
+   "tint": {
+    "cor": "#4a4462",
+    "forca": 0.7
+   },
+   "props": {
+    "corre": {
+     "carro": {
+      "x": 0.45,
+      "z": -12.6,
+      "rot": 0.0,
+      "farol": 1.0
+     }
+    }
+   },
+   "agenor": {
+    "x": -0.75,
+    "z": -10.4,
+    "x1": -0.55,
+    "z1": -11.0,
+    "anda": 1.3,
+    "expr": "neutral",
+    "lean": 0,
+    "braco": 12,
+    "cotovelo": 18,
+    "costas": true
+   }
+  },
+  {
+   "id": "s50_carro_preto",
+   "t0": 100.15,
+   "t1": 101.08,
+   "descricao": "INSERT — PUSH-IN AGRESSIVO nos faróis e no para-brisa do carro preto: a silhueta de quem espera lá dentro, de chapéu (\"dentro de um carro preto\")",
+   "plano": "insert",
+   "hud": false,
+   "cena": "beco",
+   "timeOfDay": "noite",
+   "cameraStart": {
+    "fov": 48,
+    "roll": 3,
+    "pos": [
+     0.9,
+     1.0,
+     -7.4
+    ]
+   },
+   "cameraEnd": {
+    "fov": 36,
+    "roll": -3,
+    "pos": [
+     0.4,
+     1.12,
+     -9.4
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.25,
+     1.05,
+     -12.3
+    ],
+    "end": [
+     0.1,
+     1.15,
+     -12.6
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 0.95,
+    "z": -2.0,
+    "vista": "costas"
+   },
+   "face": {
+    "expr": "neutral"
+   },
+   "ease": "in",
+   "easeExp": 1.8,
+   "sfx": [
+    "impacto_grave",
+    "motor_ligado"
+   ],
+   "semPolo": true,
+   "shake": {
+    "frames": 5,
+    "amp": 0.012,
+    "em": 0.7
+   },
+   "props": {
+    "corre": {
+     "carro": {
+      "x": 0.45,
+      "z": -12.6,
+      "rot": 0.0,
+      "farol": 1.0
+     }
+    }
+   },
+   "tint": {
+    "cor": "#4a4462",
+    "forca": 0.7
+   },
+   "agenor": {
+    "x": -0.4,
+    "z": -11.2,
+    "expr": "neutral",
+    "lean": 0,
+    "braco": 12,
+    "cotovelo": 18,
+    "costas": true
+   }
+  },
+  {
+   "id": "s51_card_final",
+   "t0": 101.08,
+   "t1": 101.88,
+   "descricao": "CARD FINAL — corte seco para tela preta com texto branco centralizado: \"EP. 02 — CONTINUA NO EP. 03\" (desenhado pela camada 2D)",
+   "plano": "card",
+   "hud": false,
+   "cena": "beco",
+   "timeOfDay": "noite",
+   "cameraStart": {
+    "fov": 48,
+    "roll": 0,
+    "pos": [
+     0.9,
+     1.0,
+     -7.4
+    ]
+   },
+   "cameraEnd": {
+    "fov": 48,
+    "roll": 0,
+    "pos": [
+     0.88,
+     1.0,
+     -7.45
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.25,
+     1.05,
+     -12.3
+    ],
+    "end": [
+     0.25,
+     1.05,
+     -12.3
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 0.95,
+    "z": -2.0,
+    "vista": "costas"
+   },
+   "face": {
+    "expr": "neutral"
+   },
+   "ease": "inOut",
+   "easeExp": 1.8,
+   "sfx": [
+    "corte_seco"
+   ],
+   "semPolo": true,
+   "card": true
+  }
+ ]
+}

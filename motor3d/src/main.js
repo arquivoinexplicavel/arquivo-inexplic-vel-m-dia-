@@ -32,6 +32,7 @@ if (CIN && CIN.articulacao && Q.get('articulacao') !== 'off') { if (!person.__ri
 // Visual v3 (luz física, sombras, PBR, névoa, glow; ver motor3d/visual_v3.js): "cinema": { "visual": "v3" } no JSON. ?visual=v3 liga, ?visual=off desliga (A/B com o mesmo JSON).
 const V3 = Q.get('visual') === 'off' ? false : (Q.get('visual') === 'v3' || !!(CIN && CIN.visual === 'v3'));
 Polo3D.modoV3 = V3;
+globalThis.__PROPS_CORRE = !!(CFG && CFG.propsCorre);   // adereços de "O Corre do Polo" (src/props_corre.js): só com a flag no JSON
 const CENA_PADRAO = Q.get('cena') || CFG?.cena || 'rua', HORA_PADRAO = Q.get('hora') || CFG?.timeOfDay || 'noite';
 await document.fonts.load('700 100px Fredoka');
 

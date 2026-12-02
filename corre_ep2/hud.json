@@ -1,0 +1,17 @@
+{
+  "nome": "HUD do Ep. 2 de 'O Corre do Polo' — placar de dinheiro no topo (só nos shots com \"hud\": true do JSON) + card final. Sem verde: vermelho, âmbar, dourado, branco e preto.",
+  "saldo": [
+    { "t0": 0.00,  "t1": 92.34, "tipo": "fixo",  "valor": 65,  "cor": "dourado" },
+    { "t0": 92.34, "t1": 93.58, "tipo": "anima", "de": 65, "ate": 125, "cor": "ambar", "passos": 12, "descricao": "'com R$ 125 no bolso' (92,34–93,58): sobe em âmbar, moeda a moeda" },
+    { "t0": 93.58, "t1": 101.88, "tipo": "fixo", "valor": 125, "cor": "dourado" }
+  ],
+  "direita": [
+    { "t0": 0.00,  "t1": 93.00, "texto": "3 DIAS", "cor": "vermelho" },
+    { "t0": 93.00, "t1": 101.88, "texto": "FALTAM R$ 475 (2 DIAS)", "cor": "ambar", "vira": true }
+  ],
+  "pulsos": [
+    { "t": 1.20, "alvo": "saldo" }, { "t": 2.54, "alvo": "direita" }, { "t": 15.52, "alvo": "direita" }, { "t": 26.94, "alvo": "saldo" },
+    { "t": 63.98, "alvo": "saldo" }, { "t": 78.36, "alvo": "direita" }, { "t": 93.00, "alvo": "direita" }
+  ],
+  "card": { "t0": 101.08, "texto": ["EP. 02 —", "CONTINUA NO EP. 03"] }
+}

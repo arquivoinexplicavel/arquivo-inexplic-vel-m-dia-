@@ -5,6 +5,7 @@
 //   shot.fila       = { x, z0, z1, n, seed, vista:'lado'|'costas'|'frente', face, tremor, tamanho }  (fila de gente com frio no metrô)
 const smooth = u => u * u * (3 - 2 * u);
 const osc = (hz, t, ph = 0) => Math.sin(2 * Math.PI * hz * t + ph);
+const kfAg = (s, ks) => { if (s <= ks[0][0]) return ks[0][1]; for (let i = 1; i < ks.length; i++) if (s <= ks[i][0]) { const u = (s - ks[i - 1][0]) / (ks[i][0] - ks[i - 1][0]), e = u * u * (3 - 2 * u); return ks[i - 1][1] + (ks[i][1] - ks[i - 1][1]) * e; } return ks[ks.length - 1][1]; };
 const K = 1.75 / 462;                                              // M_POR_UNID do polo3d.js (unidade 2D → metros)
 
 export function registrarElenco() {
@@ -38,7 +39,18 @@ export function agenorEstado(shot, t) {
     headTilt: (P.inclina ?? -3) + 2.2 * osc(0.45, s), tilt: 1.6 * osc(0.6, s) + (P.tilt ?? 2), squash: 0.01 * osc(1.1, s) };
   const st = { x: P.x, z: P.z, view: 'front', yaw: 0, hop: P.hop ?? 0, roll: 0.4 * Math.PI / 180 * osc(0.7, s), sx: 1, sy: 1 + 0.007 * osc(0.5, s), lean: lean * Math.PI / 180, extra: '', macro: false, d, visivel: ap > 0 };
   st.sx = st.sy = 1;                                                                                  // aparece: sem escala (o corte seco do shot já é a "entrada")
-  st.extra = agenorExtra(d, t);
+  // "O Corre do Polo" Ep. 2 (opt-in; sem estes campos nada muda): P.d = opções do person() por cima (sit, expr, braços…); P.kf = { chave: [[s,v],…] };
+  // P.x1/P.z1 = caminha até lá (passo preso à distância, pé não escorrega); P.costas = vista de costas (sem bigode/sobrancelha desenhados por cima).
+  if (P.d) Object.assign(d, P.d);
+  if (P.kf) for (const k in P.kf) d[k] = kfAg(s, P.kf[k]);
+  if (P.x1 !== undefined || P.z1 !== undefined) {
+    const dur = (P.anda ?? (shot.t1 - shot.t0)), e = smooth(clamp((s - (P.andaEm ?? 0)) / dur)), x1 = P.x1 ?? P.x, z1 = P.z1 ?? P.z;
+    st.x = P.x + (x1 - P.x) * e; st.z = P.z + (z1 - P.z) * e;
+    const dist = Math.hypot(st.x - P.x, st.z - P.z), fase = 2 * Math.PI * dist / (P.passo ?? 1.1);
+    if (e > 0 && e < 1) { d.walk = fase; d.armL = 18 + 16 * Math.sin(fase); st.hop = 0.012 * Math.abs(Math.sin(fase)); st.roll = 1.2 * Math.PI / 180 * Math.sin(fase); }
+  }
+  if (P.costas) { d.back = true; d.face = 0; }
+  st.extra = P.costas ? '' : agenorExtra(d, t);
   st.mao = maoPos(d, 1, 1.16);
   st.bal = bal;
   return st;

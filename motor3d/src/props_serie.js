@@ -22,7 +22,7 @@ function canvasTex(w, h, draw) {
 
 // ------------------------------------------------------------------------------------------------ nota de real (canvas, sem contorno preto)
 const NOTAS = { 2: ['#7fa8e6', '#4f78b8', '#2a4a86'], 5: ['#b49cdc', '#8a6ab8', '#5a3a8a'], 10: ['#eb9480', '#c46a56', '#7a2e22'], 20: ['#f2c060', '#c8923a', '#7a5214'], 50: ['#dba462', '#b27a3c', '#6a3e16'], 100: ['#8eb4e0', '#5f86b8', '#2c4a78'] };
-function texNota(v, glow = 0) {
+export function texNota(v, glow = 0) {
   const [c0, c1, c2] = NOTAS[v];
   return canvasTex(512, 244, (g, w, h) => {
     g.fillStyle = c0; g.beginPath(); g.roundRect(4, 4, w - 8, h - 8, 22); g.fill();

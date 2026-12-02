@@ -1,0 +1,28 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>capa corre_ep2</title>
+<style>
+@font-face{font-family:'Fredoka';font-weight:700;src:url(../../padrao/web/fonts/fredoka-latin-700-normal.woff2) format('woff2')}
+html,body{margin:0;background:#000}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Capa do Ep. 2 de "O Corre do Polo": quadro 3D do confronto + título no QUADRADO CENTRAL (y 420–1500, o recorte 1:1 do perfil) + placar. Só vermelho/âmbar/dourado/branco/preto: zero verde.
+const g = document.getElementById('c').getContext('2d'); const BRANCO = '#f2f2ff', PRETO = '#240a0f';
+window.capa = async (src) => {
+  await document.fonts.load('700 100px Fredoka');
+  const img = new Image(); img.src = src; await img.decode(); g.drawImage(img, 0, 0, 1080, 1920);
+  const gr = g.createRadialGradient(540, 960, 520, 540, 960, 1150); gr.addColorStop(0, 'rgba(255,58,46,0)'); gr.addColorStop(1, 'rgba(120,10,20,0.5)'); g.fillStyle = gr; g.fillRect(0, 0, 1080, 1920);
+  g.textAlign = 'center'; g.lineJoin = 'round'; g.miterLimit = 2;
+  // placar (mesmo visual do vídeo), no topo do quadrado central
+  g.save(); g.translate(540, 330); g.font = '700 58px Fredoka'; const parts = [['SALDO: ', 'rgba(255,255,255,0.92)'], ['R$ 65', '#ffd24a'], ['  |  ', 'rgba(255,255,255,0.55)'], ['3 DIAS', '#ff4a3c']];
+  const tot = parts.reduce((m, p) => m + g.measureText(p[0]).width, 0), w = tot + 90;
+  g.shadowColor = 'rgba(255,170,50,0.9)'; g.shadowBlur = 30; g.fillStyle = 'rgba(20,6,10,0.82)'; g.beginPath(); g.roundRect(-w / 2, -60, w, 120, 46); g.fill();
+  g.lineWidth = 7; g.strokeStyle = '#ffd24a'; g.stroke(); g.shadowBlur = 0; g.textAlign = 'left'; let x = -tot / 2;
+  for (const [t, c] of parts) { g.fillStyle = c; g.fillText(t, x, 20); x += g.measureText(t).width; } g.restore();
+  // título
+  g.textAlign = 'center';
+  for (const [txt, y, cor, fs] of [['A HUMILHAÇÃO', 1340, BRANCO, 120], ['NO CAFÉ', 1480, '#ffb81f', 160]]) {
+    g.font = `700 ${fs}px Fredoka`; g.lineWidth = Math.round(fs * 0.2); g.strokeStyle = PRETO; g.strokeText(txt, 540, y); g.fillStyle = cor; g.fillText(txt, 540, y);
+  }
+};
+window.pronto = true;
+</script></body></html>
