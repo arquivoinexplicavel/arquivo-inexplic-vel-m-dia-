@@ -1,0 +1,2113 @@
+{
+ "nome": "O Contador de Palavras",
+ "premissa": "Polo quer voltar pra casa. Aqui \"casa\" é o vínculo com o irmão (a família). AFASTA: gastar as 100 palavras do dia com desconhecidos (s03–s10) e a trava no 3 (s17). APROXIMA: usar as últimas 3 palavras no irmão — \"Tô indo aí\" (s20) — e correr até ele (s21–s22).",
+ "cena": "apartamento",
+ "timeOfDay": "noite",
+ "fps": 30,
+ "duracao": 57.42,
+ "unidades": "metros; 1 u = 1 m; Polo mede 1,75 m",
+ "audio": "ep6_contador/input/voiceover_original.wav (somente leitura) — 57,42 s, 24 kHz mono; 1723 quadros a 30 fps",
+ "fala": [
+  [
+   0.02,
+   1.86
+  ],
+  [
+   2.18,
+   2.56
+  ],
+  [
+   2.92,
+   4.72
+  ],
+  [
+   5.42,
+   7.82
+  ],
+  [
+   8.2,
+   14.24
+  ],
+  [
+   14.7,
+   23.68
+  ],
+  [
+   24.54,
+   27.22
+  ],
+  [
+   28.0,
+   32.7
+  ],
+  [
+   33.22,
+   33.42
+  ],
+  [
+   33.88,
+   35.08
+  ],
+  [
+   35.4,
+   36.92
+  ],
+  [
+   37.5,
+   38.9
+  ],
+  [
+   39.82,
+   40.2
+  ],
+  [
+   40.94,
+   42.0
+  ],
+  [
+   42.34,
+   44.16
+  ],
+  [
+   44.52,
+   45.52
+  ],
+  [
+   46.4,
+   46.86
+  ],
+  [
+   48.14,
+   48.88
+  ],
+  [
+   49.5,
+   51.1
+  ],
+  [
+   52.26,
+   52.52
+  ],
+  [
+   52.96,
+   55.84
+  ],
+  [
+   56.28,
+   57.1
+  ]
+ ],
+ "cinema": {
+  "fluidez": true,
+  "tinta": "auto",
+  "ambiente": "auto",
+  "visual": "v3"
+ },
+ "shots": [
+  {
+   "id": "s01_gancho_travado",
+   "t0": 0.0,
+   "t1": 2.5,
+   "descricao": "GANCHO 0:00 — CLOSE na altura dos olhos: Polo TRAVADO, o celular aceso no peito/queixo brilhando no rosto; contador PALAVRAS: 3 piscando em vermelho no topo; push-in firme + handheld sutil + vinheta leve",
+   "cameraStart": {
+    "fov": 52,
+    "roll": -3,
+    "pos": [
+     1.2125000000000001,
+     1.2349999999999999,
+     2.5625000000000004
+    ]
+   },
+   "cameraEnd": {
+    "fov": 42,
+    "roll": 1.5,
+    "pos": [
+     0.497,
+     1.2690000000000001,
+     1.847
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.2,
+     1.37,
+     0.2
+    ],
+    "end": [
+     0.2,
+     1.35,
+     0.2
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 0.2,
+    "z": 0.2,
+    "d": {
+     "armR": 96,
+     "bendR": 122,
+     "handR": "fist",
+     "armL": 12,
+     "bendL": 18
+    },
+    "osc": {
+     "armR": [
+      2,
+      0.9,
+      0
+     ]
+    },
+    "lean": 4,
+    "boca": "voz",
+    "bocaMax": 0.2
+   },
+   "face": {
+    "expr": "surprised",
+    "olhar": [
+     0.1,
+     -0.35
+    ]
+   },
+   "ease": "inOut",
+   "easeExp": 1.8,
+   "shake": {
+    "amp": 0.04,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "ambiente_noite",
+    "celular_vibra_leve",
+    "batida"
+   ],
+   "props": {
+    "celular": {
+     "modo": "mao",
+     "lado": 1,
+     "t0": -0.3
+    }
+   },
+   "handheld": {
+    "amp": 0.006,
+    "fim": 0.012
+   },
+   "vinheta": 0.28
+  },
+  {
+   "id": "s02_gancho_irmao",
+   "t0": 2.5,
+   "t1": 5.0,
+   "descricao": "CONTRA-PLONGÉE diagonal: Polo recua com o celular (\"meu irmão me ligou chorando\"); a luz do abajur recorta o rosto; handheld cresce",
+   "cameraStart": {
+    "fov": 58,
+    "roll": 3,
+    "pos": [
+     -1.18,
+     0.31400000000000006,
+     2.06
+    ]
+   },
+   "cameraEnd": {
+    "fov": 48,
+    "roll": -2,
+    "pos": [
+     -0.21999999999999997,
+     0.496,
+     1.46
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.2,
+     1.31,
+     0.2
+    ],
+    "end": [
+     0.2,
+     1.3599999999999999,
+     0.2
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 0.2,
+    "z": 0.2,
+    "d": {
+     "armR": 118,
+     "bendR": 140,
+     "handR": "fist",
+     "armL": 14,
+     "bendL": 20
+    },
+    "kf": {
+     "armR": [
+      [
+       0,
+       96
+      ],
+      [
+       0.8,
+       124
+      ]
+     ]
+    },
+    "lean": 8,
+    "boca": "voz",
+    "bocaMax": 0.3
+   },
+   "face": {
+    "expr": "worried",
+    "olhar": [
+     0.3,
+     -0.2
+    ]
+   },
+   "ease": "inOut",
+   "easeExp": 1.7,
+   "shake": {
+    "amp": 0.05,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "whoosh",
+    "impacto_grave",
+    "ambiente_noite"
+   ],
+   "props": {
+    "celular": {
+     "modo": "mao",
+     "lado": 1,
+     "preso": true
+    }
+   },
+   "handheld": {
+    "amp": 0.006,
+    "fim": 0.016
+   },
+   "vinheta": 0.3
+  },
+  {
+   "id": "s03_regra_saida",
+   "t0": 5.0,
+   "t1": 7.4,
+   "descricao": "A REGRA — PLONGÉE LEVE, plano médio: Polo sai de casa andando para a câmera sob sol quente; a sombra dele se projeta no asfalto; contador sobe de 3 para PALAVRAS: 100",
+   "cena": "rua",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 54,
+    "roll": -2,
+    "pos": [
+     -1.2,
+     2.0,
+     0.9
+    ]
+   },
+   "cameraEnd": {
+    "fov": 50,
+    "roll": 1,
+    "pos": [
+     -0.2,
+     1.75,
+     0.5
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.5,
+     1.15,
+     -3.2
+    ],
+    "end": [
+     0.7,
+     1.3,
+     -2.5
+    ]
+   },
+   "pose": {
+    "tipo": "correr",
+    "corre": false,
+    "vista": "frente",
+    "x0": 0.2,
+    "z0": -4.2,
+    "x1": 0.75,
+    "z1": -2.5,
+    "passo": 1.25,
+    "inclina": 3,
+    "ease": "out"
+   },
+   "face": {
+    "expr": "happy"
+   },
+   "ease": "inOut",
+   "easeExp": 1.8,
+   "shake": {
+    "amp": 0.06,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "whoosh",
+    "porta_abre",
+    "passos",
+    "ambiente_rua_dia",
+    "contador_sobe"
+   ],
+   "vinheta": 0.0
+  },
+  {
+   "id": "s04_regra_gastar",
+   "t0": 7.4,
+   "t1": 9.9,
+   "descricao": "DOLLY BAIXO lateral: Polo gesticula (\"se você gastar tudo com bobagem\"), palma aberta jogando palavras fora",
+   "cena": "rua",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 58,
+    "roll": 2,
+    "pos": [
+     -3.2,
+     0.5,
+     0.2
+    ]
+   },
+   "cameraEnd": {
+    "fov": 52,
+    "roll": -2,
+    "pos": [
+     -1.0,
+     0.55,
+     0.0
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.8,
+     1.15,
+     -3.0
+    ],
+    "end": [
+     0.8,
+     1.2,
+     -3.0
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 0.8,
+    "z": -3.0,
+    "d": {
+     "armL": 12,
+     "bendL": 18,
+     "handR": "open",
+     "bendR": 90
+    },
+    "kf": {
+     "armR": [
+      [
+       0,
+       20
+      ],
+      [
+       0.5,
+       80
+      ],
+      [
+       1.1,
+       40
+      ],
+      [
+       1.7,
+       90
+      ],
+      [
+       2.5,
+       60
+      ]
+     ]
+    },
+    "osc": {
+     "tilt": [
+      2,
+      0.7,
+      0
+     ]
+    },
+    "lean": 6,
+    "boca": "voz"
+   },
+   "face": {
+    "expr": "smug",
+    "olhar": [
+     -0.4,
+     0.05
+    ]
+   },
+   "ease": "inOut",
+   "easeExp": 1.8,
+   "shake": {
+    "amp": 0.05,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "whoosh",
+    "ambiente_rua_dia",
+    "passos"
+   ]
+  },
+  {
+   "id": "s05_regra_trava",
+   "t0": 9.9,
+   "t1": 12.4,
+   "descricao": "PUSH-IN firme: \"sua boca simplesmente trava até a meia-noite\" — Polo leva a mão à boca (travada), olhos arregalados",
+   "cena": "rua",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 50,
+    "roll": -3,
+    "pos": [
+     1.9,
+     1.35,
+     -0.1
+    ]
+   },
+   "cameraEnd": {
+    "fov": 40,
+    "roll": 2,
+    "pos": [
+     1.25,
+     1.38,
+     -1.15
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.8,
+     1.45,
+     -3.0
+    ],
+    "end": [
+     0.8,
+     1.52,
+     -3.0
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 0.8,
+    "z": -3.0,
+    "d": {
+     "armL": 12,
+     "bendL": 18,
+     "handR": "open"
+    },
+    "kf": {
+     "armR": [
+      [
+       0,
+       16
+      ],
+      [
+       0.7,
+       128
+      ]
+     ],
+     "bendR": [
+      [
+       0,
+       18
+      ],
+      [
+       0.7,
+       156
+      ]
+     ]
+    },
+    "lean": 4,
+    "boca": "voz",
+    "bocaMax": 0.15
+   },
+   "face": {
+    "expr": "worried",
+    "olhar": [
+     -0.4,
+     -0.1
+    ]
+   },
+   "ease": "in",
+   "easeExp": 1.6,
+   "shake": {
+    "amp": 0.05,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "whoosh",
+    "lacre",
+    "ambiente_rua_dia"
+   ]
+  },
+  {
+   "id": "s06_regra_desperdicio",
+   "t0": 12.4,
+   "t1": 14.8,
+   "descricao": "PULL-BACK subindo (guindaste): \"e eu desperdicei o meu dia inteiro\" — o Polo fica pequeno e cabisbaixo, a sombra comprida no asfalto",
+   "cena": "rua",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 48,
+    "roll": -3,
+    "pos": [
+     -0.4,
+     1.0,
+     -0.3
+    ]
+   },
+   "cameraEnd": {
+    "fov": 62,
+    "roll": 2,
+    "pos": [
+     1.9,
+     3.1,
+     1.9
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.8,
+     1.2,
+     -3.0
+    ],
+    "end": [
+     0.8,
+     0.9,
+     -3.0
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 0.8,
+    "z": -3.0,
+    "d": {
+     "armL": 10,
+     "bendL": 16,
+     "armR": 10,
+     "bendR": 16
+    },
+    "lean": 8,
+    "boca": "voz",
+    "bocaMax": 0.2
+   },
+   "face": {
+    "expr": "sad",
+    "olhar": [
+     0,
+     0.55
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "shake": {
+    "amp": 0.05,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "whoosh",
+    "vento",
+    "ambiente_rua_dia"
+   ]
+  },
+  {
+   "id": "s07_transito",
+   "t0": 14.8,
+   "t1": 17.7,
+   "descricao": "TRÂNSITO — whip_pan da rua para o Polo discutindo irritado (punho no ar); contador cai 100 → 60; órbita de ~25°",
+   "cena": "rua",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 60,
+    "roll": -3,
+    "pos": [
+     -2.2,
+     1.2,
+     -0.5
+    ]
+   },
+   "cameraEnd": {
+    "fov": 50,
+    "roll": 2,
+    "pos": [
+     -0.6,
+     1.3,
+     -1.1
+    ]
+   },
+   "lookAt": {
+    "start": [
+     -7.0,
+     1.3,
+     -2.6
+    ],
+    "end": [
+     0.8,
+     1.35,
+     -3.0
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 0.8,
+    "z": -3.0,
+    "d": {
+     "armL": 100,
+     "bendL": 20,
+     "handL": "fist",
+     "armR": 60,
+     "bendR": 40,
+     "handR": "point"
+    },
+    "kf": {
+     "armL": [
+      [
+       0,
+       40
+      ],
+      [
+       0.6,
+       110
+      ],
+      [
+       1.1,
+       70
+      ],
+      [
+       1.6,
+       118
+      ],
+      [
+       2.2,
+       90
+      ]
+     ]
+    },
+    "osc": {
+     "tilt": [
+      3,
+      1.6,
+      0
+     ]
+    },
+    "lean": 8,
+    "boca": "voz",
+    "bocaMax": 0.55
+   },
+   "face": {
+    "expr": "angry",
+    "olhar": [
+     -0.6,
+     0.05
+    ]
+   },
+   "ease": "inOut",
+   "easeExp": 1.8,
+   "shake": {
+    "amp": 0.05,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "whoosh",
+    "buzina",
+    "carros",
+    "contador_desce"
+   ],
+   "whip_pan": {
+    "em": 0.35,
+    "frames": 6,
+    "roll": 4,
+    "blur": 1.0
+   }
+  },
+  {
+   "id": "s08_mercado",
+   "t0": 17.7,
+   "t1": 20.0,
+   "descricao": "MERCADO — whip_pan da etiqueta de preço para o Polo reclamando no corredor (mão aberta, sobrancelhas caídas); contador cai 60 → 30",
+   "cena": "mercado",
+   "timeOfDay": "dia",
+   "cameraStart": {
+    "fov": 60,
+    "roll": 3,
+    "pos": [
+     -1.6,
+     1.15,
+     3.1
+    ]
+   },
+   "cameraEnd": {
+    "fov": 52,
+    "roll": -2,
+    "pos": [
+     -0.6,
+     1.2,
+     2.2
+    ]
+   },
+   "lookAt": {
+    "start": [
+     -2.4,
+     1.2,
+     -1.5
+    ],
+    "end": [
+     0.2,
+     1.3,
+     0.3
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 0.2,
+    "z": 0.3,
+    "d": {
+     "armR": 70,
+     "bendR": 70,
+     "handR": "open",
+     "armL": 16,
+     "bendL": 22
+    },
+    "kf": {
+     "armR": [
+      [
+       0,
+       30
+      ],
+      [
+       0.5,
+       90
+      ],
+      [
+       1.1,
+       55
+      ],
+      [
+       1.7,
+       100
+      ]
+     ]
+    },
+    "osc": {
+     "tilt": [
+      2,
+      1.2,
+      0
+     ]
+    },
+    "lean": 6,
+    "boca": "voz",
+    "bocaMax": 0.5
+   },
+   "face": {
+    "expr": "angry",
+    "olhar": [
+     -0.3,
+     0.1
+    ]
+   },
+   "ease": "inOut",
+   "easeExp": 1.8,
+   "shake": {
+    "amp": 0.04,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "whoosh",
+    "ambiente_mercado",
+    "caixa_registradora",
+    "contador_desce"
+   ],
+   "whip_pan": {
+    "em": 0.3,
+    "frames": 6,
+    "roll": -3,
+    "blur": 1.0
+   }
+  },
+  {
+   "id": "s09_cafe_fofoca",
+   "t0": 20.0,
+   "t1": 22.1,
+   "descricao": "CAFÉ (entardecer) — Polo fofocando na mesa: mão na boca cochichando, olhar de lado; vapor subindo das xícaras; órbita lenta; contador cai 30 → 3",
+   "cena": "cafe",
+   "timeOfDay": "entardecer",
+   "cameraStart": {
+    "fov": 56,
+    "roll": -2,
+    "orbita": {
+     "az": -62,
+     "dist": 3.0,
+     "y": 1.15
+    }
+   },
+   "cameraEnd": {
+    "fov": 50,
+    "roll": 2,
+    "orbita": {
+     "az": -34,
+     "dist": 2.6,
+     "y": 1.2
+    }
+   },
+   "lookAt": {
+    "start": [
+     1.5,
+     1.1,
+     -0.2
+    ],
+    "end": [
+     1.5,
+     1.15,
+     -0.2
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 1.5,
+    "z": -0.2,
+    "d": {
+     "armL": 100,
+     "bendL": 130,
+     "handL": "open",
+     "armR": 14,
+     "bendR": 20
+    },
+    "kf": {
+     "armL": [
+      [
+       0,
+       40
+      ],
+      [
+       0.5,
+       100
+      ],
+      [
+       1.2,
+       70
+      ],
+      [
+       2.0,
+       108
+      ]
+     ]
+    },
+    "lean": 8,
+    "boca": "voz",
+    "bocaMax": 0.55
+   },
+   "face": {
+    "expr": "smug",
+    "olhar": [
+     0.6,
+     0.0
+    ]
+   },
+   "ease": "inOut",
+   "easeExp": 1.8,
+   "shake": {
+    "amp": 0.05,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "whoosh",
+    "ambiente_cafe",
+    "xicara",
+    "contador_desce"
+   ]
+  },
+  {
+   "id": "s10_cafe_nome",
+   "t0": 22.1,
+   "t1": 24.3,
+   "descricao": "CAFÉ — push-in firme: \"gente que nem lembra do meu nome\" — o sorriso some, o Polo percebe o que fez; vapor passando na frente do fundo",
+   "cena": "cafe",
+   "timeOfDay": "entardecer",
+   "cameraStart": {
+    "fov": 52,
+    "roll": -2,
+    "pos": [
+     -0.4,
+     1.3,
+     2.3
+    ]
+   },
+   "cameraEnd": {
+    "fov": 40,
+    "roll": 2,
+    "pos": [
+     0.7,
+     1.35,
+     1.2
+    ]
+   },
+   "lookAt": {
+    "start": [
+     1.5,
+     1.35,
+     -0.2
+    ],
+    "end": [
+     1.5,
+     1.4,
+     -0.2
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 1.5,
+    "z": -0.2,
+    "d": {
+     "armL": 10,
+     "bendL": 16,
+     "armR": 10,
+     "bendR": 16
+    },
+    "lean": 5,
+    "boca": "voz",
+    "bocaMax": 0.25
+   },
+   "face": {
+    "expr": "sad",
+    "olhar": [
+     -0.2,
+     0.1
+    ]
+   },
+   "ease": "in",
+   "easeExp": 1.7,
+   "shake": {
+    "amp": 0.05,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "whoosh",
+    "ambiente_cafe",
+    "impacto_grave"
+   ]
+  },
+  {
+   "id": "s11_chegada",
+   "t0": 24.3,
+   "t1": 26.5,
+   "descricao": "À NOITE no apartamento — dolly baixo lateral: Polo chega cansado e entra na sala; só a luz do abajur e a lua pela janela",
+   "cena": "apartamento",
+   "timeOfDay": "noite",
+   "cameraStart": {
+    "fov": 60,
+    "roll": -2,
+    "pos": [
+     -2.4,
+     0.55,
+     2.7
+    ]
+   },
+   "cameraEnd": {
+    "fov": 54,
+    "roll": 2,
+    "pos": [
+     -0.4,
+     0.65,
+     2.3
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "end": [
+     0.3,
+     1.0,
+     0.0
+    ],
+    "segue": "polo"
+   },
+   "pose": {
+    "tipo": "correr",
+    "corre": false,
+    "vista": "lado",
+    "x0": -1.9,
+    "z0": 0.3,
+    "x1": 0.5,
+    "z1": 0.2,
+    "passo": 1.2,
+    "inclina": 5,
+    "sentido": 1,
+    "ease": "inOut"
+   },
+   "face": {
+    "expr": "neutral"
+   },
+   "ease": "inOut",
+   "easeExp": 1.8,
+   "shake": {
+    "amp": 0.05,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "whoosh",
+    "porta_fecha",
+    "passos",
+    "ambiente_noite"
+   ],
+   "vinheta": 0.2
+  },
+  {
+   "id": "s12_celular_toca",
+   "t0": 26.5,
+   "t1": 28.5,
+   "descricao": "O CELULAR TOCA — macro baixo na mesinha: o celular vibra ao lado do abajur (shake curto de 4 quadros no toque); o Polo, desfocado ao fundo, se vira",
+   "cena": "apartamento",
+   "timeOfDay": "noite",
+   "cameraStart": {
+    "fov": 48,
+    "roll": -3,
+    "pos": [
+     2.1,
+     1.05,
+     0.5
+    ]
+   },
+   "cameraEnd": {
+    "fov": 44,
+    "roll": 2,
+    "pos": [
+     1.7,
+     0.95,
+     0.1
+    ]
+   },
+   "lookAt": {
+    "start": [
+     -0.2,
+     0.95,
+     -2.3
+    ],
+    "end": [
+     -0.1,
+     1.05,
+     -2.3
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": -0.45,
+    "z": -2.0,
+    "d": {
+     "armL": 10,
+     "bendL": 16,
+     "armR": 10,
+     "bendR": 16
+    },
+    "lean": 4
+   },
+   "face": {
+    "expr": "worried",
+    "olhar": [
+     0.9,
+     0.0
+    ]
+   },
+   "ease": "in",
+   "easeExp": 1.6,
+   "shake": {
+    "frames": 4,
+    "amp": 0.03,
+    "roll": 1.2,
+    "em": 0.22
+   },
+   "sfx": [
+    "celular_toca",
+    "celular_vibra",
+    "impacto",
+    "ambiente_noite"
+   ],
+   "props": {
+    "celular": {
+     "modo": "mesa",
+     "x": 0.12,
+     "y": 0.575,
+     "z": -2.58,
+     "rot": 0.6
+    }
+   }
+  },
+  {
+   "id": "s13_atende",
+   "t0": 28.5,
+   "t1": 30.9,
+   "descricao": "Polo ATENDE preocupado — plano médio na altura dos olhos, celular na orelha, sobrancelhas tortas; push-in",
+   "cena": "apartamento",
+   "timeOfDay": "noite",
+   "cameraStart": {
+    "fov": 52,
+    "roll": -2,
+    "pos": [
+     1.5950000000000002,
+     1.2214999999999998,
+     2.99
+    ]
+   },
+   "cameraEnd": {
+    "fov": 42,
+    "roll": 2,
+    "pos": [
+     0.7425000000000002,
+     1.2559999999999998,
+     2.06
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.2,
+     1.33,
+     0.2
+    ],
+    "end": [
+     0.2,
+     1.38,
+     0.2
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 0.2,
+    "z": 0.2,
+    "d": {
+     "armR": 150,
+     "bendR": 150,
+     "handR": "fist",
+     "armL": 14,
+     "bendL": 20
+    },
+    "lean": 5,
+    "boca": "voz",
+    "bocaMax": 0.2
+   },
+   "face": {
+    "expr": "worried",
+    "olhar": [
+     0.2,
+     -0.1
+    ]
+   },
+   "ease": "inOut",
+   "easeExp": 1.8,
+   "shake": {
+    "amp": 0.04,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "whoosh",
+    "celular_atende",
+    "ambiente_noite"
+   ],
+   "props": {
+    "celular": {
+     "modo": "mao",
+     "lado": 1,
+     "t0": 0.0,
+     "dx": 0.1,
+     "dy": 0.12
+    }
+   },
+   "handheld": {
+    "amp": 0.005,
+    "fim": 0.012
+   },
+   "vinheta": 0.25
+  },
+  {
+   "id": "s14_ninguem",
+   "t0": 30.9,
+   "t1": 33.4,
+   "descricao": "CONTRA-PLONGÉE com órbita: \"ninguém se importava com ele\" — Polo cabisbaixo, a mão do celular treme; handheld crescendo",
+   "cena": "apartamento",
+   "timeOfDay": "noite",
+   "cameraStart": {
+    "fov": 60,
+    "roll": 3,
+    "orbita": {
+     "az": 34,
+     "dist": 2.76,
+     "y": 0.5339999999999999
+    }
+   },
+   "cameraEnd": {
+    "fov": 50,
+    "roll": -2,
+    "orbita": {
+     "az": 8,
+     "dist": 2.04,
+     "y": 0.7999999999999999
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.2,
+     1.3499999999999999,
+     0.2
+    ],
+    "end": [
+     0.2,
+     1.4,
+     0.2
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 0.2,
+    "z": 0.2,
+    "d": {
+     "armR": 148,
+     "bendR": 150,
+     "handR": "fist",
+     "armL": 10,
+     "bendL": 16
+    },
+    "osc": {
+     "armR": [
+      2,
+      4.0,
+      0
+     ]
+    },
+    "lean": 9,
+    "boca": "voz",
+    "bocaMax": 0.15
+   },
+   "face": {
+    "expr": "sad",
+    "olhar": [
+     0.2,
+     0.5
+    ]
+   },
+   "ease": "inOut",
+   "easeExp": 1.8,
+   "shake": {
+    "amp": 0.04,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "whoosh",
+    "ambiente_noite",
+    "coracao"
+   ],
+   "props": {
+    "celular": {
+     "modo": "mao",
+     "lado": 1,
+     "t0": -0.3,
+     "dx": 0.1,
+     "dy": 0.12
+    }
+   },
+   "handheld": {
+    "amp": 0.008,
+    "fim": 0.02
+   },
+   "vinheta": 0.3
+  },
+  {
+   "id": "s15_explicar",
+   "t0": 33.4,
+   "t1": 35.6,
+   "descricao": "TENTA EXPLICAR — push-in lateral: Polo abre a mão livre, gesticula procurando as palavras; contador pulsa em vermelho (3)",
+   "cena": "apartamento",
+   "timeOfDay": "noite",
+   "cameraStart": {
+    "fov": 54,
+    "roll": -2,
+    "pos": [
+     -2.01,
+     1.1800000000000002,
+     2.8000000000000003
+    ]
+   },
+   "cameraEnd": {
+    "fov": 44,
+    "roll": 2,
+    "pos": [
+     -0.5800000000000001,
+     1.23,
+     1.825
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.2,
+     1.31,
+     0.2
+    ],
+    "end": [
+     0.2,
+     1.3599999999999999,
+     0.2
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 0.2,
+    "z": 0.2,
+    "d": {
+     "armR": 148,
+     "bendR": 150,
+     "handR": "fist",
+     "handL": "open",
+     "bendL": 70
+    },
+    "kf": {
+     "armL": [
+      [
+       0,
+       30
+      ],
+      [
+       0.5,
+       80
+      ],
+      [
+       1.0,
+       50
+      ],
+      [
+       1.6,
+       86
+      ]
+     ]
+    },
+    "lean": 6,
+    "boca": "voz",
+    "bocaMax": 0.35
+   },
+   "face": {
+    "expr": "worried",
+    "olhar": [
+     -0.3,
+     0.05
+    ]
+   },
+   "ease": "inOut",
+   "easeExp": 1.8,
+   "shake": {
+    "amp": 0.04,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "whoosh",
+    "ambiente_noite"
+   ],
+   "props": {
+    "celular": {
+     "modo": "mao",
+     "lado": 1,
+     "t0": -0.3,
+     "dx": 0.1,
+     "dy": 0.12
+    }
+   },
+   "vinheta": 0.3
+  },
+  {
+   "id": "s16_conselho",
+   "t0": 35.6,
+   "t1": 37.8,
+   "descricao": "TENTA DAR UM CONSELHO — dedo em riste que murcha; câmera baixa fazendo push-in diagonal",
+   "cena": "apartamento",
+   "timeOfDay": "noite",
+   "cameraStart": {
+    "fov": 58,
+    "roll": 3,
+    "pos": [
+     1.075,
+     0.42499999999999993,
+     2.575
+    ]
+   },
+   "cameraEnd": {
+    "fov": 46,
+    "roll": -2,
+    "pos": [
+     0.575,
+     0.725,
+     1.7
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.2,
+     1.2999999999999998,
+     0.2
+    ],
+    "end": [
+     0.2,
+     1.3499999999999999,
+     0.2
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 0.2,
+    "z": 0.2,
+    "d": {
+     "armR": 148,
+     "bendR": 150,
+     "handR": "fist",
+     "handL": "point",
+     "bendL": 40
+    },
+    "kf": {
+     "armL": [
+      [
+       0,
+       20
+      ],
+      [
+       0.5,
+       110
+      ],
+      [
+       1.1,
+       112
+      ],
+      [
+       1.7,
+       40
+      ]
+     ]
+    },
+    "lean": 4,
+    "boca": "voz",
+    "bocaMax": 0.3
+   },
+   "face": {
+    "expr": "worried",
+    "olhar": [
+     0,
+     0.0
+    ]
+   },
+   "ease": "inOut",
+   "easeExp": 1.8,
+   "shake": {
+    "amp": 0.04,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "whoosh",
+    "ambiente_noite",
+    "batida"
+   ],
+   "props": {
+    "celular": {
+     "modo": "mao",
+     "lado": 1,
+     "t0": -0.3,
+     "dx": 0.1,
+     "dy": 0.12
+    }
+   },
+   "vinheta": 0.3
+  },
+  {
+   "id": "s17_trava",
+   "t0": 37.8,
+   "t1": 40.9,
+   "descricao": "A TRAVA — MACRO no rosto, zoom LENTO e vinheta fechando: o contador pisca em vermelho (3); corte seco de som ~0,4 s (39,3–39,7) antes do \"três\"; boca tenta abrir e não sai",
+   "cena": "apartamento",
+   "timeOfDay": "noite",
+   "cameraStart": {
+    "fov": 60,
+    "roll": 0,
+    "pos": [
+     0.525,
+     1.224,
+     2.5400000000000005
+    ]
+   },
+   "cameraEnd": {
+    "fov": 51,
+    "roll": 0,
+    "pos": [
+     0.265,
+     1.15,
+     2.0200000000000005
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.2,
+     1.25,
+     0.2
+    ],
+    "end": [
+     0.2,
+     1.41,
+     0.2
+    ]
+   },
+   "pose": {
+    "macro": true,
+    "tipo": "reacao",
+    "x": 0.2,
+    "z": 0.2
+   },
+   "face": {
+    "expr": "surprised",
+    "suor": true
+   },
+   "ease": "in",
+   "easeExp": 1.4,
+   "shake": {
+    "amp": 0.02,
+    "decaimento": 0.1
+   },
+   "sfx": [
+    "contador_pisca",
+    "corte_seco_som:39.3:0.4",
+    "impacto_grave",
+    "ambiente_noite"
+   ],
+   "vinheta": {
+    "forca": 0.62,
+    "raio": 0.22,
+    "entra": 0.4
+   },
+   "handheld": {
+    "amp": 0.003,
+    "fim": 0.006
+   }
+  },
+  {
+   "id": "s18_respirar",
+   "t0": 40.9,
+   "t1": 43.2,
+   "descricao": "RESPIRA FUNDO — close firme na altura dos olhos: peito sobe, o olhar sobe até o contador (3) no topo; push-in lento",
+   "cena": "apartamento",
+   "timeOfDay": "noite",
+   "cameraStart": {
+    "fov": 44,
+    "roll": -2,
+    "pos": [
+     1.15,
+     1.197,
+     3.05
+    ]
+   },
+   "cameraEnd": {
+    "fov": 38,
+    "roll": 1.5,
+    "pos": [
+     0.48499999999999993,
+     1.2650000000000001,
+     2.29
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.2,
+     1.33,
+     0.2
+    ],
+    "end": [
+     0.2,
+     1.36,
+     0.2
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 0.2,
+    "z": 0.2,
+    "d": {
+     "armR": 10,
+     "bendR": 16,
+     "armL": 10,
+     "bendL": 16
+    },
+    "kf": {
+     "armR": [
+      [
+       0,
+       8
+      ],
+      [
+       1.0,
+       18
+      ],
+      [
+       2.2,
+       8
+      ]
+     ],
+     "armL": [
+      [
+       0,
+       8
+      ],
+      [
+       1.0,
+       18
+      ],
+      [
+       2.2,
+       8
+      ]
+     ]
+    },
+    "lean": -2,
+    "boca": "voz",
+    "bocaMax": 0.2
+   },
+   "face": {
+    "expr": "neutral",
+    "olhar": [
+     0.0,
+     0.7
+    ]
+   },
+   "ease": "inOut",
+   "easeExp": 1.8,
+   "shake": {
+    "amp": 0.03,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "respiracao",
+    "ambiente_noite",
+    "whoosh"
+   ],
+   "vinheta": 0.3
+  },
+  {
+   "id": "s19_usei_tudo",
+   "t0": 43.2,
+   "t1": 46.0,
+   "descricao": "DECIDE — câmera baixa em contra-plongée, push-in firme: o olhar volta para a câmera, queixo firme (\"usei tudo que eu ainda tinha\")",
+   "cena": "apartamento",
+   "timeOfDay": "noite",
+   "cameraStart": {
+    "fov": 56,
+    "roll": 3,
+    "pos": [
+     -1.175,
+     0.44249999999999995,
+     2.325
+    ]
+   },
+   "cameraEnd": {
+    "fov": 44,
+    "roll": -1.5,
+    "pos": [
+     -0.04999999999999999,
+     0.7424999999999999,
+     1.5125
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.2,
+     1.38,
+     0.2
+    ],
+    "end": [
+     0.2,
+     1.43,
+     0.2
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 0.2,
+    "z": 0.2,
+    "d": {
+     "armR": 10,
+     "bendR": 16,
+     "armL": 10,
+     "bendL": 16,
+     "handL": "fist",
+     "handR": "fist"
+    },
+    "kf": {
+     "armL": [
+      [
+       0,
+       10
+      ],
+      [
+       1.2,
+       40
+      ]
+     ],
+     "bendL": [
+      [
+       0,
+       16
+      ],
+      [
+       1.2,
+       60
+      ]
+     ]
+    },
+    "lean": 3,
+    "boca": "voz",
+    "bocaMax": 0.2
+   },
+   "face": {
+    "expr": "angry",
+    "olhar": [
+     0,
+     -0.05
+    ]
+   },
+   "ease": "in",
+   "easeExp": 1.7,
+   "shake": {
+    "amp": 0.04,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "whoosh",
+    "ambiente_noite",
+    "subida_tensa"
+   ],
+   "vinheta": 0.3
+  },
+  {
+   "id": "s20_to_indo_ai",
+   "t0": 46.0,
+   "t1": 47.85,
+   "descricao": "TÔ INDO AÍ — CLOSE FIRME de frente, olho no olho: três palavras, o contador cai 3 → 2 → 1 → 0 a cada palavra (tick); push-in curto",
+   "cena": "apartamento",
+   "timeOfDay": "noite",
+   "cameraStart": {
+    "fov": 38,
+    "roll": -1,
+    "pos": [
+     0.8400000000000001,
+     1.3679999999999999,
+     2.9200000000000004
+    ]
+   },
+   "cameraEnd": {
+    "fov": 33,
+    "roll": 0,
+    "pos": [
+     0.28,
+     1.3679999999999999,
+     2.2800000000000002
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.2,
+     1.4,
+     0.2
+    ],
+    "end": [
+     0.2,
+     1.4,
+     0.2
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 0.2,
+    "z": 0.2,
+    "d": {
+     "armR": 10,
+     "bendR": 16,
+     "armL": 10,
+     "bendL": 16
+    },
+    "lean": 2,
+    "boca": "voz",
+    "bocaMax": 0.45
+   },
+   "face": {
+    "expr": "angry",
+    "olhar": [
+     0,
+     -0.02
+    ]
+   },
+   "ease": "in",
+   "easeExp": 1.5,
+   "shake": {
+    "amp": 0.03,
+    "decaimento": 0.1
+   },
+   "sfx": [
+    "contador_tick",
+    "contador_tick",
+    "contador_tick",
+    "impacto"
+   ],
+   "vinheta": 0.3
+  },
+  {
+   "id": "s21_rua_ritmo",
+   "t0": 47.85,
+   "t1": 49.5,
+   "descricao": "CORTE para a RUA (noite, luz fria): Polo pega o ritmo — arranca de lado, câmera baixa à frente; \"o contador zerou\" (apaga aos 48,52 com som seco)",
+   "cena": "rua",
+   "timeOfDay": "noite",
+   "cameraStart": {
+    "fov": 58,
+    "roll": -2,
+    "pos": [
+     -6.4,
+     0.8,
+     1.4
+    ]
+   },
+   "cameraEnd": {
+    "fov": 50,
+    "roll": 2,
+    "pos": [
+     -4.9,
+     0.85,
+     1.2
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.3,
+     1.15,
+     0.0
+    ],
+    "end": [
+     0.5,
+     1.15,
+     0.0
+    ],
+    "segue": "polo"
+   },
+   "pose": {
+    "tipo": "correr",
+    "corre": false,
+    "vista": "lado",
+    "x0": -5.2,
+    "z0": -1.0,
+    "x1": -2.7,
+    "z1": -1.0,
+    "passo": 1.5,
+    "sentido": 1,
+    "inclina": 8,
+    "ease": "inOut"
+   },
+   "face": {
+    "expr": "neutral"
+   },
+   "ease": "inOut",
+   "easeExp": 1.8,
+   "shake": {
+    "amp": 0.06,
+    "decaimento": 0.12
+   },
+   "sfx": [
+    "whoosh",
+    "contador_apaga",
+    "ambiente_rua_noite",
+    "passos"
+   ],
+   "vinheta": 0.2
+  },
+  {
+   "id": "s22_corrida",
+   "t0": 49.5,
+   "t1": 52.5,
+   "descricao": "SAI CORRENDO — dolly lateral na altura do Polo, corre de lado a toda; luz fria do poste e reflexo no asfalto; \"saí correndo pra rua\"",
+   "cena": "rua",
+   "timeOfDay": "noite",
+   "cameraStart": {
+    "fov": 56,
+    "roll": -2,
+    "pos": [
+     -3.4,
+     1.0,
+     1.6
+    ]
+   },
+   "cameraEnd": {
+    "fov": 52,
+    "roll": 2,
+    "pos": [
+     5.6,
+     1.05,
+     1.5
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.5,
+     0.95,
+     0.0
+    ],
+    "end": [
+     0.5,
+     0.95,
+     0.0
+    ],
+    "segue": "polo"
+   },
+   "pose": {
+    "tipo": "correr",
+    "corre": true,
+    "vista": "lado",
+    "x0": -2.7,
+    "z0": -1.0,
+    "x1": 6.3,
+    "z1": -1.0,
+    "passo": 2.0,
+    "sentido": 1,
+    "inclina": 12,
+    "ease": "lin"
+   },
+   "face": {
+    "expr": "neutral"
+   },
+   "ease": "lin",
+   "easeExp": 1.0,
+   "shake": {
+    "amp": 0.04,
+    "decaimento": 0.1
+   },
+   "sfx": [
+    "whoosh",
+    "passos_correndo",
+    "vento",
+    "ambiente_rua_noite"
+   ],
+   "handheld": {
+    "amp": 0.006,
+    "fim": 0.012
+   }
+  },
+  {
+   "id": "s23_final_calmo",
+   "t0": 52.5,
+   "t1": 55.0,
+   "descricao": "ENCERRAMENTO — close calmo e firme, do peito para cima, centralizado; a pergunta fica no topo, acima do chapéu: \"PRA QUEM VOCÊ MANDARIA?\"",
+   "cena": "rua",
+   "timeOfDay": "noite",
+   "cameraStart": {
+    "fov": 38,
+    "roll": -1,
+    "pos": [
+     0.86,
+     1.162,
+     0.3599999999999999
+    ]
+   },
+   "cameraEnd": {
+    "fov": 35,
+    "roll": 0.6,
+    "pos": [
+     0.86,
+     1.15,
+     0.0
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.8,
+     1.57,
+     -3.0
+    ],
+    "end": [
+     0.8,
+     1.57,
+     -3.0
+    ]
+   },
+   "pose": {
+    "tipo": "calmo",
+    "x": 0.8,
+    "z": -3.0,
+    "boca": "voz"
+   },
+   "face": {
+    "expr": "neutral"
+   },
+   "ease": "out",
+   "easeExp": 1.5,
+   "shake": {
+    "amp": 0.02,
+    "decaimento": 0.1
+   },
+   "sfx": [
+    "whoosh",
+    "ambiente_rua_noite",
+    "respiracao"
+   ],
+   "vinheta": 0.2
+  },
+  {
+   "id": "s24_final_pergunta",
+   "t0": 55.0,
+   "t1": 57.42,
+   "descricao": "Último plano: push-in muito lento no mesmo enquadramento; Polo calmo olhando para a câmera (a pergunta segue no topo)",
+   "cena": "rua",
+   "timeOfDay": "noite",
+   "cameraStart": {
+    "fov": 35,
+    "roll": 0.6,
+    "pos": [
+     0.865,
+     1.0050000000000001,
+     0.25
+    ]
+   },
+   "cameraEnd": {
+    "fov": 32,
+    "roll": -0.4,
+    "pos": [
+     0.826,
+     0.9939999999999999,
+     -0.2699999999999996
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.8,
+     1.4600000000000002,
+     -3.0
+    ],
+    "end": [
+     0.8,
+     1.54,
+     -3.0
+    ]
+   },
+   "pose": {
+    "tipo": "calmo",
+    "x": 0.8,
+    "z": -3.0,
+    "boca": "voz"
+   },
+   "face": {
+    "expr": "neutral"
+   },
+   "ease": "inOut",
+   "easeExp": 1.6,
+   "shake": {
+    "amp": 0.01,
+    "decaimento": 0.1
+   },
+   "sfx": [
+    "ambiente_rua_noite",
+    "whoosh_loop"
+   ],
+   "vinheta": 0.2
+  }
+ ]
+}

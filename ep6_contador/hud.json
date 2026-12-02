@@ -1,0 +1,28 @@
+{
+  "nome": "HUD do episódio O Contador de Palavras — PALAVRAS: 3 → 100 → 60 → 30 → 3 → 2 → 1 → 0 (só vermelho, âmbar/dourado, branco e preto: zero verde). Tempos presos à narração (words.json).",
+  "contador": [
+    { "t0": 0.00,  "t1": 5.00,  "tipo": "fixo",  "valor": 3,   "pisca": true, "descricao": "GANCHO: o contador travou no 3 (vermelho piscando)" },
+    { "t0": 5.00,  "t1": 5.55,  "tipo": "anima", "de": 3, "ate": 100, "descricao": "flashback: o dia começa — sobe de 3 para 100 ('todo mundo acorda com cem palavras')" },
+    { "t0": 5.55,  "t1": 15.20, "tipo": "fixo",  "valor": 100, "descricao": "A REGRA: HUD cheio em 100 ('cem palavras' dito aos 6,84 s)" },
+    { "t0": 15.20, "t1": 17.60, "tipo": "anima", "de": 100, "ate": 60,  "descricao": "'gastei quarenta discutindo com um desconhecido no trânsito'" },
+    { "t0": 17.60, "t1": 18.00, "tipo": "fixo",  "valor": 60 },
+    { "t0": 18.00, "t1": 19.90, "tipo": "anima", "de": 60,  "ate": 30,  "descricao": "'mais trinta reclamando do preço no mercado'" },
+    { "t0": 19.90, "t1": 20.20, "tipo": "fixo",  "valor": 30 },
+    { "t0": 20.20, "t1": 23.70, "tipo": "anima", "de": 30,  "ate": 3,   "descricao": "'e vinte e sete fofocando no café' (30 → 3)" },
+    { "t0": 23.70, "t1": 46.32, "tipo": "fixo",  "valor": 3,   "pisca": false, "pulsa": true, "descricao": "3 palavras: apartamento, ligação do irmão, a trava" },
+    { "t0": 46.32, "t1": 46.48, "tipo": "fixo",  "valor": 2,   "descricao": "'Tô' (gasta 1)" },
+    { "t0": 46.48, "t1": 46.62, "tipo": "fixo",  "valor": 1,   "descricao": "'indo' (gasta 1)" },
+    { "t0": 46.62, "t1": 48.52, "tipo": "fixo",  "valor": 0,   "pisca": true, "descricao": "'aí' — zerou; pisca em vermelho até a narração dizer 'zerou'" },
+    { "t0": 48.52, "t1": 57.42, "tipo": "apagado", "descricao": "'O contador zerou.' — o contador apaga (som seco); nada no topo até a pergunta" }
+  ],
+  "pulsos": [
+    { "t": 6.84 }, { "t": 15.18 }, { "t": 18.00 }, { "t": 20.16 }, { "t": 26.74 }, { "t": 38.52 }, { "t": 39.70 }, { "t": 46.32 }, { "t": 46.48 }, { "t": 46.62 }
+  ],
+  "apaga_em": 48.52,
+  "legendas_ate": 57.42,
+  "pergunta": {
+    "t0": 52.50,
+    "linhas": ["PRA QUEM VOCÊ", "MANDARIA?"],
+    "destaque": ["MANDARIA?"]
+  }
+}
