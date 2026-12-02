@@ -46,7 +46,7 @@
     bandeja: { x: s => s * 34,  y: -150, pref: 'fora',  mao: 'open' },
     cruzar:  { x: s => -s * 46, y: -190, pref: 'baixo', mao: 'fist', frente: true },
     cabeca:  { x: s => s * 94,  y: -296, pref: 'fora',  mao: 'open', topo: true },
-    punho:   { x: s => s * 30,  y: -178, pref: 'fora',  mao: 'fist', frente: true },   // punhos fechados à frente do abdômen, cotovelos para fora (postura de raiva)
+    punho:   { x: s => s * 52,  y: -204, pref: 'fora',  mao: 'fist', frente: true },   // punhos fechados na altura do peito, ao lado do tronco, cotovelos para fora (postura de raiva)
     peito:   { x: s => s * 14,  y: -200, pref: 'fora',  mao: 'open', frente: true },
   };
   // ângulos (a, b) do limb2 para um braço, já com gesto e cotovelo nunca "travado" (b >= 9°)
@@ -211,6 +211,23 @@
     return h;
   }
 
+  // ---------------------------------------------------------------------------------------------------- rosto de raiva (só com rig2)
+  // O face9 do Polo mal distingue `angry` de `neutral` (e com a boca aberta desenha sorriso). Com rig2 ligado, `expr:'angry'` troca as sobrancelhas
+  // por traços grossos franzidos (\ /) e a boca por dentes cerrados. Olhos, nariz e traço continuam do face9. Sem rig2 o face9 original roda intacto.
+  let RIG = false;
+  const _face9 = face9;
+  face9 = function (d, P, fx) {
+    const s = _face9(d, P, fx);
+    if (!RIG || d.expr !== 'angry') return s;
+    const paths = s.match(/<path [^>]*\/>/g) || [];
+    if (paths.length < 4) return s;
+    let t = s; for (const p of [...paths.slice(0, 2), ...paths.slice(-2)]) t = t.replace(p, '');   // 2 sobrancelhas do início e 2 traços da boca do fim
+    const ey = HY - 10, sep = d.sep || 31, y = ey - 22, W = d.browW || 5, mx = fx * 0.95, my = HY + 42;
+    let b = ''; for (const k of [-1, 1]) { const cx = fx + k * sep; b += `<path d="M ${f2(cx + k * 20)} ${f2(y - 3)} L ${f2(cx - k * 14)} ${f2(y + 13)}" stroke="${INK9}" stroke-width="${W + 3}" fill="none" stroke-linecap="round"/>`; }
+    const m = `<path d="M ${f2(mx - 15)} ${my - 5} Q ${f2(mx)} ${my - 9} ${f2(mx + 15)} ${my - 5} L ${f2(mx + 13)} ${my + 7} Q ${f2(mx)} ${my + 3} ${f2(mx - 13)} ${my + 7} Z" fill="#fff" stroke="${INK9}" stroke-width="3.5" stroke-linejoin="round"/><path d="M ${f2(mx - 15)} ${my + 1} Q ${f2(mx)} ${my - 2} ${f2(mx + 15)} ${my + 1} M ${f2(mx - 5)} ${my - 6} L ${f2(mx - 4)} ${my + 5} M ${f2(mx + 5)} ${my - 6} L ${f2(mx + 4)} ${my + 5}" stroke="${INK9}" stroke-width="2.5" fill="none"/>`;
+    return t + b + m;
+  };
+
   // ---------------------------------------------------------------------------------------------------- entrada
   function personR(id, o) {
     const key = id === 'padeira' && o.old ? 'padeiraV' : id;
@@ -219,8 +236,8 @@
     const d = Object.assign({ x: 0, y: 0, s: 1, face: 0, expr: 'neutral', mouth: 0, blink: 0, lx: 0, ly: 0, armL: 8, armR: 8, bendL: 12, bendR: 12, walk: null, tilt: 0, squash: 0, jump: 0, t: 0, holdR: '', holdL: '', shadow: true, headTilt: 0, flip: false }, o);
     if (d.mouth > 0.05) d.headTilt += Math.sin(d.t * 11) * 2.5;
     const s = d.s * (P.scale || 1);
-    if (d.side) return ladoR(P, d, s);
-    return frenteR(P, d, s, !!d.back);
+    RIG = true;
+    try { return d.side ? ladoR(P, d, s) : frenteR(P, d, s, !!d.back); } finally { RIG = false; }
   }
   person = function (id, o) { return o && o.rig2 ? personR(id, o) : _person(id, o); };
   person.__rig2 = true;
