@@ -49,14 +49,14 @@ for i in range(len(palavras) - 1):                                   # fim nunca
     if tr: palavras[i]['e'] = min(palavras[i]['e'], tr[1])
 
 # 3) agrupa em 1–3 palavras (quebra em pontuação, em pausa > 0,35 s e em 18 caracteres)
-FRACAS = {'a', 'o', 'e', 'de', 'da', 'do', 'no', 'na', 'um', 'em', 'que', 'pra', 'meu', 'ele', 'eu', 'com', 'os', 'as', 'dos', 'das', 'seu'}
+FRACAS = {'a', 'o', 'e', 'de', 'da', 'do', 'no', 'na', 'um', 'em', 'que', 'pra', 'meu', 'ele', 'eu', 'com', 'os', 'as', 'dos', 'das'}
 chunks, cur = [], []
 def fecha():
     global cur
     if cur: chunks.append(cur); cur = []
 for i, p in enumerate(palavras):
     cur.append(p)
-    pont = re.search(r'[.,?!]$', p['w']) is not None
+    pont = re.search(r'[.,?!:;]$', p['w']) is not None
     prox = palavras[i + 1] if i + 1 < len(palavras) else None
     pausa = prox is not None and prox['s'] - p['e'] > 0.45 and (len(cur) >= 2 or pont)      # pausa só quebra grupo com 2+ palavras (nunca deixa uma palavra solta no meio da frase)
     chars = sum(len(x['w']) for x in cur) + len(cur) - 1
@@ -67,8 +67,8 @@ for i, p in enumerate(palavras):
         else: fecha()
 fecha()
 
-COR = {'65': 'ambar', 'despejo.': 'vermelho', 'humilhar': 'vermelho', '17.': 'ambar', '535': 'vermelho', '60': 'ambar', 'agenor.': 'vermelho', 'garçom!': 'vermelho', 'rir.': 'vermelho',
-       'ferveu.': 'vermelho', 'tremeu.': 'vermelho', 'rua.': 'vermelho', 'gota.': 'ambar', 'servido,': 'ambar', 'sexta.': 'ambar', 'troco.': 'vermelho', '5': 'ambar', '125': 'ambar', 'jogo.': 'ambar', 'preto.': 'vermelho'}
+COR = {'65': 'ambar', 'despejo': 'vermelho', 'humilhar': 'vermelho', '17': 'ambar', '535': 'vermelho', '60': 'ambar', 'agenor': 'vermelho', 'garçom': 'vermelho', 'rir': 'vermelho',
+       'ferveu': 'vermelho', 'tremeu': 'vermelho', 'rua': 'vermelho', 'gota': 'ambar', 'servido': 'ambar', 'sexta': 'ambar', 'troco': 'vermelho', '5': 'ambar', '125': 'ambar', 'jogo': 'ambar', 'preto': 'vermelho', 'bico': 'ambar', 'riu': 'vermelho'}
 saida = []
 for k, c in enumerate(chunks):
     t0 = c[0]['s'] - 0.04
@@ -78,10 +78,13 @@ for k, c in enumerate(chunks):
     for w in c:
         txt = w['w'].upper()
         d = {'w': txt}
-        cor = COR.get(w['w'].lower().split('\u00a0')[-1].rstrip('.,')) or COR.get(w['w'].lower()) or COR.get(re.sub(r'[.,?!…]+$', '', w['w'].lower()))
+        cor = COR.get(re.sub(r'[.,?!…:;]+$', '', w['w'].lower().split('\u00a0')[-1]))
         if cor: d['cor'] = cor
         ws.append(d)
     saida.append({'t0': round(max(0, t0), 3), 't1': round(t1, 3), 'palavras': ws})
+for g_ in saida:
+    g_['t1'] = round(min(g_['t1'], 101.55), 3)
+saida = [g_ for g_ in saida if g_['t0'] < g_['t1'] - 0.05]
 # nunca sobrepor dois grupos
 for a, b in zip(saida, saida[1:]):
     if a['t1'] > b['t0']: a['t1'] = round(b['t0'] - 0.01, 3)

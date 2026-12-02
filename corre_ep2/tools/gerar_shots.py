@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera motor3d/shots/corre_ep2.json — "O Corre do Polo", Ep. 2 "A Humilhação no Café" (101,88 s, 3057 quadros a 30 fps).
+"""Gera motor3d/shots/corre_ep2.json — "O Corre do Polo", Ep. 2 "A Humilhação no Café" (102,40 s com 0,52 s de silêncio final, 3072 quadros a 30 fps).
 O JSON manda em tudo (câmera, pose, face, adereços, sfx, hud). Este script só guarda as contas (tempos presos às palavras do áudio) num lugar só.
 Uso (da raiz do repositório): python3 corre_ep2/tools/gerar_shots.py
 
@@ -10,10 +10,10 @@ Tempos medidos na narração (faster-whisper small, word_timestamps; corre_ep2/w
   Traz um expresso 50,0 | que você não tem 51,92 | As mesas 54,56 | Meu sangue ferveu 56,76-57,9 | Eu apertei 58,32 | Se eu jogasse 61,96 | perdia a diária 63,98
   perdia o bico 65,1 | Respirei fundo 68,02 | coloquei a xícara 69,68 | Olhei 73,22 | o seu café está servido 75,82 | E o seu dinheiro 78,04 | sexta 79,92
   Ele riu 81,32 | jogou 82,62 | no chão 84,0 | Fica com o troco 86,14 | Eu não peguei 87,94 | só virei as costas 89,58 | terminei o turno 90,88 | R$125 92,34-93,58
-  E uma ideia 94,32 | Porque na hora 97,04 | eu vi 99,16 | dentro de um carro preto 100,54-101,58 | fim do arquivo 101,88
+  E uma ideia 94,32 | Porque na hora 97,04 | eu vi 99,16 | dentro de um carro preto 100,54-101,58 | fim da voz 101,88; card final 101,60-102,40
 """
 import json
-DUR = 101.88
+DUR = 102.40       # 101,88 s de voz + 0,52 s de silêncio no fim (a palavra "preto" termina em 101,58 s); 102,40 s = 3072 quadros exatos
 FALA = json.load(open('corre_ep2/work/fala.json'))
 shots = []
 
@@ -283,12 +283,12 @@ S('s49_sombra', 98.85, 100.15, 'O Polo PARADO NA SOMBRA, de costas no 1º plano,
   {'tipo': 'livre', 'x': 0.72, 'z': -1.9, 'vista': 'costas', 'd': {'armL': 10, 'bendL': 16, 'armR': 10, 'bendR': 16}}, {'expr': 'neutral'}, ease='inOut', exp=1.6,
   sfx=['motor_ligado', 'chuva_fina', 'grave'], hud=False, plano='aberto', tint={'cor': '#4a4462', 'forca': 0.7},
   props=PC(carro=CARRO), agenor={'x': -0.75, 'z': -10.4, 'x1': -0.55, 'z1': -11.0, 'anda': 1.3, 'expr': 'neutral', 'lean': 0, 'braco': 12, 'cotovelo': 18, 'costas': True}, **BECO)
-S('s50_carro_preto', 100.15, 101.08, 'INSERT — PUSH-IN AGRESSIVO nos faróis e no para-brisa do carro preto: a silhueta de quem espera lá dentro, de chapéu ("dentro de um carro preto")',
+S('s50_carro_preto', 100.15, 101.60, 'INSERT — PUSH-IN AGRESSIVO nos faróis e no para-brisa do carro preto: a silhueta de quem espera lá dentro, de chapéu ("dentro de um carro preto")',
   cam([0.9, 1.0, -7.4], fov=48, roll=3), cam([0.4, 1.12, -9.4], fov=36, roll=-3), [0.25, 1.05, -12.3], [0.1, 1.15, -12.6],
   {'tipo': 'livre', 'x': 0.95, 'z': -2.0, 'vista': 'costas'}, {'expr': 'neutral'}, ease='in', exp=1.8, sfx=['impacto_grave', 'motor_ligado'], hud=False, plano='insert', semPolo=True,
   shake={'frames': 5, 'amp': 0.012, 'em': 0.7}, props=PC(carro=CARRO), tint={'cor': '#4a4462', 'forca': 0.7},
   agenor={'x': -0.4, 'z': -11.2, 'expr': 'neutral', 'lean': 0, 'braco': 12, 'cotovelo': 18, 'costas': True}, **BECO)
-S('s51_card_final', 101.08, DUR, 'CARD FINAL — corte seco para tela preta com texto branco centralizado: "EP. 02 — CONTINUA NO EP. 03" (desenhado pela camada 2D)',
+S('s51_card_final', 101.60, DUR, 'CARD FINAL — corte seco para tela preta com texto branco centralizado: "EP. 02 — CONTINUA NO EP. 03" (desenhado pela camada 2D)',
   cam([0.9, 1.0, -7.4], fov=48), cam([0.88, 1.0, -7.45], fov=48), [0.25, 1.05, -12.3], [0.25, 1.05, -12.3],
   {'tipo': 'livre', 'x': 0.95, 'z': -2.0, 'vista': 'costas'}, {'expr': 'neutral'}, sfx=['corte_seco'], hud=False, plano='card', semPolo=True, card=True, **BECO)
 
@@ -302,7 +302,7 @@ cfg = {'nome': 'O Corre do Polo — Ep. 2: A Humilhação no Café',
   'cena': 'cafe', 'timeOfDay': 'dia', 'fps': 30, 'duracao': DUR, 'unidades': 'metros; 1 u = 1 m; Polo mede 1,75 m',
   'cinema': {'fluidez': True, 'tinta': 'auto', 'ambiente': 'auto', 'visual': 'v3', 'articulacao': True},
   'propsCorre': True,
-  'audio': 'corre_ep2/input/voiceover_original.wav (somente leitura) — 101,88 s, 24 kHz mono; 3057 quadros a 30 fps', 'fala': FALA, 'shots': shots}
+  'audio': 'corre_ep2/input/voiceover_original.wav (somente leitura) — 101,88 s de voz + 0,52 s de silêncio no fim = 102,40 s (input/voiceover_padded.wav); 3072 quadros a 30 fps', 'fala': FALA, 'shots': shots}
 json.dump(cfg, open('motor3d/shots/corre_ep2.json', 'w'), ensure_ascii=False, indent=1)
 for a, b in zip(shots, shots[1:]): assert abs(a['t1'] - b['t0']) < 1e-9, (a['id'], b['id'])
 durs = [s['t1'] - s['t0'] for s in shots[:-1]]

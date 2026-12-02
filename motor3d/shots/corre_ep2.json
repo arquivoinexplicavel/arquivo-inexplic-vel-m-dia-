@@ -4,7 +4,7 @@
  "cena": "cafe",
  "timeOfDay": "dia",
  "fps": 30,
- "duracao": 101.88,
+ "duracao": 102.4,
  "unidades": "metros; 1 u = 1 m; Polo mede 1,75 m",
  "cinema": {
   "fluidez": true,
@@ -14,7 +14,7 @@
   "articulacao": true
  },
  "propsCorre": true,
- "audio": "corre_ep2/input/voiceover_original.wav (somente leitura) — 101,88 s, 24 kHz mono; 3057 quadros a 30 fps",
+ "audio": "corre_ep2/input/voiceover_original.wav (somente leitura) — 101,88 s de voz + 0,52 s de silêncio no fim = 102,40 s (input/voiceover_padded.wav); 3072 quadros a 30 fps",
  "fala": [
   [
    0.0,
@@ -5454,7 +5454,7 @@
   {
    "id": "s50_carro_preto",
    "t0": 100.15,
-   "t1": 101.08,
+   "t1": 101.6,
    "descricao": "INSERT — PUSH-IN AGRESSIVO nos faróis e no para-brisa do carro preto: a silhueta de quem espera lá dentro, de chapéu (\"dentro de um carro preto\")",
    "plano": "insert",
    "hud": false,
@@ -5537,8 +5537,8 @@
   },
   {
    "id": "s51_card_final",
-   "t0": 101.08,
-   "t1": 101.88,
+   "t0": 101.6,
+   "t1": 102.4,
    "descricao": "CARD FINAL — corte seco para tela preta com texto branco centralizado: \"EP. 02 — CONTINUA NO EP. 03\" (desenhado pela camada 2D)",
    "plano": "card",
    "hud": false,
