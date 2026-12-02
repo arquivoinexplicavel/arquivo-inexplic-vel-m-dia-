@@ -13,6 +13,7 @@ import { registrarElenco, agenorEstado, listaFigurantes } from './personagens.js
 import { criarProps } from './props.js';
 import { camShot, shotEm } from './camshots.js';
 import { instalarFluidez } from './fluidez.js';
+import { modoArticulacao } from './articulacao.js';
 import { resolverTinta, aplicarTinta, criarVinheta, forcaVinheta } from './cinema.js';
 import { criarAmbiente } from './ambiente.js';
 import { checarZonaLivre } from './zonalivre.js';
@@ -26,6 +27,8 @@ const FPS = CFG ? CFG.fps : 30;
 //   "cinema": { "fluidez": true, "tinta": "auto", "ambiente": "auto" }   (vinheta, shake, handheld, whip_pan, tint e ambiente também funcionam por shot)
 const CIN = CFG && CFG.cinema ? CFG.cinema : null;
 if (CIN && CIN.fluidez) { instalarFluidez(); modoCinema(true); }
+// Rig 2 (articulação real, reações de corpo inteiro): "cinema": { "articulacao": true }. Exige rig2.js carregado no index.html; ?articulacao=off desliga (A/B com o mesmo JSON).
+if (CIN && CIN.articulacao && Q.get('articulacao') !== 'off') { if (!person.__rig2) throw new Error('motor3d: cinema.articulacao exige motor3d/src/rig2.js'); modoArticulacao(true); }
 // Visual v3 (luz física, sombras, PBR, névoa, glow; ver motor3d/visual_v3.js): "cinema": { "visual": "v3" } no JSON. ?visual=v3 liga, ?visual=off desliga (A/B com o mesmo JSON).
 const V3 = Q.get('visual') === 'off' ? false : (Q.get('visual') === 'v3' || !!(CIN && CIN.visual === 'v3'));
 Polo3D.modoV3 = V3;

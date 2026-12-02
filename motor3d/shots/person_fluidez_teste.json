@@ -1,0 +1,407 @@
+{
+ "nome": "Teste do Rig 2 (articulação + reação de corpo inteiro) — NÃO é episódio",
+ "cena": "rua",
+ "timeOfDay": "dia",
+ "fps": 30,
+ "duracao": 8.0,
+ "fala": [],
+ "cinema": {
+  "fluidez": true,
+  "articulacao": true,
+  "tinta": "auto",
+  "ambiente": "auto",
+  "visual": "v3"
+ },
+ "shots": [
+  {
+   "id": "p1_andar_lado",
+   "t0": 0.0,
+   "t1": 1.4,
+   "cena": "rua",
+   "timeOfDay": "dia",
+   "descricao": "Caminhada lateral: pé pisa no chão, joelho dobra no balanço, braço oposto dobra no cotovelo",
+   "cameraStart": {
+    "fov": 54,
+    "pos": [
+     -0.6,
+     0.55,
+     0.0
+    ]
+   },
+   "cameraEnd": {
+    "fov": 52,
+    "pos": [
+     0.6,
+     0.6,
+     0.0
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0,
+     0.9,
+     0
+    ],
+    "end": [
+     0,
+     0.92,
+     0
+    ],
+    "segue": "polo"
+   },
+   "pose": {
+    "tipo": "andar",
+    "x0": -0.8,
+    "x1": 0.7,
+    "z": -2.2,
+    "passo": 0.75,
+    "ease": "inOut"
+   },
+   "face": {
+    "expr": "neutral"
+   }
+  },
+  {
+   "id": "p2_correr_lado",
+   "t0": 1.4,
+   "t1": 2.4,
+   "cena": "rua",
+   "timeOfDay": "dia",
+   "descricao": "Corrida lateral: inclinação para a frente, joelho alto, voo",
+   "cameraStart": {
+    "fov": 60,
+    "pos": [
+     -1.5,
+     0.5,
+     0.3
+    ]
+   },
+   "cameraEnd": {
+    "fov": 58,
+    "pos": [
+     1.7,
+     0.55,
+     0.3
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0,
+     0.85,
+     0
+    ],
+    "end": [
+     0,
+     0.9,
+     0
+    ],
+    "segue": "polo"
+   },
+   "pose": {
+    "tipo": "correr",
+    "vista": "lado",
+    "x0": -2.0,
+    "x1": 2.2,
+    "z0": -2.2,
+    "z1": -2.2,
+    "passo": 2.3
+   },
+   "face": {
+    "expr": "neutral"
+   }
+  },
+  {
+   "id": "p3_correr_frente",
+   "t0": 2.4,
+   "t1": 3.3,
+   "cena": "rua",
+   "timeOfDay": "dia",
+   "descricao": "Corrida de frente: joelhos que sobem, braços dobrando",
+   "cameraStart": {
+    "fov": 66,
+    "pos": [
+     0.5,
+     0.4,
+     0.9
+    ]
+   },
+   "cameraEnd": {
+    "fov": 62,
+    "pos": [
+     0.5,
+     0.5,
+     0.4
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0,
+     0.85,
+     0
+    ],
+    "end": [
+     0,
+     0.9,
+     0
+    ],
+    "segue": "polo"
+   },
+   "pose": {
+    "tipo": "correr",
+    "vista": "frente",
+    "x0": 0.45,
+    "x1": 0.45,
+    "z0": -5.0,
+    "z1": -1.2,
+    "passo": 2.3,
+    "ease": "out"
+   },
+   "face": {
+    "expr": "worried"
+   }
+  },
+  {
+   "id": "p4_susto",
+   "t0": 3.3,
+   "t1": 4.4,
+   "cena": "rua",
+   "timeOfDay": "dia",
+   "descricao": "Susto: troca de expressão no quadro exato + estica, ombros sobem, braços abrem",
+   "cameraStart": {
+    "fov": 56,
+    "pos": [
+     1.3,
+     1.0,
+     -0.6
+    ]
+   },
+   "cameraEnd": {
+    "fov": 52,
+    "pos": [
+     1.15,
+     1.05,
+     -1.0
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.8,
+     1.0,
+     -3.0
+    ],
+    "end": [
+     0.8,
+     1.02,
+     -3.0
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 0.8,
+    "z": -3.0,
+    "vista": "frente",
+    "d": {
+     "armL": 10,
+     "armR": 10,
+     "bendL": 16,
+     "bendR": 16
+    },
+    "eventos": [
+     {
+      "t": 0.35,
+      "tipo": "susto"
+     }
+    ]
+   },
+   "face": {
+    "expr": "neutral"
+   }
+  },
+  {
+   "id": "p5_raiva",
+   "t0": 4.4,
+   "t1": 5.5,
+   "cena": "rua",
+   "timeOfDay": "dia",
+   "descricao": "Raiva: tronco inclina à frente, compressão, punhos erguidos, tremor",
+   "cameraStart": {
+    "fov": 58,
+    "pos": [
+     0.35,
+     0.6,
+     -0.5
+    ]
+   },
+   "cameraEnd": {
+    "fov": 54,
+    "pos": [
+     0.6,
+     0.75,
+     -0.9
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.8,
+     0.95,
+     -3.0
+    ],
+    "end": [
+     0.8,
+     1.0,
+     -3.0
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 0.8,
+    "z": -3.0,
+    "vista": "frente",
+    "d": {
+     "armL": 10,
+     "armR": 10,
+     "bendL": 16,
+     "bendR": 16
+    },
+    "eventos": [
+     {
+      "t": 0.3,
+      "tipo": "raiva"
+     }
+    ]
+   },
+   "face": {
+    "expr": "neutral"
+   }
+  },
+  {
+   "id": "p6_alegria",
+   "t0": 5.5,
+   "t1": 6.9,
+   "cena": "rua",
+   "timeOfDay": "dia",
+   "descricao": "Comemoração: flexão de joelhos, salto com tuck, pouso elástico",
+   "cameraStart": {
+    "fov": 60,
+    "pos": [
+     1.6,
+     0.9,
+     -0.4
+    ]
+   },
+   "cameraEnd": {
+    "fov": 58,
+    "pos": [
+     1.35,
+     1.0,
+     -0.9
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.8,
+     1.2,
+     -3.0
+    ],
+    "end": [
+     0.8,
+     1.3,
+     -3.0
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": 0.8,
+    "z": -3.0,
+    "vista": "frente",
+    "d": {
+     "armL": 10,
+     "armR": 10,
+     "bendL": 16,
+     "bendR": 16
+    },
+    "eventos": [
+     {
+      "t": 0.2,
+      "tipo": "alegria"
+     }
+    ]
+   },
+   "face": {
+    "expr": "neutral"
+   }
+  },
+  {
+   "id": "p7_sentado",
+   "t0": 6.9,
+   "t1": 8.0,
+   "cena": "escritorio",
+   "timeOfDay": "dia",
+   "descricao": "Sentado (sit:1) + mão na boca por IK: prova de compatibilidade",
+   "cameraStart": {
+    "fov": 66,
+    "roll": 0,
+    "pos": [
+     -1.7,
+     1.5,
+     1.5
+    ]
+   },
+   "cameraEnd": {
+    "fov": 58,
+    "roll": 0,
+    "pos": [
+     -0.7,
+     1.25,
+     0.0
+    ]
+   },
+   "lookAt": {
+    "start": [
+     -0.1,
+     1.1,
+     -2.0
+    ],
+    "end": [
+     -0.1,
+     1.08,
+     -2.05
+    ]
+   },
+   "pose": {
+    "tipo": "livre",
+    "x": -0.1,
+    "z": -2.05,
+    "vista": "frente",
+    "d": {
+     "sit": 1,
+     "sitH": 140,
+     "armL": 14,
+     "bendL": 30,
+     "gestoR": "boca",
+     "armR": 12,
+     "bendR": 18
+    },
+    "kf": {
+     "gestoK": [
+      [
+       0,
+       0
+      ],
+      [
+       0.15,
+       0
+      ],
+      [
+       0.65,
+       1
+      ]
+     ]
+    }
+   },
+   "face": {
+    "expr": "worried"
+   }
+  }
+ ]
+}

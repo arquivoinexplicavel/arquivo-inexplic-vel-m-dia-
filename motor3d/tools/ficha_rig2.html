@@ -1,0 +1,42 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Ficha do Rig 2 — Polo</title>
+<style>body{margin:0;background:#cfd6e4;font:14px sans-serif}svg{display:block}</style></head><body>
+<!-- Ficha de articulação (ferramenta de QA): desenha o Polo do person() original (linha de cima) e do rig 2 (linha de baixo) em várias fases.
+     Uso: node motor3d/tools/ficha_rig2.js <conjunto> <saida.png>   (conjuntos: andar, correr, frente, costas, gestos, estados, sentado) -->
+<script src="../../padrao/web/lib.js"></script>
+<script src="../../padrao/web/characters_v1.js"></script>
+<script src="../../padrao/web/characters.js"></script>
+<script src="../../padrao/web/characters2.js"></script>
+<script src="../src/rig2.js"></script>
+<script type="module">
+const Q = new URLSearchParams(location.search), CONJ = Q.get('c') || 'andar';
+const fontB64 = async () => { const b = new Uint8Array(await (await fetch('../../padrao/web/fonts/fredoka-latin-700-normal.woff2')).arrayBuffer()); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); };
+const src = await (await fetch('../../padrao/web/main.js')).text();
+const i0 = src.indexOf('function _pat()'), j0 = src.indexOf('const DEFS');
+const all = new Function('rng', src.slice(i0, j0) + '\nreturn _pat();')(rng);
+const defs = ['pFabric', 'pSkin', 'pDenim'].map(id => all.match(new RegExp(`<pattern id="${id}"[\\s\\S]*?</pattern>`))[0]).join('\n');
+const B = { hat: 'fedora', pocketNote: true, shadow: false, x: 0, y: 0, s: 1 };
+const f8 = (n = 8, ini = 0) => Array.from({ length: n }, (_, k) => ini + k * 2 * Math.PI / n);
+const ph = a => (a / Math.PI * 180).toFixed(0) + '°';
+const CJ = {
+  andar: () => f8().map(a => ({ r: 'lado', l: ph(a), d: { side: true, face: 1, walk: a, tilt: 4, headTilt: 0, passo: 0.8 } })),
+  correr: () => f8().map(a => ({ r: 'lado', l: ph(a), d: { side: true, face: 1, walk: a, run: 1, tilt: 9, passo: 2.3, headTilt: 0, fwd: 13 } })),
+  frente: () => f8().map(a => ({ r: 'frente', l: ph(a), d: { walk: a, run: 1, armL: 36, armR: 36, bendL: 70, bendR: 70, handL: 'fist', handR: 'fist', passo: 2.3, tilt: 0 } })),
+  costas: () => f8().map(a => ({ r: 'costas', l: ph(a), d: { back: true, walk: a, run: 1, armL: 36, armR: 36, bendL: 70, bendR: 70, handL: 'fist', handR: 'fist', passo: 2.3 } })),
+  gestos: () => ['boca', 'celular', 'bandeja', 'cruzar', 'cabeca', 'peito'].map(g => ({ r: 'gesto', l: g, d: { expr: g === 'boca' ? 'worried' : 'neutral', gestoL: g === 'celular' || g === 'boca' ? undefined : g, gestoR: g, handR: undefined } })),
+  estados: () => [['neutro', {}], ['susto', { expr: 'surprised', shrug: 1, armL: 40, armR: 40, bendL: 30, bendR: 30, handL: 'open', handR: 'open', headDrop: 4 }], ['raiva', { expr: 'angry', armL: 30, armR: 30, bendL: 100, bendR: 100, handL: 'fist', handR: 'fist', crouch: 0.3, shrug: 0.3, headDrop: 5 }],
+    ['alegria', { expr: 'joy', mouth: 0.8, armL: 150, armR: 150, bendL: 20, bendR: 20, handL: 'open', handR: 'open', crouch: 1 }], ['pulo', { expr: 'joy', mouth: 0.8, armL: 160, armR: 160, bendL: 14, bendR: 14, handL: 'open', handR: 'open', tuck: 1 }], ['triste', { expr: 'sad', shrug: -0.8, headDrop: 8, headTilt: 8, armL: 6, armR: 6, bendL: 20, bendR: 20, crouch: 0.1 }]]
+    .map(([l, d]) => ({ r: 'estado', l, d })),
+  sentado: () => [0, 0.5, 1].map(k => ({ r: 'sentado', l: 'sit ' + k, d: { sit: k, sitH: 140, armL: 20, armR: 60, bendL: 40, bendR: 70 } })),
+};
+const cells = CJ[CONJ](), W = 340, H = 540, rows = ['original', 'rig 2'];
+const cell = (c, row, k) => {
+  const o = Object.assign({}, B, { t: 0.4, face: c.r === 'lado' ? 1 : 0, expr: 'neutral' }, c.d);
+  const rig = row === 1; if (rig) o.rig2 = 1; else { delete o.gestoL; delete o.gestoR; }
+  let body; try { body = person('polo', o); } catch (e) { body = `<text x="-160" y="-200" font-size="22" fill="#a00">${e.message}</text>`; }
+  return `<g transform="translate(${k * W + W / 2} ${row * H + H - 40})"><line x1="-150" x2="150" y1="10" y2="10" stroke="#8892a8" stroke-width="2"/>${body}<text x="${-W / 2 + 10}" y="${-H + 70}" font-size="20" fill="#333">${rig ? 'rig 2' : 'original'} · ${c.l}</text></g>`;
+};
+const n = cells.length, w = n * W, h = rows.length * H;
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><style>@font-face{font-family:'Fredoka';font-weight:700;src:url(data:font/woff2;base64,${await fontB64()}) format('woff2')}</style>${defs}</defs><rect width="${w}" height="${h}" fill="#dfe6f2"/>${rows.map((_, r) => cells.map((c, k) => cell(c, r, k)).join('')).join('')}</svg>`;
+document.body.innerHTML = svg; window.pronto = true; window.dims = [w, h];
+</script></body></html>

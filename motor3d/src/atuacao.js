@@ -2,6 +2,7 @@
 // Tudo é função pura do tempo local do shot (s, em segundos) — render determinístico.
 // Retorna o mesmo formato de poloEstado(): posição no mundo, vista (side/front), opções do person(), e extras 3D.
 import { easeInOutCubic, aplicarFluidez, idleOrganico } from './fluidez.js';
+import { aplicarArticulacao, articulacaoLigada } from './articulacao.js';   // Rig 2 (opt-in: cinema.articulacao); ver articulacao.js e rig2.js
 // Motor Cinema v2: com "cinema.fluidez" no JSON do episódio, smoothstep vira easeInOutCubic (gestos/braços/tronco/start-stop de caminhada) e
 // poseShot() passa por aplicarFluidez() (idle orgânico, squash & stretch, piscar assíncrono). Desligado = comportamento antigo, quadro a quadro igual.
 const smoothLeg = u => u * u * (3 - 2 * u);
@@ -29,8 +30,10 @@ function gotaSuor(s, k) {
 }
 
 export function poseShot(shot, tGlobal, ctx) {
-  const st = poseBase(shot, tGlobal, ctx);
-  return CINEMA ? aplicarFluidez(st, shot, tGlobal, ctx, (globalThis.CAST2 && CAST2[shot.pose.id || 'polo'] && CAST2[shot.pose.id || 'polo'].seed) || 0) : st;
+  const st = poseBase(shot, tGlobal, ctx), seed = (globalThis.CAST2 && CAST2[shot.pose.id || 'polo'] && CAST2[shot.pose.id || 'polo'].seed) || 0;
+  if (CINEMA) aplicarFluidez(st, shot, tGlobal, ctx, seed);
+  if (articulacaoLigada()) aplicarArticulacao(st, shot, tGlobal, ctx, seed);   // Rig 2: marcha com pé que pisa, reações de corpo inteiro, micro-tilt (sem o bloco cinema.articulacao nada muda)
+  return st;
 }
 
 function poseBase(shot, tGlobal, ctx) {
