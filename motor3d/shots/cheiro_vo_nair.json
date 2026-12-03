@@ -1,0 +1,4049 @@
+{
+ "nome": "O Cheiro da Vó Nair",
+ "premissa": "Polo quer voltar pra casa. AFASTA: o sol some e o cheiro também (s28-s31). APROXIMA: lembrar do som da colher (s31), achar a janela amarela (s39) e a vó Nair (s41). Ela sabe o caminho de casa e mostra amanhã, depois do café (s58).",
+ "cena": "rua",
+ "timeOfDay": "dia",
+ "fps": 30,
+ "duracao": 128.68,
+ "audio": "ep6_cheiro_vo_nair/input/voiceover_original.wav (somente leitura) — 128,68 s, 24 kHz mono; 3860 quadros a 30 fps",
+ "cinema": {
+  "fluidez": true,
+  "tinta": "auto",
+  "ambiente": "auto",
+  "visual": "v3"
+ },
+ "fala": [
+  [
+   0.0,
+   1.87
+  ],
+  [
+   2.68,
+   4.81
+  ],
+  [
+   6.04,
+   8.49
+  ],
+  [
+   9.02,
+   10.45
+  ],
+  [
+   11.38,
+   11.8
+  ],
+  [
+   12.42,
+   14.33
+  ],
+  [
+   15.23,
+   16.16
+  ],
+  [
+   17.13,
+   18.48
+  ],
+  [
+   19.18,
+   21.21
+  ],
+  [
+   22.18,
+   22.57
+  ],
+  [
+   23.36,
+   25.91
+  ],
+  [
+   26.35,
+   27.06
+  ],
+  [
+   28.26,
+   29.21
+  ],
+  [
+   30.4,
+   32.43
+  ],
+  [
+   33.3,
+   34.79
+  ],
+  [
+   36.06,
+   36.71
+  ],
+  [
+   37.31,
+   38.99
+  ],
+  [
+   39.86,
+   40.74
+  ],
+  [
+   41.73,
+   43.58
+  ],
+  [
+   44.25,
+   44.99
+  ],
+  [
+   45.61,
+   46.07
+  ],
+  [
+   46.65,
+   47.44
+  ],
+  [
+   48.42,
+   49.06
+  ],
+  [
+   49.64,
+   50.18
+  ],
+  [
+   50.8,
+   51.6
+  ],
+  [
+   52.19,
+   52.95
+  ],
+  [
+   53.67,
+   53.67
+  ],
+  [
+   54.45,
+   55.78
+  ],
+  [
+   56.44,
+   57.18
+  ],
+  [
+   58.04,
+   58.17
+  ],
+  [
+   58.9,
+   59.66
+  ],
+  [
+   60.68,
+   61.48
+  ],
+  [
+   62.56,
+   64.65
+  ],
+  [
+   65.58,
+   67.8
+  ],
+  [
+   68.51,
+   70.01
+  ],
+  [
+   70.5,
+   71.25
+  ],
+  [
+   72.12,
+   73.59
+  ],
+  [
+   74.8,
+   76.97
+  ],
+  [
+   77.72,
+   78.28
+  ],
+  [
+   79.08,
+   80.22
+  ],
+  [
+   80.97,
+   81.97
+  ],
+  [
+   82.93,
+   84.55
+  ],
+  [
+   85.35,
+   85.99
+  ],
+  [
+   86.84,
+   87.63
+  ],
+  [
+   88.38,
+   90.66
+  ],
+  [
+   91.5,
+   92.35
+  ],
+  [
+   92.98,
+   93.56
+  ],
+  [
+   94.41,
+   95.3
+  ],
+  [
+   96.29,
+   97.7
+  ],
+  [
+   98.47,
+   99.38
+  ],
+  [
+   100.35,
+   102.2
+  ],
+  [
+   102.92,
+   104.52
+  ],
+  [
+   105.3,
+   106.72
+  ],
+  [
+   107.59,
+   107.76
+  ],
+  [
+   108.37,
+   108.71
+  ],
+  [
+   109.21,
+   111.31
+  ],
+  [
+   112.33,
+   113.05
+  ],
+  [
+   113.97,
+   115.66
+  ],
+  [
+   117.13,
+   117.67
+  ],
+  [
+   118.93,
+   119.99
+  ],
+  [
+   120.74,
+   122.17
+  ],
+  [
+   123.01,
+   123.95
+  ],
+  [
+   125.02,
+   125.07
+  ],
+  [
+   125.74,
+   125.88
+  ],
+  [
+   127.0,
+   128.38
+  ]
+ ],
+ "shots": [
+  {
+   "id": "s01_nariz",
+   "t0": 0.0,
+   "t1": 2.2,
+   "cena": "rua",
+   "timeOfDay": "dia",
+   "descricao": "GANCHO: close no nariz do Polo farejando, câmera orbita",
+   "cameraStart": {
+    "fov": 58,
+    "roll": 0,
+    "orbita": {
+     "az": -25,
+     "dist": 1.5,
+     "y": 1.55
+    }
+   },
+   "cameraEnd": {
+    "fov": 48,
+    "roll": 0,
+    "orbita": {
+     "az": 8,
+     "dist": 0.95,
+     "y": 1.55
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.8,
+     1.52,
+     -3.0
+    ],
+    "end": [
+     0.8,
+     1.55,
+     -3.0
+    ]
+   },
+   "ease": "in",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "calmo",
+    "macro": true,
+    "x": 0.8,
+    "z": -3.0
+   },
+   "face": {
+    "expr": "happy"
+   },
+   "sfx": [
+    "ambiente_rua",
+    "fungada"
+   ]
+  },
+  {
+   "id": "s02_fuba",
+   "t0": 2.2,
+   "t1": 5.4,
+   "cena": "rua",
+   "timeOfDay": "dia",
+   "descricao": "cheiro de bolo de fubá: flash dourado sobe da calçada",
+   "cameraStart": {
+    "fov": 68,
+    "roll": 4,
+    "orbita": {
+     "az": 18,
+     "dist": 4.6,
+     "y": 0.45
+    }
+   },
+   "cameraEnd": {
+    "fov": 58,
+    "roll": -3,
+    "orbita": {
+     "az": -8,
+     "dist": 3.0,
+     "y": 0.9
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.8,
+     1.0,
+     -3.0
+    ],
+    "end": [
+     0.8,
+     1.25,
+     -3.0
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "heroi",
+    "leanMax": 14,
+    "x": 0.8,
+    "z": -3.0
+   },
+   "face": {
+    "expr": "happy"
+   },
+   "sfx": [
+    "whoosh",
+    "brilho"
+   ],
+   "luzFill": 1.2,
+   "luzFillCor": "#ffc860"
+  },
+  {
+   "id": "s03_geral",
+   "t0": 5.4,
+   "t1": 8.9,
+   "cena": "rua",
+   "timeOfDay": "dia",
+   "descricao": "plano geral: Polo pequeno na rua, câmera sobe",
+   "cameraStart": {
+    "fov": 62,
+    "roll": -2,
+    "orbita": {
+     "az": -38,
+     "dist": 7.5,
+     "y": 1.3
+    }
+   },
+   "cameraEnd": {
+    "fov": 56,
+    "roll": 2,
+    "orbita": {
+     "az": -18,
+     "dist": 10.0,
+     "y": 5.2
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.8,
+     0.9,
+     -3.0
+    ],
+    "end": [
+     0.8,
+     0.9,
+     -3.0
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "heroi",
+    "leanMax": 6,
+    "x": 0.8,
+    "z": -3.0
+   },
+   "face": {
+    "expr": "neutral"
+   },
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "id": "s04_memoria",
+   "t0": 8.9,
+   "t1": 11.1,
+   "cena": "rua",
+   "timeOfDay": "dia",
+   "descricao": "a cozinha da vó Nair: macro no olho, flash de memória",
+   "cameraStart": {
+    "fov": 50,
+    "roll": 0,
+    "orbita": {
+     "az": 8,
+     "dist": 0.95,
+     "y": 1.55
+    }
+   },
+   "cameraEnd": {
+    "fov": 42,
+    "roll": 0,
+    "orbita": {
+     "az": -6,
+     "dist": 0.72,
+     "y": 1.56
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.8,
+     1.55,
+     -3.0
+    ],
+    "end": [
+     0.8,
+     1.56,
+     -3.0
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "calmo",
+    "macro": true,
+    "x": 0.8,
+    "z": -3.0
+   },
+   "face": {
+    "expr": "happy",
+    "olhar": [
+     0.3,
+     0.1
+    ]
+   },
+   "sfx": [
+    "brilho",
+    "sino_doce"
+   ],
+   "luzFill": 3.0,
+   "luzFillCor": "#ffb347",
+   "vinheta": 0.3
+  },
+  {
+   "id": "s05_problema",
+   "t0": 11.1,
+   "t1": 13.0,
+   "cena": "rua",
+   "timeOfDay": "dia",
+   "descricao": "problema: Polo coça a cabeça, ponto de interrogação",
+   "cameraStart": {
+    "fov": 64,
+    "roll": 0,
+    "orbita": {
+     "az": -22,
+     "dist": 3.4,
+     "y": 0.9
+    }
+   },
+   "cameraEnd": {
+    "fov": 52,
+    "roll": 0,
+    "orbita": {
+     "az": -8,
+     "dist": 2.0,
+     "y": 1.25
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.8,
+     1.2,
+     -3.0
+    ],
+    "end": [
+     0.8,
+     1.35,
+     -3.0
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "heroi",
+    "leanMax": 10,
+    "x": 0.8,
+    "z": -3.0
+   },
+   "face": {
+    "expr": "worried",
+    "olhar": [
+     0.4,
+     0.2
+    ]
+   },
+   "sfx": [
+    "whoosh",
+    "boing"
+   ]
+  },
+  {
+   "id": "s06_perdido",
+   "t0": 13.0,
+   "t1": 15.1,
+   "cena": "rua",
+   "timeOfDay": "dia",
+   "descricao": "não lembra onde fica: olha para todos os lados",
+   "cameraStart": {
+    "fov": 58,
+    "roll": 3,
+    "orbita": {
+     "az": 32,
+     "dist": 3.2,
+     "y": 1.35
+    }
+   },
+   "cameraEnd": {
+    "fov": 58,
+    "roll": -3,
+    "orbita": {
+     "az": -32,
+     "dist": 3.2,
+     "y": 1.35
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.8,
+     1.2,
+     -3.0
+    ],
+    "end": [
+     0.8,
+     1.2,
+     -3.0
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "heroi",
+    "leanMax": 8,
+    "x": 0.8,
+    "z": -3.0
+   },
+   "face": {
+    "expr": "worried"
+   },
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "id": "s07_so_cheiro",
+   "t0": 15.1,
+   "t1": 16.9,
+   "cena": "rua",
+   "timeOfDay": "dia",
+   "descricao": "só lembra do cheiro: close no nariz",
+   "cameraStart": {
+    "fov": 56,
+    "roll": 0,
+    "orbita": {
+     "az": 22,
+     "dist": 1.25,
+     "y": 1.5
+    }
+   },
+   "cameraEnd": {
+    "fov": 46,
+    "roll": 0,
+    "orbita": {
+     "az": 0,
+     "dist": 0.8,
+     "y": 1.5
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.8,
+     1.52,
+     -3.0
+    ],
+    "end": [
+     0.8,
+     1.52,
+     -3.0
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "calmo",
+    "macro": true,
+    "x": 0.8,
+    "z": -3.0
+   },
+   "face": {
+    "expr": "neutral",
+    "olhar": [
+     0.0,
+     0.25
+    ]
+   },
+   "sfx": [
+    "fungada"
+   ]
+  },
+  {
+   "id": "s08_segue",
+   "t0": 16.9,
+   "t1": 19.1,
+   "cena": "rua",
+   "timeOfDay": "dia",
+   "descricao": "vai seguir o nariz: parte, HUD 0/5 entra",
+   "cameraStart": {
+    "fov": 68,
+    "roll": -3,
+    "orbita": {
+     "az": 62,
+     "dist": 3.6,
+     "y": 0.35
+    }
+   },
+   "cameraEnd": {
+    "fov": 60,
+    "roll": 2,
+    "orbita": {
+     "az": 22,
+     "dist": 2.9,
+     "y": 0.55
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.8,
+     0.95,
+     -3.0
+    ],
+    "end": [
+     0.8,
+     1.1,
+     -3.0
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "andar",
+    "x0": -1.4000000000000001,
+    "x1": 3.0,
+    "z": -3.0,
+    "ease": "inOut"
+   },
+   "face": {
+    "expr": "happy"
+   },
+   "sfx": [
+    "whoosh",
+    "passos",
+    "hud_entra"
+   ],
+   "handheld": true
+  },
+  {
+   "id": "s09_escurecer",
+   "t0": 19.1,
+   "t1": 21.9,
+   "cena": "rua",
+   "timeOfDay": "entardecer",
+   "descricao": "quando escurecer: barra do sol aparece, céu esquenta",
+   "cameraStart": {
+    "fov": 62,
+    "roll": 0,
+    "orbita": {
+     "az": -12,
+     "dist": 3.6,
+     "y": 1.0
+    }
+   },
+   "cameraEnd": {
+    "fov": 54,
+    "roll": 0,
+    "orbita": {
+     "az": 10,
+     "dist": 2.5,
+     "y": 1.1
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.8,
+     1.2,
+     -3.0
+    ],
+    "end": [
+     0.8,
+     1.3,
+     -3.0
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "heroi",
+    "leanMax": 8,
+    "x": 0.8,
+    "z": -3.0
+   },
+   "face": {
+    "expr": "worried"
+   },
+   "sfx": [
+    "relogio",
+    "vento"
+   ],
+   "vinheta": 0.2
+  },
+  {
+   "id": "s10_pista1",
+   "t0": 21.9,
+   "t1": 23.3,
+   "cena": "praca",
+   "timeOfDay": "entardecer",
+   "descricao": "PISTA UM: HUD 1/5",
+   "cameraStart": {
+    "fov": 66,
+    "roll": 4,
+    "orbita": {
+     "az": 26,
+     "dist": 4.6,
+     "y": 0.4
+    }
+   },
+   "cameraEnd": {
+    "fov": 56,
+    "roll": 0,
+    "orbita": {
+     "az": 0,
+     "dist": 3.0,
+     "y": 0.85
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.0,
+     1.1,
+     0.0
+    ],
+    "end": [
+     0.0,
+     1.25,
+     0.0
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "heroi",
+    "leanMax": 14,
+    "x": 0.0,
+    "z": 0.0
+   },
+   "face": {
+    "expr": "happy"
+   },
+   "sfx": [
+    "whoosh",
+    "pista",
+    "passaros"
+   ]
+  },
+  {
+   "id": "s11_crianca",
+   "t0": 23.3,
+   "t1": 26.4,
+   "cena": "praca",
+   "timeOfDay": "entardecer",
+   "descricao": "criança com bolo aponta para a padaria",
+   "cameraStart": {
+    "fov": 62,
+    "roll": 0,
+    "orbita": {
+     "az": -42,
+     "dist": 5.0,
+     "y": 1.15
+    }
+   },
+   "cameraEnd": {
+    "fov": 54,
+    "roll": 0,
+    "orbita": {
+     "az": -12,
+     "dist": 3.6,
+     "y": 1.2
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "end": [
+     0.0,
+     1.1,
+     0.0
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "heroi",
+    "leanMax": 8,
+    "x": 0.0,
+    "z": 0.0
+   },
+   "face": {
+    "expr": "surprised",
+    "olhar": [
+     0.8,
+     0.1
+    ]
+   },
+   "sfx": [
+    "passos_leves"
+   ],
+   "figurantes": [
+    {
+     "cast": "menino",
+     "x": 2.4,
+     "z": -0.3,
+     "tamanho": 1.0,
+     "d": {
+      "expr": "happy",
+      "face": -0.8,
+      "armL": 150,
+      "bendL": 8,
+      "handL": "point"
+     },
+     "tremor": 0.0
+    }
+   ],
+   "props": {
+    "bolo": {
+     "x": 2.15,
+     "y": 0.7,
+     "z": -0.2
+    }
+   }
+  },
+  {
+   "id": "s12_corre",
+   "t0": 26.4,
+   "t1": 28.1,
+   "cena": "praca",
+   "timeOfDay": "entardecer",
+   "descricao": "o Polo corre até a padaria",
+   "cameraStart": {
+    "fov": 66,
+    "roll": 3,
+    "orbita": {
+     "az": 20,
+     "dist": 5.2,
+     "y": 0.6
+    }
+   },
+   "cameraEnd": {
+    "fov": 56,
+    "roll": -3,
+    "orbita": {
+     "az": -12,
+     "dist": 3.4,
+     "y": 0.9
+    }
+   },
+   "lookAt": {
+    "segue": "polo",
+    "start": [
+     0,
+     1.0,
+     0
+    ],
+    "end": [
+     0,
+     1.1,
+     0
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "correr",
+    "x0": -2.4,
+    "z0": 0.8,
+    "x1": 2.6,
+    "z1": -0.4,
+    "vista": "lado",
+    "corre": true,
+    "ease": "inOut"
+   },
+   "face": {
+    "expr": "happy"
+   },
+   "sfx": [
+    "whoosh",
+    "passos_corrida"
+   ],
+   "handheld": {
+    "amp": 0.012,
+    "fim": 0.03
+   }
+  },
+  {
+   "id": "s13_so_pao",
+   "t0": 28.1,
+   "t1": 29.9,
+   "cena": "praca",
+   "timeOfDay": "entardecer",
+   "descricao": "a padaria só vende pão: gag, Polo murcha",
+   "cameraStart": {
+    "fov": 58,
+    "roll": 0,
+    "orbita": {
+     "az": -12,
+     "dist": 2.7,
+     "y": 1.1
+    }
+   },
+   "cameraEnd": {
+    "fov": 50,
+    "roll": 0,
+    "orbita": {
+     "az": 4,
+     "dist": 2.0,
+     "y": 1.2
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.0,
+     1.25,
+     0.0
+    ],
+    "end": [
+     0.0,
+     1.35,
+     0.0
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "calmo",
+    "x": 0.0,
+    "z": 0.0
+   },
+   "face": {
+    "expr": "sad"
+   },
+   "sfx": [
+    "sino_porta",
+    "trombone"
+   ],
+   "vinheta": 0.25
+  },
+  {
+   "id": "s14_pista2",
+   "t0": 29.9,
+   "t1": 31.4,
+   "cena": "praca",
+   "timeOfDay": "entardecer",
+   "descricao": "PISTA DOIS: HUD 2/5",
+   "cameraStart": {
+    "fov": 66,
+    "roll": 3,
+    "orbita": {
+     "az": 44,
+     "dist": 4.4,
+     "y": 0.45
+    }
+   },
+   "cameraEnd": {
+    "fov": 56,
+    "roll": -2,
+    "orbita": {
+     "az": 14,
+     "dist": 3.0,
+     "y": 0.9
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.0,
+     1.1,
+     0.0
+    ],
+    "end": [
+     0.0,
+     1.2,
+     0.0
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "heroi",
+    "leanMax": 14,
+    "x": 0.0,
+    "z": 0.0
+   },
+   "face": {
+    "expr": "happy"
+   },
+   "sfx": [
+    "whoosh",
+    "pista"
+   ]
+  },
+  {
+   "id": "s15_farinha",
+   "t0": 31.4,
+   "t1": 33.1,
+   "cena": "praca",
+   "timeOfDay": "entardecer",
+   "descricao": "plano zenital: farinha no chão",
+   "cameraStart": {
+    "fov": 58,
+    "roll": -6,
+    "pos": [
+     0.2,
+     2.4,
+     2.4
+    ]
+   },
+   "cameraEnd": {
+    "fov": 52,
+    "roll": 6,
+    "pos": [
+     0.4,
+     2.1,
+     1.6
+    ]
+   },
+   "lookAt": {
+    "start": [
+     0.2,
+     0.0,
+     -0.4
+    ],
+    "end": [
+     0.2,
+     0.0,
+     -0.4
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "heroi",
+    "leanMax": 12,
+    "x": 0.0,
+    "z": 0.0
+   },
+   "face": {},
+   "sfx": [
+    "poof"
+   ],
+   "semPolo": true,
+   "props": {
+    "farinha": {
+     "x0": -1.4,
+     "z0": 2.0,
+     "x1": 1.6,
+     "z1": -1.4,
+     "cresce": 1.0
+    }
+   }
+  },
+  {
+   "id": "s16_trilha",
+   "t0": 33.1,
+   "t1": 35.6,
+   "cena": "praca",
+   "timeOfDay": "entardecer",
+   "descricao": "trilha branca até a esquina",
+   "cameraStart": {
+    "fov": 70,
+    "roll": -3,
+    "orbita": {
+     "az": 28,
+     "dist": 4.0,
+     "y": 0.3
+    }
+   },
+   "cameraEnd": {
+    "fov": 60,
+    "roll": 2,
+    "orbita": {
+     "az": 10,
+     "dist": 3.2,
+     "y": 0.5
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.0,
+     0.9,
+     0.0
+    ],
+    "end": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "andar",
+    "x0": -2.3,
+    "x1": 2.1,
+    "z": 0.0,
+    "ease": "inOut"
+   },
+   "face": {
+    "expr": "happy"
+   },
+   "sfx": [
+    "whoosh",
+    "passos"
+   ],
+   "props": {
+    "farinha": {
+     "x0": -2.2,
+     "z0": 0.0,
+     "x1": 2.0,
+     "z1": 0.0,
+     "cresce": 0.01
+    }
+   },
+   "handheld": true
+  },
+  {
+   "id": "s17_pista3",
+   "t0": 35.6,
+   "t1": 37.3,
+   "cena": "rua",
+   "timeOfDay": "entardecer",
+   "descricao": "PISTA TRÊS: HUD 3/5",
+   "cameraStart": {
+    "fov": 66,
+    "roll": 4,
+    "orbita": {
+     "az": -28,
+     "dist": 4.6,
+     "y": 0.4
+    }
+   },
+   "cameraEnd": {
+    "fov": 56,
+    "roll": 0,
+    "orbita": {
+     "az": 4,
+     "dist": 3.0,
+     "y": 0.85
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.8,
+     1.1,
+     -3.0
+    ],
+    "end": [
+     0.8,
+     1.25,
+     -3.0
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "heroi",
+    "leanMax": 14,
+    "x": 0.8,
+    "z": -3.0
+   },
+   "face": {
+    "expr": "happy"
+   },
+   "sfx": [
+    "whoosh",
+    "pista"
+   ]
+  },
+  {
+   "id": "s18_panela",
+   "t0": 37.3,
+   "t1": 39.6,
+   "cena": "rua",
+   "timeOfDay": "entardecer",
+   "descricao": "barulho de panela batendo",
+   "cameraStart": {
+    "fov": 60,
+    "roll": -3,
+    "orbita": {
+     "az": 30,
+     "dist": 3.2,
+     "y": 1.2
+    }
+   },
+   "cameraEnd": {
+    "fov": 50,
+    "roll": 2,
+    "orbita": {
+     "az": 12,
+     "dist": 2.2,
+     "y": 1.3
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.8,
+     1.35,
+     -3.0
+    ],
+    "end": [
+     0.8,
+     1.45,
+     -3.0
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "calmo",
+    "x": 0.8,
+    "z": -3.0
+   },
+   "face": {
+    "expr": "surprised",
+    "olhar": [
+     0.9,
+     0.2
+    ]
+   },
+   "sfx": [
+    "panelas"
+   ]
+  },
+  {
+   "id": "s19_janela",
+   "t0": 39.6,
+   "t1": 41.2,
+   "cena": "rua",
+   "timeOfDay": "entardecer",
+   "descricao": "vem de uma janela: câmera gira em direção ao som",
+   "cameraStart": {
+    "fov": 66,
+    "roll": 3,
+    "orbita": {
+     "az": 50,
+     "dist": 4.4,
+     "y": 0.5
+    }
+   },
+   "cameraEnd": {
+    "fov": 56,
+    "roll": -2,
+    "orbita": {
+     "az": 8,
+     "dist": 3.0,
+     "y": 0.9
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.8,
+     1.0,
+     -3.0
+    ],
+    "end": [
+     0.8,
+     1.1,
+     -3.0
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "andar",
+    "x0": -1.2,
+    "x1": 2.4000000000000004,
+    "z": -3.0,
+    "ease": "inOut"
+   },
+   "face": {
+    "expr": "worried"
+   },
+   "sfx": [
+    "whoosh",
+    "panelas_fim"
+   ],
+   "handheld": true
+  },
+  {
+   "id": "s20_loja",
+   "t0": 41.2,
+   "t1": 44.2,
+   "cena": "rua",
+   "timeOfDay": "entardecer",
+   "descricao": "a janela é de uma loja de panelas: gag",
+   "cameraStart": {
+    "fov": 60,
+    "roll": 2,
+    "orbita": {
+     "az": -8,
+     "dist": 3.2,
+     "y": 1.1
+    }
+   },
+   "cameraEnd": {
+    "fov": 52,
+    "roll": -2,
+    "orbita": {
+     "az": 6,
+     "dist": 2.4,
+     "y": 1.2
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.8,
+     1.15,
+     -3.0
+    ],
+    "end": [
+     0.8,
+     1.2,
+     -3.0
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "heroi",
+    "leanMax": 6,
+    "x": 0.8,
+    "z": -3.0
+   },
+   "face": {
+    "expr": "sad"
+   },
+   "sfx": [
+    "trombone_curto"
+   ],
+   "props": {
+    "panelas": {
+     "x": 3.2,
+     "y": 1.2,
+     "z": -4.2,
+     "esc": 1.4
+    }
+   }
+  },
+  {
+   "id": "s21_dez",
+   "t0": 44.2,
+   "t1": 45.4,
+   "cena": "mercado",
+   "timeOfDay": "entardecer",
+   "descricao": "dez bolos",
+   "cameraStart": {
+    "fov": 64,
+    "roll": 3,
+    "orbita": {
+     "az": 30,
+     "dist": 3.6,
+     "y": 0.8
+    }
+   },
+   "cameraEnd": {
+    "fov": 54,
+    "roll": 0,
+    "orbita": {
+     "az": 8,
+     "dist": 2.6,
+     "y": 1.0
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.0,
+     1.1,
+     0.3
+    ],
+    "end": [
+     0.0,
+     1.2,
+     0.3
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "heroi",
+    "leanMax": 10,
+    "x": 0.0,
+    "z": 0.3
+   },
+   "face": {
+    "expr": "surprised"
+   },
+   "sfx": [
+    "whoosh",
+    "murmurio"
+   ],
+   "props": {
+    "bolos": {
+     "x": 1.8,
+     "z": -1.6,
+     "rot": -0.3
+    }
+   }
+  },
+  {
+   "id": "s22_vinte",
+   "t0": 45.4,
+   "t1": 46.3,
+   "cena": "mercado",
+   "timeOfDay": "entardecer",
+   "descricao": "vinte",
+   "cameraStart": {
+    "fov": 64,
+    "roll": -3,
+    "orbita": {
+     "az": -30,
+     "dist": 3.4,
+     "y": 0.9
+    }
+   },
+   "cameraEnd": {
+    "fov": 54,
+    "roll": 0,
+    "orbita": {
+     "az": -8,
+     "dist": 2.4,
+     "y": 1.0
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.0,
+     1.1,
+     0.3
+    ],
+    "end": [
+     0.0,
+     1.2,
+     0.3
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "heroi",
+    "leanMax": 10,
+    "x": 0.0,
+    "z": 0.3
+   },
+   "face": {
+    "expr": "surprised"
+   },
+   "sfx": [
+    "whoosh"
+   ],
+   "props": {
+    "bolos": {
+     "x": 1.8,
+     "z": -1.6,
+     "rot": -0.3
+    }
+   }
+  },
+  {
+   "id": "s23_cinquenta",
+   "t0": 46.3,
+   "t1": 48.3,
+   "cena": "mercado",
+   "timeOfDay": "entardecer",
+   "descricao": "cinquenta: mar de bolos",
+   "cameraStart": {
+    "fov": 66,
+    "roll": 3,
+    "orbita": {
+     "az": 24,
+     "dist": 3.8,
+     "y": 1.0
+    }
+   },
+   "cameraEnd": {
+    "fov": 60,
+    "roll": -3,
+    "orbita": {
+     "az": -24,
+     "dist": 6.4,
+     "y": 2.6
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.0,
+     1.0,
+     0.3
+    ],
+    "end": [
+     0.0,
+     1.0,
+     0.3
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "heroi",
+    "leanMax": 6,
+    "x": 0.0,
+    "z": 0.3
+   },
+   "face": {
+    "expr": "surprised"
+   },
+   "sfx": [
+    "whoosh"
+   ],
+   "props": {
+    "bolos": {
+     "x": 1.8,
+     "z": -1.6,
+     "rot": -0.3
+    }
+   }
+  },
+  {
+   "id": "s24_nao_esse1",
+   "t0": 48.3,
+   "t1": 50.7,
+   "cena": "mercado",
+   "timeOfDay": "entardecer",
+   "descricao": "cheiro de bolo, não era esse (1): careta",
+   "cameraStart": {
+    "fov": 56,
+    "roll": -3,
+    "orbita": {
+     "az": -14,
+     "dist": 1.4,
+     "y": 1.5
+    }
+   },
+   "cameraEnd": {
+    "fov": 46,
+    "roll": 3,
+    "orbita": {
+     "az": 8,
+     "dist": 0.95,
+     "y": 1.5
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.0,
+     1.5,
+     0.3
+    ],
+    "end": [
+     0.0,
+     1.52,
+     0.3
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "calmo",
+    "macro": true,
+    "x": 0.0,
+    "z": 0.3
+   },
+   "face": {
+    "expr": "worried",
+    "olhar": [
+     0.5,
+     0.2
+    ]
+   },
+   "sfx": [
+    "whoosh"
+   ],
+   "props": {
+    "bolos": {
+     "x": 1.8,
+     "z": -1.6,
+     "rot": -0.3
+    }
+   }
+  },
+  {
+   "id": "s25_nao_esse2",
+   "t0": 50.7,
+   "t1": 53.0,
+   "cena": "mercado",
+   "timeOfDay": "entardecer",
+   "descricao": "não era esse (2): whip pan para outro bolo",
+   "cameraStart": {
+    "fov": 60,
+    "roll": 4,
+    "orbita": {
+     "az": 35,
+     "dist": 2.8,
+     "y": 1.3
+    }
+   },
+   "cameraEnd": {
+    "fov": 60,
+    "roll": -4,
+    "orbita": {
+     "az": -35,
+     "dist": 2.8,
+     "y": 1.3
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.0,
+     1.2,
+     0.3
+    ],
+    "end": [
+     0.0,
+     1.2,
+     0.3
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "heroi",
+    "leanMax": 8,
+    "x": 0.0,
+    "z": 0.3
+   },
+   "face": {
+    "expr": "worried"
+   },
+   "sfx": [
+    "whoosh"
+   ],
+   "props": {
+    "bolos": {
+     "x": 1.8,
+     "z": -1.6,
+     "rot": -0.3
+    }
+   },
+   "handheld": true
+  },
+  {
+   "id": "s26_nao_esse3",
+   "t0": 53.0,
+   "t1": 56.0,
+   "cena": "mercado",
+   "timeOfDay": "entardecer",
+   "descricao": "não era esse (3): ombros caindo, sol quase no chão",
+   "cameraStart": {
+    "fov": 60,
+    "roll": 0,
+    "orbita": {
+     "az": -10,
+     "dist": 2.6,
+     "y": 1.0
+    }
+   },
+   "cameraEnd": {
+    "fov": 50,
+    "roll": 0,
+    "orbita": {
+     "az": 6,
+     "dist": 1.8,
+     "y": 1.35
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.0,
+     1.3,
+     0.3
+    ],
+    "end": [
+     0.0,
+     1.4,
+     0.3
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "calmo",
+    "macro": true,
+    "x": 0.0,
+    "z": 0.3
+   },
+   "face": {
+    "expr": "sad"
+   },
+   "sfx": [
+    "whoosh"
+   ],
+   "props": {
+    "bolos": {
+     "x": 1.8,
+     "z": -1.6,
+     "rot": -0.3
+    }
+   },
+   "vinheta": 0.3
+  },
+  {
+   "id": "s27_suspiro",
+   "t0": 56.0,
+   "t1": 58.0,
+   "cena": "mercado",
+   "timeOfDay": "entardecer",
+   "descricao": "Polo para no meio do mercado, sem pista",
+   "cameraStart": {
+    "fov": 60,
+    "roll": 0,
+    "orbita": {
+     "az": 14,
+     "dist": 4.8,
+     "y": 1.4
+    }
+   },
+   "cameraEnd": {
+    "fov": 54,
+    "roll": 0,
+    "orbita": {
+     "az": -6,
+     "dist": 3.4,
+     "y": 1.2
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.0,
+     1.1,
+     0.3
+    ],
+    "end": [
+     0.0,
+     1.2,
+     0.3
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "calmo",
+    "x": 0.0,
+    "z": 0.3
+   },
+   "face": {
+    "expr": "sad"
+   },
+   "sfx": [
+    "suspiro"
+   ],
+   "props": {
+    "bolos": {
+     "x": 1.8,
+     "z": -1.6,
+     "rot": -0.3
+    }
+   }
+  },
+  {
+   "id": "s28_sol_some",
+   "t0": 58.0,
+   "t1": 60.6,
+   "cena": "beco",
+   "timeOfDay": "noite",
+   "descricao": "O SOL SUMIU: apagão, o beco vira noite, HUD apaga",
+   "cameraStart": {
+    "fov": 66,
+    "roll": 3,
+    "orbita": {
+     "az": -26,
+     "dist": 4.2,
+     "y": 0.4
+    }
+   },
+   "cameraEnd": {
+    "fov": 56,
+    "roll": -3,
+    "orbita": {
+     "az": 6,
+     "dist": 2.8,
+     "y": 0.9
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.0,
+     1.1,
+     0.0
+    ],
+    "end": [
+     0.0,
+     1.25,
+     0.0
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "heroi",
+    "leanMax": 8,
+    "x": 0.0,
+    "z": 0.0
+   },
+   "face": {
+    "expr": "worried"
+   },
+   "sfx": [
+    "apagao",
+    "grilos"
+   ],
+   "vinheta": 0.3
+  },
+  {
+   "id": "s29_sem_cheiro",
+   "t0": 60.6,
+   "t1": 62.4,
+   "cena": "beco",
+   "timeOfDay": "noite",
+   "descricao": "e o cheiro também: Polo fareja o ar, nada",
+   "cameraStart": {
+    "fov": 56,
+    "roll": 0,
+    "orbita": {
+     "az": 18,
+     "dist": 1.3,
+     "y": 1.5
+    }
+   },
+   "cameraEnd": {
+    "fov": 46,
+    "roll": 0,
+    "orbita": {
+     "az": -2,
+     "dist": 0.9,
+     "y": 1.5
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.0,
+     1.5,
+     0.0
+    ],
+    "end": [
+     0.0,
+     1.5,
+     0.0
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "calmo",
+    "macro": true,
+    "x": 0.0,
+    "z": 0.0
+   },
+   "face": {
+    "expr": "neutral",
+    "olhar": [
+     0.0,
+     0.3
+    ]
+   },
+   "sfx": [
+    "fungada_vazia"
+   ],
+   "vinheta": 0.35
+  },
+  {
+   "id": "s30_ouvido",
+   "t0": 62.4,
+   "t1": 65.4,
+   "cena": "beco",
+   "timeOfDay": "noite",
+   "descricao": "sem nariz, só sobrou o ouvido: macro na orelha",
+   "cameraStart": {
+    "fov": 52,
+    "roll": 4,
+    "orbita": {
+     "az": 70,
+     "dist": 1.1,
+     "y": 1.55
+    }
+   },
+   "cameraEnd": {
+    "fov": 44,
+    "roll": -2,
+    "orbita": {
+     "az": 52,
+     "dist": 0.8,
+     "y": 1.55
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.0,
+     1.55,
+     0.0
+    ],
+    "end": [
+     0.0,
+     1.55,
+     0.0
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "calmo",
+    "macro": true,
+    "x": 0.0,
+    "z": 0.0
+   },
+   "face": {
+    "expr": "surprised",
+    "olhar": [
+     -0.6,
+     0.0
+    ]
+   },
+   "sfx": [
+    "zumbido",
+    "coracao"
+   ],
+   "vinheta": 0.4,
+   "luzFill": 1.2,
+   "luzFillCor": "#ffb070"
+  },
+  {
+   "id": "s31_lembrou",
+   "t0": 65.4,
+   "t1": 68.3,
+   "cena": "beco",
+   "timeOfDay": "noite",
+   "descricao": "lembrou do som da vó mexendo a massa: flashback",
+   "cameraStart": {
+    "fov": 54,
+    "roll": 0,
+    "orbita": {
+     "az": -12,
+     "dist": 1.2,
+     "y": 1.52
+    }
+   },
+   "cameraEnd": {
+    "fov": 44,
+    "roll": 0,
+    "orbita": {
+     "az": 10,
+     "dist": 0.8,
+     "y": 1.55
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.0,
+     1.52,
+     0.0
+    ],
+    "end": [
+     0.0,
+     1.55,
+     0.0
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "calmo",
+    "macro": true,
+    "x": 0.0,
+    "z": 0.0
+   },
+   "face": {
+    "expr": "happy",
+    "olhar": [
+     0.4,
+     -0.2
+    ]
+   },
+   "sfx": [
+    "colher_longe",
+    "brilho"
+   ],
+   "luzFill": 2.4,
+   "luzFillCor": "#ffb347",
+   "vinheta": 0.3
+  },
+  {
+   "id": "s32_tres_voltas",
+   "t0": 68.3,
+   "t1": 70.2,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "três voltas pra esquerda: a colher gira (flashback)",
+   "cameraStart": {
+    "fov": 56,
+    "roll": -3,
+    "orbita": {
+     "az": -12,
+     "dist": 2.9,
+     "y": 1.15
+    }
+   },
+   "cameraEnd": {
+    "fov": 46,
+    "roll": 3,
+    "orbita": {
+     "az": 10,
+     "dist": 2.3,
+     "y": 1.2
+    }
+   },
+   "lookAt": {
+    "start": [
+     1.55,
+     1.0,
+     -0.45
+    ],
+    "end": [
+     1.55,
+     1.15,
+     -0.45
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "calmo",
+    "x": -0.35,
+    "z": 0.2
+   },
+   "face": {},
+   "sfx": [
+    "colher"
+   ],
+   "semPolo": true,
+   "vo": {
+    "x": 1.55,
+    "z": -0.55,
+    "expr": "happy",
+    "mexe": true,
+    "mexeHz": 1.6
+   },
+   "props": {
+    "tigela": {
+     "x": 1.55,
+     "y": 0.76,
+     "z": -0.12,
+     "esc": 1.4,
+     "mexe": true,
+     "hz": 1.6
+    }
+   }
+  },
+  {
+   "id": "s33_uma_direita",
+   "t0": 70.2,
+   "t1": 71.7,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "uma pra direita",
+   "cameraStart": {
+    "fov": 56,
+    "roll": 3,
+    "orbita": {
+     "az": 26,
+     "dist": 3.0,
+     "y": 1.1
+    }
+   },
+   "cameraEnd": {
+    "fov": 46,
+    "roll": -3,
+    "orbita": {
+     "az": 8,
+     "dist": 2.4,
+     "y": 1.2
+    }
+   },
+   "lookAt": {
+    "start": [
+     1.55,
+     0.95,
+     -0.45
+    ],
+    "end": [
+     1.55,
+     1.05,
+     -0.45
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "calmo",
+    "x": -0.35,
+    "z": 0.2
+   },
+   "face": {},
+   "sfx": [
+    "colher"
+   ],
+   "semPolo": true,
+   "vo": {
+    "x": 1.55,
+    "z": -0.55,
+    "expr": "happy",
+    "mexe": true,
+    "mexeHz": -1.6
+   },
+   "props": {
+    "tigela": {
+     "x": 1.55,
+     "y": 0.76,
+     "z": -0.12,
+     "esc": 1.4,
+     "mexe": true,
+     "hz": -1.6
+    }
+   }
+  },
+  {
+   "id": "s34_toc",
+   "t0": 71.7,
+   "t1": 74.8,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "toc, toc, toc, toc: close na colher batendo na tigela",
+   "cameraStart": {
+    "fov": 50,
+    "roll": 0,
+    "orbita": {
+     "az": 4,
+     "dist": 1.7,
+     "y": 1.15
+    }
+   },
+   "cameraEnd": {
+    "fov": 40,
+    "roll": 0,
+    "orbita": {
+     "az": -4,
+     "dist": 1.3,
+     "y": 1.0
+    }
+   },
+   "lookAt": {
+    "start": [
+     1.55,
+     0.85,
+     -0.12
+    ],
+    "end": [
+     1.55,
+     0.82,
+     -0.12
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "calmo",
+    "x": -0.35,
+    "z": 0.2
+   },
+   "face": {},
+   "sfx": [
+    "toc_voz1"
+   ],
+   "semPolo": true,
+   "vo": {
+    "x": 1.55,
+    "z": -0.55,
+    "expr": "happy",
+    "mexe": true,
+    "mexeHz": 1.6
+   },
+   "props": {
+    "tigela": {
+     "x": 1.55,
+     "y": 0.76,
+     "z": -0.12,
+     "esc": 1.4,
+     "mexe": true,
+     "hz": 1.6
+    }
+   },
+   "shake": [
+    {
+     "frames": 3,
+     "amp": 0.02,
+     "em": 0.1
+    },
+    {
+     "frames": 3,
+     "amp": 0.02,
+     "em": 0.75
+    },
+    {
+     "frames": 3,
+     "amp": 0.02,
+     "em": 1.05
+    },
+    {
+     "frames": 3,
+     "amp": 0.02,
+     "em": 1.55
+    }
+   ]
+  },
+  {
+   "id": "s35_corre",
+   "t0": 74.8,
+   "t1": 76.6,
+   "cena": "beco",
+   "timeOfDay": "noite",
+   "descricao": "o Polo corre pelos becos, câmera na mão",
+   "cameraStart": {
+    "fov": 70,
+    "roll": -4,
+    "orbita": {
+     "az": -56,
+     "dist": 3.4,
+     "y": 0.35
+    }
+   },
+   "cameraEnd": {
+    "fov": 60,
+    "roll": 3,
+    "orbita": {
+     "az": -22,
+     "dist": 2.6,
+     "y": 0.6
+    }
+   },
+   "lookAt": {
+    "segue": "polo",
+    "start": [
+     0,
+     0.9,
+     0
+    ],
+    "end": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "correr",
+    "x0": -0.6,
+    "z0": -2.5,
+    "x1": 0.2,
+    "z1": 2.0,
+    "vista": "frente",
+    "corre": true,
+    "ease": "inOut"
+   },
+   "face": {
+    "expr": "worried"
+   },
+   "sfx": [
+    "whoosh",
+    "passos_corrida",
+    "respiracao"
+   ],
+   "handheld": {
+    "amp": 0.015,
+    "fim": 0.035
+   }
+  },
+  {
+   "id": "s36_curva",
+   "t0": 76.6,
+   "t1": 77.7,
+   "cena": "beco",
+   "timeOfDay": "noite",
+   "descricao": "derrapa na curva e para para escutar",
+   "cameraStart": {
+    "fov": 64,
+    "roll": 3,
+    "orbita": {
+     "az": 30,
+     "dist": 3.0,
+     "y": 0.7
+    }
+   },
+   "cameraEnd": {
+    "fov": 54,
+    "roll": 0,
+    "orbita": {
+     "az": 8,
+     "dist": 2.2,
+     "y": 1.0
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.0,
+     1.2,
+     0.0
+    ],
+    "end": [
+     0.0,
+     1.25,
+     0.0
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "heroi",
+    "leanMax": 14,
+    "x": 0.0,
+    "z": 0.0
+   },
+   "face": {
+    "expr": "worried",
+    "olhar": [
+     -0.6,
+     0.0
+    ]
+   },
+   "sfx": [
+    "freada"
+   ],
+   "shake": {
+    "frames": 5,
+    "amp": 0.05,
+    "roll": 1.5,
+    "em": 0.0
+   }
+  },
+  {
+   "id": "s37_orelha",
+   "t0": 77.7,
+   "t1": 78.9,
+   "cena": "beco",
+   "timeOfDay": "noite",
+   "descricao": "aí ele ouviu: orelha em pé",
+   "cameraStart": {
+    "fov": 56,
+    "roll": -2,
+    "orbita": {
+     "az": -30,
+     "dist": 1.5,
+     "y": 1.5
+    }
+   },
+   "cameraEnd": {
+    "fov": 46,
+    "roll": 2,
+    "orbita": {
+     "az": -8,
+     "dist": 1.0,
+     "y": 1.5
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.0,
+     1.5,
+     0.0
+    ],
+    "end": [
+     0.0,
+     1.5,
+     0.0
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "calmo",
+    "macro": true,
+    "x": 0.0,
+    "z": 0.0
+   },
+   "face": {
+    "expr": "surprised",
+    "olhar": [
+     0.7,
+     0.0
+    ]
+   },
+   "sfx": [
+    "ping"
+   ],
+   "vinheta": 0.3
+  },
+  {
+   "id": "s38_toc_longe",
+   "t0": 78.9,
+   "t1": 80.3,
+   "cena": "beco",
+   "timeOfDay": "noite",
+   "descricao": "toc, toc, toc, toc ao longe",
+   "cameraStart": {
+    "fov": 62,
+    "roll": -2,
+    "orbita": {
+     "az": -8,
+     "dist": 3.4,
+     "y": 1.0
+    }
+   },
+   "cameraEnd": {
+    "fov": 66,
+    "roll": 2,
+    "orbita": {
+     "az": 8,
+     "dist": 4.6,
+     "y": 1.2
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.0,
+     1.2,
+     0.0
+    ],
+    "end": [
+     0.0,
+     1.3,
+     0.0
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "heroi",
+    "leanMax": 6,
+    "x": 0.0,
+    "z": 0.0
+   },
+   "face": {
+    "expr": "surprised",
+    "olhar": [
+     0.8,
+     0.1
+    ]
+   },
+   "sfx": [
+    "toc_voz2"
+   ],
+   "vinheta": 0.3
+  },
+  {
+   "id": "s39_janela",
+   "t0": 80.3,
+   "t1": 83.0,
+   "cena": "beco",
+   "timeOfDay": "noite",
+   "descricao": "janela amarela: câmera atravessa a luz",
+   "cameraStart": {
+    "fov": 72,
+    "roll": -4,
+    "orbita": {
+     "az": -60,
+     "dist": 3.8,
+     "y": 0.45
+    }
+   },
+   "cameraEnd": {
+    "fov": 56,
+    "roll": 3,
+    "orbita": {
+     "az": -12,
+     "dist": 2.4,
+     "y": 1.1
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.0,
+     0.9,
+     0.0
+    ],
+    "end": [
+     0.0,
+     1.15,
+     0.0
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "correr",
+    "x0": -1.2,
+    "z0": -1.0,
+    "x1": 0.8,
+    "z1": 1.6,
+    "vista": "lado",
+    "corre": true,
+    "ease": "inOut"
+   },
+   "face": {
+    "expr": "happy"
+   },
+   "sfx": [
+    "whoosh",
+    "passos_corrida"
+   ],
+   "handheld": true,
+   "luzFill": 3.0,
+   "luzFillCor": "#ffd070"
+  },
+  {
+   "id": "s40_cheiro",
+   "t0": 83.0,
+   "t1": 84.6,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "O CHEIRO VOLTOU: flash quente, cor volta ao quadro",
+   "cameraStart": {
+    "fov": 62,
+    "roll": 0,
+    "orbita": {
+     "az": 10,
+     "dist": 2.8,
+     "y": 1.3
+    }
+   },
+   "cameraEnd": {
+    "fov": 50,
+    "roll": 0,
+    "orbita": {
+     "az": -8,
+     "dist": 1.8,
+     "y": 1.5
+    }
+   },
+   "lookAt": {
+    "start": [
+     -0.7,
+     1.35,
+     0.4
+    ],
+    "end": [
+     -0.7,
+     1.5,
+     0.4
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "calmo",
+    "x": -0.35,
+    "z": 0.2
+   },
+   "face": {
+    "expr": "happy",
+    "olhar": [
+     0.4,
+     0.0
+    ]
+   },
+   "sfx": [
+    "bloom",
+    "inspira"
+   ],
+   "luzFill": 3.5,
+   "luzFillCor": "#ffc070",
+   "vo": {
+    "x": 1.55,
+    "z": -0.55,
+    "expr": "happy",
+    "mexe": true,
+    "mexeHz": 1.6
+   },
+   "props": {
+    "tigela": {
+     "x": 1.55,
+     "y": 0.76,
+     "z": -0.12,
+     "esc": 1.4,
+     "mexe": true,
+     "hz": 1.6
+    }
+   }
+  },
+  {
+   "id": "s41_era_ela",
+   "t0": 84.6,
+   "t1": 86.6,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "era ela: close nas mãos mexendo a massa",
+   "cameraStart": {
+    "fov": 54,
+    "roll": -3,
+    "orbita": {
+     "az": -18,
+     "dist": 2.7,
+     "y": 1.3
+    }
+   },
+   "cameraEnd": {
+    "fov": 46,
+    "roll": 3,
+    "orbita": {
+     "az": 6,
+     "dist": 2.1,
+     "y": 1.4
+    }
+   },
+   "lookAt": {
+    "start": [
+     1.55,
+     1.3,
+     -0.45
+    ],
+    "end": [
+     1.55,
+     1.4,
+     -0.45
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "calmo",
+    "x": -0.35,
+    "z": 0.2
+   },
+   "face": {},
+   "sfx": [
+    "colher"
+   ],
+   "semPolo": true,
+   "vo": {
+    "x": 1.55,
+    "z": -0.55,
+    "expr": "happy",
+    "mexe": true,
+    "mexeHz": 1.6
+   },
+   "props": {
+    "tigela": {
+     "x": 1.55,
+     "y": 0.76,
+     "z": -0.12,
+     "esc": 1.4,
+     "mexe": true,
+     "hz": 1.6
+    }
+   }
+  },
+  {
+   "id": "s42_rosto",
+   "t0": 86.6,
+   "t1": 89.3,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "vó Nair, de lenço na cabeça",
+   "cameraStart": {
+    "fov": 50,
+    "roll": 0,
+    "orbita": {
+     "az": 14,
+     "dist": 1.9,
+     "y": 1.45
+    }
+   },
+   "cameraEnd": {
+    "fov": 42,
+    "roll": 0,
+    "orbita": {
+     "az": -6,
+     "dist": 1.5,
+     "y": 1.5
+    }
+   },
+   "lookAt": {
+    "start": [
+     1.55,
+     1.45,
+     -0.45
+    ],
+    "end": [
+     1.55,
+     1.5,
+     -0.45
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "calmo",
+    "x": -0.35,
+    "z": 0.2
+   },
+   "face": {},
+   "sfx": [
+    "colher"
+   ],
+   "semPolo": true,
+   "vo": {
+    "x": 1.55,
+    "z": -0.55,
+    "expr": "happy",
+    "mexe": true,
+    "mexeHz": 1.6,
+    "fala": false
+   },
+   "props": {
+    "tigela": {
+     "x": 1.55,
+     "y": 0.76,
+     "z": -0.12,
+     "esc": 1.4,
+     "mexe": true,
+     "hz": 1.6
+    }
+   },
+   "vinheta": 0.2
+  },
+  {
+   "id": "s43_massa",
+   "t0": 89.3,
+   "t1": 90.9,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "mexendo a massa: três voltas, uma",
+   "cameraStart": {
+    "fov": 60,
+    "roll": 3,
+    "orbita": {
+     "az": -24,
+     "dist": 2.6,
+     "y": 1.1
+    }
+   },
+   "cameraEnd": {
+    "fov": 50,
+    "roll": -3,
+    "orbita": {
+     "az": 8,
+     "dist": 2.1,
+     "y": 1.25
+    }
+   },
+   "lookAt": {
+    "start": [
+     1.55,
+     1.0,
+     -0.45
+    ],
+    "end": [
+     1.55,
+     1.15,
+     -0.45
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "calmo",
+    "x": -0.35,
+    "z": 0.2
+   },
+   "face": {},
+   "sfx": [
+    "colher"
+   ],
+   "semPolo": true,
+   "vo": {
+    "x": 1.55,
+    "z": -0.55,
+    "expr": "happy",
+    "mexe": true,
+    "mexeHz": 1.6
+   },
+   "props": {
+    "tigela": {
+     "x": 1.55,
+     "y": 0.76,
+     "z": -0.12,
+     "esc": 1.4,
+     "mexe": true,
+     "hz": 1.6
+    }
+   }
+  },
+  {
+   "id": "s44_nem_olhou",
+   "t0": 90.9,
+   "t1": 92.8,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "ela nem olhou: Polo no vão da porta, contra-luz",
+   "cameraStart": {
+    "fov": 62,
+    "roll": 0,
+    "orbita": {
+     "az": 18,
+     "dist": 3.4,
+     "y": 1.8
+    }
+   },
+   "cameraEnd": {
+    "fov": 54,
+    "roll": 0,
+    "orbita": {
+     "az": 6,
+     "dist": 3.3,
+     "y": 1.7
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.75,
+     1.05,
+     -0.1
+    ],
+    "end": [
+     0.75,
+     1.05,
+     -0.1
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "calmo",
+    "x": 0.5,
+    "z": 0.55
+   },
+   "face": {
+    "expr": "worried"
+   },
+   "sfx": [
+    "relogio_suave"
+   ],
+   "vo": {
+    "x": 1.55,
+    "z": -0.55,
+    "expr": "happy",
+    "mexe": true,
+    "mexeHz": 1.6
+   },
+   "props": {
+    "tigela": {
+     "x": 1.55,
+     "y": 0.76,
+     "z": -0.12,
+     "esc": 1.4,
+     "mexe": true,
+     "hz": 1.6
+    }
+   },
+   "handheld": true
+  },
+  {
+   "id": "s45_disse",
+   "t0": 92.8,
+   "t1": 94.0,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "disse... (pausa): suspense",
+   "cameraStart": {
+    "fov": 58,
+    "roll": 0,
+    "orbita": {
+     "az": -8,
+     "dist": 3.4,
+     "y": 1.8
+    }
+   },
+   "cameraEnd": {
+    "fov": 52,
+    "roll": 0,
+    "orbita": {
+     "az": 6,
+     "dist": 3.3,
+     "y": 1.7
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.75,
+     1.05,
+     -0.1
+    ],
+    "end": [
+     0.75,
+     1.05,
+     -0.1
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "calmo",
+    "x": 0.5,
+    "z": 0.55
+   },
+   "face": {
+    "expr": "neutral",
+    "olhar": [
+     0.5,
+     0.0
+    ]
+   },
+   "sfx": [
+    "silencio"
+   ],
+   "vo": {
+    "x": 1.55,
+    "z": -0.55,
+    "expr": "happy",
+    "mexe": false,
+    "mexeHz": 1.6,
+    "olhar": [
+     -0.3,
+     -0.35
+    ]
+   },
+   "props": {
+    "tigela": {
+     "x": 1.55,
+     "y": 0.76,
+     "z": -0.12,
+     "esc": 1.4,
+     "mexe": true,
+     "hz": 1.6
+    }
+   },
+   "vinheta": 0.25
+  },
+  {
+   "id": "s46_demorou",
+   "t0": 94.0,
+   "t1": 95.9,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "DEMOROU, POLO: close na vó, sem olhar",
+   "cameraStart": {
+    "fov": 52,
+    "roll": 0,
+    "orbita": {
+     "az": 8,
+     "dist": 2.0,
+     "y": 1.45
+    }
+   },
+   "cameraEnd": {
+    "fov": 44,
+    "roll": 0,
+    "orbita": {
+     "az": -8,
+     "dist": 1.6,
+     "y": 1.5
+    }
+   },
+   "lookAt": {
+    "start": [
+     1.55,
+     1.45,
+     -0.45
+    ],
+    "end": [
+     1.55,
+     1.5,
+     -0.45
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "calmo",
+    "x": -0.35,
+    "z": 0.2
+   },
+   "face": {},
+   "sfx": [
+    "swell"
+   ],
+   "semPolo": true,
+   "vo": {
+    "x": 1.55,
+    "z": -0.55,
+    "expr": "happy",
+    "mexe": false,
+    "mexeHz": 1.6,
+    "fala": true,
+    "olhar": [
+     0.0,
+     -0.3
+    ]
+   },
+   "props": {
+    "tigela": {
+     "x": 1.55,
+     "y": 0.76,
+     "z": -0.12,
+     "esc": 1.4,
+     "mexe": true,
+     "hz": 1.6
+    }
+   },
+   "vinheta": 0.3,
+   "luzFill": 2.0,
+   "luzFillCor": "#ffd090"
+  },
+  {
+   "id": "s47_bolo",
+   "t0": 95.9,
+   "t1": 98.3,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "estendeu um pedaço de bolo: mão em primeiro plano",
+   "cameraStart": {
+    "fov": 52,
+    "roll": -3,
+    "orbita": {
+     "az": -14,
+     "dist": 2.5,
+     "y": 1.2
+    }
+   },
+   "cameraEnd": {
+    "fov": 44,
+    "roll": 3,
+    "orbita": {
+     "az": 8,
+     "dist": 2.0,
+     "y": 1.25
+    }
+   },
+   "lookAt": {
+    "start": [
+     1.55,
+     1.1,
+     -0.45
+    ],
+    "end": [
+     1.55,
+     1.2,
+     -0.45
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "calmo",
+    "x": -0.35,
+    "z": 0.2
+   },
+   "face": {},
+   "sfx": [
+    "prato"
+   ],
+   "semPolo": true,
+   "vo": {
+    "x": 1.55,
+    "z": -0.55,
+    "expr": "happy",
+    "mexe": false,
+    "mexeHz": 1.6,
+    "armR": 70,
+    "bendR": 60,
+    "olhar": [
+     -0.4,
+     0.0
+    ]
+   },
+   "props": {
+    "bolo": {
+     "modo": "mao",
+     "dono": "vo",
+     "esc": 1.6
+    }
+   }
+  },
+  {
+   "id": "s48_sem_perg",
+   "t0": 98.3,
+   "t1": 100.0,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "sem perguntar nada",
+   "cameraStart": {
+    "fov": 60,
+    "roll": 3,
+    "orbita": {
+     "az": 26,
+     "dist": 3.4,
+     "y": 1.8
+    }
+   },
+   "cameraEnd": {
+    "fov": 52,
+    "roll": -2,
+    "orbita": {
+     "az": 8,
+     "dist": 3.3,
+     "y": 1.7
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.75,
+     1.05,
+     -0.1
+    ],
+    "end": [
+     0.75,
+     1.05,
+     -0.1
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "calmo",
+    "x": 0.5,
+    "z": 0.55
+   },
+   "face": {
+    "expr": "surprised",
+    "olhar": [
+     0.5,
+     0.0
+    ]
+   },
+   "sfx": [],
+   "vo": {
+    "x": 1.55,
+    "z": -0.55,
+    "expr": "happy",
+    "mexe": false,
+    "mexeHz": 1.6,
+    "armR": 70,
+    "bendR": 60,
+    "olhar": [
+     -0.4,
+     0.0
+    ]
+   },
+   "props": {
+    "bolo": {
+     "modo": "mao",
+     "dono": "vo",
+     "esc": 1.6
+    }
+   }
+  },
+  {
+   "id": "s49_nota",
+   "t0": 100.0,
+   "t1": 102.9,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "o Polo tenta pagar com a nota de dez",
+   "cameraStart": {
+    "fov": 54,
+    "roll": -3,
+    "orbita": {
+     "az": -16,
+     "dist": 1.6,
+     "y": 1.3
+    }
+   },
+   "cameraEnd": {
+    "fov": 46,
+    "roll": 3,
+    "orbita": {
+     "az": 8,
+     "dist": 1.1,
+     "y": 1.25
+    }
+   },
+   "lookAt": {
+    "start": [
+     -0.35,
+     1.25,
+     0.2
+    ],
+    "end": [
+     -0.35,
+     1.2,
+     0.2
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "calmo",
+    "x": -0.35,
+    "z": 0.2
+   },
+   "face": {
+    "expr": "worried"
+   },
+   "sfx": [
+    "papel"
+   ],
+   "props": {
+    "nota": {
+     "modo": "mao",
+     "lado": 1,
+     "esc": 2.0
+    }
+   },
+   "handheld": true
+  },
+  {
+   "id": "s50_devolve",
+   "t0": 102.9,
+   "t1": 104.8,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "ela devolve embrulhada no bolo",
+   "cameraStart": {
+    "fov": 54,
+    "roll": 3,
+    "orbita": {
+     "az": -20,
+     "dist": 3.4,
+     "y": 1.8
+    }
+   },
+   "cameraEnd": {
+    "fov": 46,
+    "roll": -3,
+    "orbita": {
+     "az": 10,
+     "dist": 3.3,
+     "y": 1.7
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.75,
+     1.05,
+     -0.1
+    ],
+    "end": [
+     0.75,
+     1.05,
+     -0.1
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "calmo",
+    "x": 0.5,
+    "z": 0.55
+   },
+   "face": {
+    "expr": "surprised"
+   },
+   "sfx": [
+    "embrulho"
+   ],
+   "vo": {
+    "x": 1.55,
+    "z": -0.55,
+    "expr": "happy",
+    "mexe": false,
+    "mexeHz": 1.6,
+    "armR": 70,
+    "bendR": 60
+   },
+   "props": {
+    "bolo": {
+     "modo": "mao",
+     "dono": "vo",
+     "esc": 1.6
+    },
+    "nota": {
+     "modo": "mao",
+     "lado": 1,
+     "esc": 2.0
+    }
+   }
+  },
+  {
+   "id": "s51_comeu",
+   "t0": 104.8,
+   "t1": 107.2,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "ele comeu devagar",
+   "cameraStart": {
+    "fov": 52,
+    "roll": 0,
+    "orbita": {
+     "az": 14,
+     "dist": 1.7,
+     "y": 1.45
+    }
+   },
+   "cameraEnd": {
+    "fov": 44,
+    "roll": 0,
+    "orbita": {
+     "az": -4,
+     "dist": 1.2,
+     "y": 1.5
+    }
+   },
+   "lookAt": {
+    "start": [
+     -0.35,
+     1.5,
+     0.2
+    ],
+    "end": [
+     -0.35,
+     1.5,
+     0.2
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "calmo",
+    "macro": true,
+    "x": -0.35,
+    "z": 0.2
+   },
+   "face": {
+    "expr": "happy"
+   },
+   "sfx": [
+    "mordida"
+   ],
+   "props": {
+    "bolo": {
+     "modo": "mao",
+     "dono": "polo",
+     "lado": 1,
+     "esc": 1.6
+    }
+   }
+  },
+  {
+   "id": "s52_primeira",
+   "t0": 107.2,
+   "t1": 110.4,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "pela primeira vez no dia...",
+   "cameraStart": {
+    "fov": 60,
+    "roll": 0,
+    "orbita": {
+     "az": -20,
+     "dist": 3.4,
+     "y": 1.8
+    }
+   },
+   "cameraEnd": {
+    "fov": 52,
+    "roll": 0,
+    "orbita": {
+     "az": -4,
+     "dist": 3.3,
+     "y": 1.7
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.75,
+     1.05,
+     -0.1
+    ],
+    "end": [
+     0.75,
+     1.05,
+     -0.1
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "calmo",
+    "x": 0.5,
+    "z": 0.55
+   },
+   "face": {
+    "expr": "happy"
+   },
+   "sfx": [
+    "suspiro"
+   ],
+   "vo": {
+    "x": 1.55,
+    "z": -0.55,
+    "expr": "happy",
+    "mexe": false,
+    "mexeHz": 1.6
+   }
+  },
+  {
+   "id": "s53_parou",
+   "t0": 110.4,
+   "t1": 112.1,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "parou de andar: os pés do Polo param",
+   "cameraStart": {
+    "fov": 64,
+    "roll": 3,
+    "orbita": {
+     "az": 26,
+     "dist": 3.0,
+     "y": 0.9
+    }
+   },
+   "cameraEnd": {
+    "fov": 56,
+    "roll": -2,
+    "orbita": {
+     "az": 10,
+     "dist": 2.5,
+     "y": 1.0
+    }
+   },
+   "lookAt": {
+    "start": [
+     -0.35,
+     0.95,
+     0.2
+    ],
+    "end": [
+     -0.35,
+     1.0,
+     0.2
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "andar",
+    "x0": -0.85,
+    "x1": -0.35,
+    "z": 0.2,
+    "ease": "inOut"
+   },
+   "face": {
+    "expr": "happy"
+   },
+   "sfx": [
+    "passo_para"
+   ]
+  },
+  {
+   "id": "s54_entendeu",
+   "t0": 112.1,
+   "t1": 113.8,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "e entendeu: close nos olhos",
+   "cameraStart": {
+    "fov": 52,
+    "roll": 0,
+    "orbita": {
+     "az": -10,
+     "dist": 1.3,
+     "y": 1.5
+    }
+   },
+   "cameraEnd": {
+    "fov": 44,
+    "roll": 0,
+    "orbita": {
+     "az": 6,
+     "dist": 0.9,
+     "y": 1.52
+    }
+   },
+   "lookAt": {
+    "start": [
+     -0.35,
+     1.52,
+     0.2
+    ],
+    "end": [
+     -0.35,
+     1.52,
+     0.2
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "calmo",
+    "macro": true,
+    "x": -0.35,
+    "z": 0.2
+   },
+   "face": {
+    "expr": "happy",
+    "olhar": [
+     0.0,
+     0.05
+    ]
+   },
+   "sfx": [],
+   "vinheta": 0.3
+  },
+  {
+   "id": "s55_casa",
+   "t0": 113.8,
+   "t1": 116.7,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "casa não era o lugar",
+   "cameraStart": {
+    "fov": 50,
+    "roll": 2,
+    "orbita": {
+     "az": 10,
+     "dist": 1.6,
+     "y": 1.45
+    }
+   },
+   "cameraEnd": {
+    "fov": 44,
+    "roll": -2,
+    "orbita": {
+     "az": -10,
+     "dist": 1.15,
+     "y": 1.5
+    }
+   },
+   "lookAt": {
+    "start": [
+     -0.35,
+     1.5,
+     0.2
+    ],
+    "end": [
+     -0.35,
+     1.5,
+     0.2
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "calmo",
+    "macro": true,
+    "x": -0.35,
+    "z": 0.2
+   },
+   "face": {
+    "expr": "happy"
+   },
+   "sfx": [],
+   "vinheta": 0.35,
+   "luzFill": 2.0,
+   "luzFillCor": "#ffc070"
+  },
+  {
+   "id": "s56_era_ela",
+   "t0": 116.7,
+   "t1": 118.8,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "era ela: vó Nair e Polo no mesmo quadro",
+   "cameraStart": {
+    "fov": 60,
+    "roll": 0,
+    "orbita": {
+     "az": 18,
+     "dist": 3.4,
+     "y": 1.8
+    }
+   },
+   "cameraEnd": {
+    "fov": 52,
+    "roll": 0,
+    "orbita": {
+     "az": -12,
+     "dist": 3.3,
+     "y": 1.7
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.75,
+     1.05,
+     -0.1
+    ],
+    "end": [
+     0.75,
+     1.05,
+     -0.1
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "calmo",
+    "x": 0.5,
+    "z": 0.55
+   },
+   "face": {
+    "expr": "happy",
+    "olhar": [
+     0.8,
+     0.0
+    ]
+   },
+   "sfx": [
+    "brilho"
+   ],
+   "vo": {
+    "x": 1.55,
+    "z": -0.55,
+    "expr": "happy",
+    "mexe": false,
+    "mexeHz": 1.6,
+    "fala": false,
+    "olhar": [
+     -0.7,
+     0.0
+    ]
+   },
+   "props": {
+    "tigela": {
+     "x": 1.55,
+     "y": 0.76,
+     "z": -0.12,
+     "esc": 1.4,
+     "mexe": true,
+     "hz": 1.6
+    }
+   },
+   "luzFill": 1.5,
+   "luzFillCor": "#ffc878"
+  },
+  {
+   "id": "s57_sorriu",
+   "t0": 118.8,
+   "t1": 120.4,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "ela sorriu",
+   "cameraStart": {
+    "fov": 52,
+    "roll": 0,
+    "orbita": {
+     "az": -6,
+     "dist": 2.0,
+     "y": 1.45
+    }
+   },
+   "cameraEnd": {
+    "fov": 44,
+    "roll": 0,
+    "orbita": {
+     "az": 8,
+     "dist": 1.6,
+     "y": 1.45
+    }
+   },
+   "lookAt": {
+    "start": [
+     1.55,
+     1.45,
+     -0.45
+    ],
+    "end": [
+     1.55,
+     1.45,
+     -0.45
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "calmo",
+    "x": -0.35,
+    "z": 0.2
+   },
+   "face": {},
+   "sfx": [
+    "brilho_suave"
+   ],
+   "semPolo": true,
+   "vo": {
+    "x": 1.55,
+    "z": -0.55,
+    "expr": "happy",
+    "mexe": false,
+    "mexeHz": 1.6,
+    "olhar": [
+     0.0,
+     0.0
+    ]
+   },
+   "props": {
+    "tigela": {
+     "x": 1.55,
+     "y": 0.76,
+     "z": -0.12,
+     "esc": 1.4,
+     "mexe": true,
+     "hz": 1.6
+    }
+   },
+   "vinheta": 0.3
+  },
+  {
+   "id": "s58_caminho",
+   "t0": 120.4,
+   "t1": 123.3,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "o caminho eu te mostro amanhã",
+   "cameraStart": {
+    "fov": 58,
+    "roll": 0,
+    "orbita": {
+     "az": 12,
+     "dist": 3.4,
+     "y": 1.8
+    }
+   },
+   "cameraEnd": {
+    "fov": 50,
+    "roll": 0,
+    "orbita": {
+     "az": -6,
+     "dist": 3.3,
+     "y": 1.7
+    }
+   },
+   "lookAt": {
+    "start": [
+     0.75,
+     1.05,
+     -0.1
+    ],
+    "end": [
+     0.75,
+     1.05,
+     -0.1
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "calmo",
+    "x": 0.5,
+    "z": 0.55
+   },
+   "face": {
+    "expr": "happy",
+    "olhar": [
+     0.8,
+     0.0
+    ]
+   },
+   "sfx": [],
+   "vo": {
+    "x": 1.55,
+    "z": -0.55,
+    "expr": "happy",
+    "mexe": false,
+    "mexeHz": 1.6,
+    "fala": true,
+    "olhar": [
+     -0.7,
+     0.0
+    ]
+   },
+   "props": {
+    "tigela": {
+     "x": 1.55,
+     "y": 0.76,
+     "z": -0.12,
+     "esc": 1.4,
+     "mexe": true,
+     "hz": 1.6
+    }
+   }
+  },
+  {
+   "id": "s59_cafe",
+   "t0": 123.3,
+   "t1": 124.4,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "depois do café: o café é servido",
+   "cameraStart": {
+    "fov": 54,
+    "roll": 0,
+    "orbita": {
+     "az": 8,
+     "dist": 1.7,
+     "y": 1.2
+    }
+   },
+   "cameraEnd": {
+    "fov": 46,
+    "roll": 0,
+    "orbita": {
+     "az": -6,
+     "dist": 1.3,
+     "y": 1.1
+    }
+   },
+   "lookAt": {
+    "start": [
+     1.15,
+     0.85,
+     0.0
+    ],
+    "end": [
+     1.15,
+     0.9,
+     0.0
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "calmo",
+    "x": -0.35,
+    "z": 0.2
+   },
+   "face": {},
+   "sfx": [
+    "cafe"
+   ],
+   "semPolo": true,
+   "vo": {
+    "x": 1.55,
+    "z": -0.55,
+    "expr": "happy",
+    "mexe": false,
+    "mexeHz": 1.6,
+    "olhar": [
+     0.0,
+     -0.3
+    ]
+   },
+   "props": {
+    "cafe": {
+     "x": 1.15,
+     "y": 0.76,
+     "z": 0.05,
+     "esc": 1.6
+    }
+   }
+  },
+  {
+   "id": "s60_pergunta",
+   "t0": 124.4,
+   "t1": 126.9,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "qual cheiro te leva pra casa? Polo peito pra cima",
+   "cameraStart": {
+    "fov": 56,
+    "roll": 0,
+    "orbita": {
+     "az": -6,
+     "dist": 3.0,
+     "y": 1.3
+    }
+   },
+   "cameraEnd": {
+    "fov": 50,
+    "roll": 0,
+    "orbita": {
+     "az": 6,
+     "dist": 2.4,
+     "y": 1.3
+    }
+   },
+   "lookAt": {
+    "start": [
+     -0.35,
+     1.2,
+     0.2
+    ],
+    "end": [
+     -0.35,
+     1.25,
+     0.2
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "calmo",
+    "x": -0.35,
+    "z": 0.2
+   },
+   "face": {
+    "expr": "happy"
+   },
+   "sfx": [],
+   "vinheta": 0.25
+  },
+  {
+   "id": "s61_final",
+   "t0": 126.9,
+   "t1": 128.68,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "último quadro: Polo vira a cabeça (loop: cheiro de café)",
+   "cameraStart": {
+    "fov": 54,
+    "roll": 2,
+    "orbita": {
+     "az": 14,
+     "dist": 2.2,
+     "y": 1.35
+    }
+   },
+   "cameraEnd": {
+    "fov": 46,
+    "roll": -2,
+    "orbita": {
+     "az": -4,
+     "dist": 1.5,
+     "y": 1.45
+    }
+   },
+   "lookAt": {
+    "start": [
+     -0.35,
+     1.45,
+     0.2
+    ],
+    "end": [
+     -0.35,
+     1.5,
+     0.2
+    ]
+   },
+   "ease": "out",
+   "easeExp": 1.6,
+   "pose": {
+    "tipo": "calmo",
+    "macro": true,
+    "x": -0.35,
+    "z": 0.2
+   },
+   "face": {
+    "expr": "happy",
+    "olhar": [
+     0.9,
+     0.1
+    ]
+   },
+   "sfx": [
+    "sino_final",
+    "whoosh_loop"
+   ],
+   "vinheta": 0.3
+  }
+ ]
+}

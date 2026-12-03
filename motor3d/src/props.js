@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { criarKit } from '../cenas/kit.js';
 import { criarPropsSerie } from './props_serie.js';
+import { criarPropsNair } from './props_nair.js';
 import { maoPos } from './personagens.js';
 import { entradaBack } from './fluidez.js';
 
@@ -70,6 +71,7 @@ export function criarProps(cena) {
   // ---- janela vermelha na fachada (rua): posição escolhida no shot
   if (cena.nome === 'rua') P.janelaVermelha = add(criarJanelaVermelha(kit));
 
+  const nair = criarPropsNair(cena, kit, S);     // episódio "O Cheiro da Vó Nair": tigela, bolo, banca, panelas, farinha, nota, café
   const serie = criarPropsSerie(cena, kit, S);   // série Seu Agenor: aviso, porta, geladeira, notas, copo, cadeado, mesa de venda (só aparecem se o shot pedir)
   // atualiza o que o shot pede; `st` = estado do Polo (posição/vista) e `poloGroup` = card do Polo (o celular na mão acompanha o card)
   function atualizar(shot, t, st, poloGroup, ctx) {
@@ -135,6 +137,7 @@ export function criarProps(cena) {
       }
     }
     serie.atualizar(shot, t, st, poloGroup, ctx || {});
+    nair.atualizar(shot, t, st, poloGroup, ctx || {});
   }
   return { P, atualizar };
 }

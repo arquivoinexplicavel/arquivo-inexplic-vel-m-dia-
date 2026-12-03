@@ -10,6 +10,7 @@ import { Polo3D, poloEstado, ATO } from './polo3d.js';
 import { camAt } from './camera.js';
 import { poseShot, paiEstado, modoCinema } from './atuacao.js';
 import { registrarElenco, agenorEstado, listaFigurantes } from './personagens.js';
+import { registrarNair, voEstado } from './nair.js';
 import { criarProps } from './props.js';
 import { camShot, shotEm } from './camshots.js';
 import { instalarFluidez } from './fluidez.js';
@@ -63,6 +64,9 @@ const pai = CFG && CFG.shots.some(x => x.pai) ? await Polo3D.criar({ id: 'pai', 
 // série Seu Agenor: Seu Agenor (card próprio), figurantes de frio (pool de cards desenhados UMA vez) — só são criados se o JSON usar
 registrarElenco();
 const agenor = CFG && CFG.shots.some(x => x.agenor) ? await Polo3D.criar({ id: 'agenor', defaults: { hat: 'none' }, sombra: true, emissivo: cena0.emissivoPolo }) : null;
+// episódio "O Cheiro da Vó Nair": a vó Nair (card próprio, 4 px/unid.) só é criada se algum shot tiver `vo`
+registrarNair();
+const vo = CFG && CFG.shots.some(x => x.vo) ? await Polo3D.criar({ id: 'vo', defaults: { hat: 'none' }, px: 4, sombra: true, emissivo: cena0.emissivoPolo }) : null;
 const usaFig = !!(CFG && CFG.shots.some(x => x.fila || x.figurantes)), pool = new Map();
 async function cartaoFig(chave, cast, cena) {
   let c = pool.get(chave);
@@ -74,18 +78,18 @@ const fill = new THREE.PointLight(0xffb070, 0, 9, 2);   // preenchimento quente 
 const camera = new THREE.PerspectiveCamera(58, W / H, 0.2, 900);
 const stats = { svg: [], render: [] };
 let ULT = null;   // último shot/estado/câmera calculados (borrão do whip_pan, vinheta e zona livre usam)
-const cartoes = () => [polo, poloMacro, pai, agenor, ...[...pool.values()].map(c => c.p)].filter(Boolean).map(c => c.mesh.material);
+const cartoes = () => [polo, poloMacro, pai, agenor, vo, ...[...pool.values()].map(c => c.p)].filter(Boolean).map(c => c.mesh.material);
 const tintasAuditadas = new Set();
 let cenaAtiva = null;
 
 function ativar(cena) {
   if (cenaAtiva === cena) return;
   cenaAtiva = cena; const S = cena.scene;
-  S.add(polo.group, fill); if (pai) S.add(pai.group); if (agenor) S.add(agenor.group); if (poloMacro) { S.add(poloMacro.group); poloMacro.group.visible = false; }
+  S.add(polo.group, fill); if (pai) S.add(pai.group); if (agenor) S.add(agenor.group); if (vo) S.add(vo.group); if (poloMacro) { S.add(poloMacro.group); poloMacro.group.visible = false; }
   renderer.toneMappingExposure = cena.exposicao;
-  if (V3 && cena.v3) for (const c of [polo, poloMacro, pai, agenor, ...[...pool.values()].map(x => x.p)]) if (c) c.exposicaoV3(cena.v3.expoPolo);   // Polo: Neutral próprio na exposição do v2 (não passa pelo ACES)
+  if (V3 && cena.v3) for (const c of [polo, poloMacro, pai, agenor, vo, ...[...pool.values()].map(x => x.p)]) if (c) c.exposicaoV3(cena.v3.expoPolo);   // Polo: Neutral próprio na exposição do v2 (não passa pelo ACES)
   const e = CFG ? cena.emissivoPolo : 0.08;
-  polo.mesh.material.emissiveIntensity = e; if (poloMacro) poloMacro.mesh.material.emissiveIntensity = e; if (pai) pai.mesh.material.emissiveIntensity = e; if (agenor) agenor.mesh.material.emissiveIntensity = e;
+  polo.mesh.material.emissiveIntensity = e; if (poloMacro) poloMacro.mesh.material.emissiveIntensity = e; if (pai) pai.mesh.material.emissiveIntensity = e; if (agenor) agenor.mesh.material.emissiveIntensity = e; if (vo) vo.mesh.material.emissiveIntensity = e;
 }
 
 function colocar(p, st, cena) {
@@ -132,6 +136,12 @@ async function poseia(t) {
     if (cenaAtiva === cena && sh.agenor) { const ag = agenorEstado(sh, t); agenor.group.visible = ag.visivel; await agenor.desenhar(ag.d, ag.extra); colocar(agenor, ag, cena); ctxAg = { card: agenor, st: ag }; }
     else agenor.group.visible = false;
   }
+  let ctxVo = null;
+  if (CFG && vo) {
+    const sh = shot_atual(t);
+    if (cenaAtiva === cena && sh.vo) { const vs = voEstado(sh, t); vo.group.visible = vs.visivel; await vo.desenhar(vs.d, vs.extra); colocar(vo, vs, cena); ctxVo = { card: vo, st: vs }; }
+    else vo.group.visible = false;
+  }
   if (usaFig) {
     for (const c of pool.values()) c.p.group.visible = false;
     const sh = shot_atual(t), usados = new Map();
@@ -154,12 +164,12 @@ async function poseia(t) {
   if (V3 && cena.v3) {
     // v3: o cartão recebe sombra por oclusão (raios até o sol): sob toldo/prédio escurece e esfria; soma-se à tintagem do Cinema v2
     if (!CIN) aplicarTinta(cartoes(), null);
-    for (const c of [polo, poloMacro, pai, agenor, ...[...pool.values()].map(x => x.p)]) {
+    for (const c of [polo, poloMacro, pai, agenor, vo, ...[...pool.values()].map(x => x.p)]) {
       if (!c || !c.group.visible) continue;
       const mul = sombraNoCartao(cena, c.group.position); c.mesh.material.color.multiply(mul); c.mesh.material.emissive.multiply(mul);
     }
   }
-  if (CFG && cena.props) cena.props.atualizar(shot_atual(t), t, st, polo.group, { polo, agenor: ctxAg, cinema: !!(CIN && CIN.fluidez) });
+  if (CFG && cena.props) cena.props.atualizar(shot_atual(t), t, st, polo.group, { polo, agenor: ctxAg, vo: ctxVo, cinema: !!(CIN && CIN.fluidez) });
   stats.svg.push(performance.now() - t0);
   const k = 1 - Math.min(0.45, st.hop * 1.6);
   cena.contato.position.set(st.x - 0.05, cena.chao + 0.004, st.z + 0.03); cena.contato.scale.set(0.95 * k, 0.5 * k, 1);
