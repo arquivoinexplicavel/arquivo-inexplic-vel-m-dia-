@@ -216,7 +216,7 @@
   // por traços grossos franzidos (\ /) e a boca por dentes cerrados. Olhos, nariz e traço continuam do face9. Sem rig2 o face9 original roda intacto.
   let RIG = false;
   const _face9 = face9;
-  face9 = function (d, P, fx) {
+  const faceRaiva = function (d, P, fx) {
     const s = _face9(d, P, fx);
     if (!RIG || d.expr !== 'angry') return s;
     const paths = s.match(/<path [^>]*\/>/g) || [];
@@ -226,6 +226,16 @@
     let b = ''; for (const k of [-1, 1]) { const cx = fx + k * sep; b += `<path d="M ${f2(cx + k * 20)} ${f2(y - 3)} L ${f2(cx - k * 14)} ${f2(y + 13)}" stroke="${INK9}" stroke-width="${W + 3}" fill="none" stroke-linecap="round"/>`; }
     const m = `<path d="M ${f2(mx - 15)} ${my - 5} Q ${f2(mx)} ${my - 9} ${f2(mx + 15)} ${my - 5} L ${f2(mx + 13)} ${my + 7} Q ${f2(mx)} ${my + 3} ${f2(mx - 13)} ${my + 7} Z" fill="#fff" stroke="${INK9}" stroke-width="3.5" stroke-linejoin="round"/><path d="M ${f2(mx - 15)} ${my + 1} Q ${f2(mx)} ${my - 2} ${f2(mx + 15)} ${my + 1} M ${f2(mx - 5)} ${my - 6} L ${f2(mx - 4)} ${my + 5} M ${f2(mx + 5)} ${my - 6} L ${f2(mx + 4)} ${my + 5}" stroke="${INK9}" stroke-width="2.5" fill="none"/>`;
     return t + b + m;
+  };
+  // Olho fechado de verdade (piscar cheio / "respirei fundo"): o face9 cobre o olho com pele mas mantém o anel do contorno, e o anel lê como "olho branco sem pupila".
+  // Com rig2 ligado, a partir de 60% de pálpebra o olho vira um arco curvo (traço do Polo) sobre pele lisa.
+  face9 = function (d, P, fx) {
+    const s = faceRaiva(d, P, fx);
+    if (!RIG || d.expr === 'laugh' || d.expr === 'joy') return s;
+    if (Math.max(d.blink || 0, typeof autoBlink === 'function' ? autoBlink(d.t, P.seed) : 0) < 0.6) return s;
+    const ey = HY - 10, sep = d.sep || 31, R = 19; let o = '';
+    for (const k of [-1, 1]) { const cx = fx + k * sep; o += `<circle cx="${f2(cx)}" cy="${f2(ey)}" r="${R + 3.4}" fill="${P.skin}"/><path d="M ${f2(cx - R + 1)} ${f2(ey - 1)} Q ${f2(cx)} ${f2(ey + 10)} ${f2(cx + R - 1)} ${f2(ey - 1)}" stroke="${INK9}" stroke-width="5" fill="none" stroke-linecap="round"/>`; }
+    return s + o;
   };
 
   // ---------------------------------------------------------------------------------------------------- entrada

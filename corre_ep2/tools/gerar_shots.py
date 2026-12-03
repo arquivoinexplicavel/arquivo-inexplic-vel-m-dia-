@@ -81,8 +81,8 @@ S('s05_ots_agenor', 7.25, 8.95, 'OVER-THE-SHOULDER por cima do ombro do Seu Agen
 # ================================================================== B. FLASHBACK — rua ao entardecer (8,95–17,45): a madrugada vendendo café
 RUA_E = dict(cena='rua', hora='entardecer')
 S('s06_rua_madrugada', 8.95, 11.55, 'FLASHBACK (rua, entardecer) — DOLLY BAIXO lateral acompanhando o Polo cansado, copinho de café na mão: "No dia anterior, eu tinha virado a madrugada"',
-  cam([-2.4, 0.45, 0.9], fov=56, roll=-2), cam([0.3, 0.55, 0.9], fov=56, roll=2), [-1.6, 0.9, -2.2], [1.0, 0.95, -2.2],
-  {'tipo': 'correr', 'corre': False, 'vista': 'lado', 'x0': -1.8, 'x1': 1.1, 'z0': -2.2, 'z1': -2.2, 'passo': 1.2, 'inclina': 6}, {'expr': 'neutral'}, ease='lin', exp=1.0,
+  cam([-1.9, 0.5, 1.2], fov=56, roll=-2), cam([0.4, 0.58, 1.2], fov=56, roll=2), [-0.9, 0.9, -2.2], [1.0, 0.95, -2.2],
+  {'tipo': 'correr', 'corre': False, 'vista': 'lado', 'x0': -1.0, 'x1': 1.1, 'z0': -2.2, 'z1': -2.2, 'passo': 1.2, 'inclina': 6}, {'expr': 'neutral'}, ease='lin', exp=1.0,
   sfx=['whoosh', 'passos', 'vento'], hud=False, plano='medio', **RUA_E)
 S('s07_copo_macro', 11.55, 13.95, 'INSERT — MACRO no copinho de café fumegando na mão do Polo (vendendo café no metrô); push-in até o vapor',
   cam([1.6, 1.1, -0.85], fov=44, roll=4), cam([1.35, 1.02, -1.3], fov=36, roll=-2), [0.85, 0.92, -2.1], [0.85, 0.95, -2.1],
@@ -142,7 +142,7 @@ S('s18_porta_abre', 34.85, 36.45, 'CORTE SECO — INSERT na PORTA DE VIDRO abrin
   shake={'frames': 4, 'amp': 0.012, 'em': 0.35}, props=PC(portaCafe={'de': 0.0, 'para': 1.0, 't0': 0.12, 'dur': 0.55}),
   agenor={'x': 4.9, 'z': 2.45, 'x1': 4.25, 'andaEm': 0.5, 'anda': 1.1, 'expr': 'smug', 'lean': -4, 'braco': 12, 'cotovelo': 18}, **CAFE)
 S('s19_agenor_entra', 36.45, 39.30, 'CONTRA-PLONGÉE (câmera no chão olhando para cima): Seu Agenor entra com ar superior, peito estufado e sorrisinho; câmera sobe em diagonal',
-  cam([2.95, 0.18, 0.75], fov=60, roll=-6), cam([2.8, 0.38, 0.6], fov=52, roll=2), [3.6, 1.35, 2.35], [3.15, 1.55, 2.2],
+  cam([3.0, 0.45, 0.1], fov=58, roll=-3), cam([2.55, 0.5, -0.1], fov=56, roll=1), [4.0, 0.95, 2.45], [3.1, 1.0, 2.2],
   {'tipo': 'livre', 'x': -1.0, 'z': -1.4}, {'expr': 'neutral'}, ease='out', exp=1.5, sfx=['passos_sapato', 'grave'], hud=False, plano='close', semPolo=True,
   props=PC(portaCafe=1.0),
   agenor={'x': 4.15, 'z': 2.45, 'x1': 3.1, 'z1': 2.2, 'anda': 2.2, 'expr': 'smug', 'lean': -5, 'braco': 12, 'cotovelo': 18, 'olhar': [-0.3, 0.1]}, figurantes=figs(), **CAFE)
@@ -153,7 +153,7 @@ S('s20_senta', 39.30, 40.90, 'PLANO ABERTO PLONGÉE (crane descendo): Seu Agenor
   polo_bandeja(x=-0.6, z=-1.6), {'expr': 'neutral'}, ease='inOut', exp=1.7, sfx=['whoosh', 'cadeira'], plano='aberto',
   props=PC(mesa=True, bandeja={}), agenor=dict(AG_SENTA, expr='smug'), figurantes=figs(), **CAFE)
 S('s21_ots_avental', 40.90, 42.70, 'OVER-THE-SHOULDER por cima do ombro do Seu Agenor (de costas): o Polo de frente, pego de surpresa de bandeja na mão ("me viu de avental")',
-  cam([1.25, 1.55, 2.1], fov=46, roll=3), cam([1.1, 1.52, 1.85], fov=40, roll=-2), [-0.55, 1.3, -1.55], [-0.55, 1.35, -1.55],
+  cam([-0.2, 1.5, 2.5], fov=46, roll=2), cam([-0.1, 1.48, 2.2], fov=43, roll=-1), [-0.2, 1.2, -1.6], [-0.3, 1.25, -1.6],
   polo_bandeja(x=-0.6, z=-1.6, eventos=[{'t': 0.25, 'tipo': 'susto', 'amp': 0.6}]), {'expr': 'worried', 'olhar': [0.5, 0.0]}, sfx=['whoosh', 'batida'], plano='medio',
   props=PC(mesa=True, bandeja={}), agenor=dict(AG_SENTA, costas=True), figurantes=figs(), **CAFE)
 S('s22_sorriso_macro', 42.70, 44.95, 'MACRO no rosto do Seu Agenor: o sorriso de canto de quem adora ver os outros por baixo — push-in agressivo + roll',
@@ -197,8 +197,8 @@ S('s30_jogasse', 60.95, 63.80, 'CONTRA-PLONGÉE no Polo com raiva, de baixo, a x
   cam([1.75, 0.35, 2.55], fov=54, roll=5), cam([1.5, 0.45, 2.2], fov=46, roll=-3), [POLO_X, 1.35, POLO_Z], [POLO_X, 1.42, POLO_Z],
   polo_bandeja(eventos=[{'t': 0.1, 'tipo': 'raiva', 'expr': 'angry', 'amp': 0.7}]), {'expr': 'angry', 'olhar': [-0.6, 0.15]}, ease='out', exp=1.6, sfx=['whoosh', 'grave', 'coracao'], hud=False, plano='close',
   handheld={'amp': 0.008, 'fim': 0.014}, props=PC(mesa=True, bandeja={'treme': 0.4}), agenor=dict(AG_SENTA, expr='smug'), **CAFE)
-S('s31_perdia_diaria', 63.80, 65.00, 'PLANO ABERTO — PLONGÉE do teto (crane alto): o Polo, a bandeja e o Seu Agenor vistos de cima; o placar volta e o SALDO pulsa ("eu perdia a diária")',
-  cam([1.5, 2.95, 2.6], fov=62, roll=8), cam([1.1, 2.85, 2.1], fov=58, roll=2), [0.6, 0.5, 0.9], [0.65, 0.6, 0.85],
+S('s31_perdia_diaria', 63.80, 65.00, 'PLANO ABERTO — DIAGONAL MÉDIA-ALTA suave (máx. 18° para baixo, sem achatar o Polo): o Polo, a bandeja e o Seu Agenor em quadro; o placar volta e o SALDO pulsa ("eu perdia a diária")',
+  cam([-1.6, 2.0, 3.2], fov=56, roll=3), cam([-1.2, 1.9, 2.9], fov=54, roll=-1), [0.65, 1.0, 0.85], [0.65, 1.0, 0.85],
   polo_bandeja(eventos=[{'t': 0.0, 'tipo': 'raiva', 'expr': 'angry', 'amp': 0.5}]), {'expr': 'angry'}, ease='out', exp=1.5, sfx=['whoosh', 'batida'], plano='aberto',
   props=PC(mesa=True, bandeja={'treme': 0.3}), agenor=dict(AG_SENTA, expr='smug'), figurantes=figs(), **CAFE)
 S('s32_dormir_rua', 65.00, 67.90, 'ÓRBITA LATERAL (25°) em volta do Polo; o Seu Agenor desfocado no 1º plano. A raiva vira medo de perder tudo ("e ia dormir na rua")',
@@ -215,10 +215,10 @@ S('s34_xicara_pousa', 69.60, 71.40, 'INSERT — DOLLY BAIXO na altura do tampo: 
   cam([-0.35, 0.95, 1.8], fov=44, roll=-3), cam([-0.15, 0.9, 1.55], fov=38, roll=2), [0.46, 0.8, 1.08], [0.46, 0.8, 1.08],
   polo_bandeja(d={'gestoR': 'bandeja', 'gestoK': 1, 'armL': 40, 'bendL': 60}), {'expr': 'neutral'}, ease='inOut', exp=1.6, sfx=['whoosh', 'xicara_pousa'], hud=False, plano='insert',
   props=PC(mesa=True, bandeja={'xicara': False}, xicaraMesa={'de': [0.66, 1.02, 1.3], 't0': 0.25, 'dur': 1.0, 'treme': 0.6}), agenor=dict(AG_SENTA, expr='smug'), **CAFE)
-S('s35_nem_uma_gota', 71.40, 73.10, 'INSERT — PLONGÉE ZENITAL na xícara parada na mesa: a superfície do café lisa, "sem derrubar uma gota" — câmera desce girando',
-  cam([0.55, 1.75, 1.2], fov=40, roll=0), cam([0.5, 1.25, 1.12], fov=32, roll=25), [0.46, 0.78, 1.08], [0.46, 0.78, 1.08],
+S('s35_nem_uma_gota', 71.40, 73.10, 'INSERT — 3/4 BAIXO na altura do tampo: a xícara parada na mesa, o café fumegando, o salão ao fundo — "sem derrubar uma gota"; dolly lento',
+  cam([1.55, 0.98, 0.2], fov=40, roll=-2), cam([1.35, 0.95, 0.35], fov=36, roll=2), [0.46, 0.92, 1.08], [0.46, 0.92, 1.08],
   polo_bandeja(), {'expr': 'neutral'}, ease='inOut', exp=1.6, sfx=['silencio', 'tic'], hud=False, plano='insert',
-  props=PC(mesa=True, bandeja={'xicara': False}, xicaraMesa={'vapor': 0}), agenor=dict(AG_SENTA, expr='smug'), **CAFE)
+  props=PC(mesa=True, bandeja={'xicara': False}, xicaraMesa=True), agenor=dict(AG_SENTA, expr='smug'), **CAFE)
 S('s36_ots_olho', 73.10, 75.75, 'OVER-THE-SHOULDER por cima do ombro do Seu Agenor (de costas): o Polo encara firme, sobrancelhas franzidas ("Olhei no fundo do olho dele")',
   cam([0.4, 1.5, -1.25], fov=44, roll=-3), cam([0.42, 1.48, -1.0], fov=38, roll=2), [POLO_X, 1.4, POLO_Z], [POLO_X, 1.43, POLO_Z],
   polo_bandeja(), {'expr': 'angry', 'olhar': [-0.5, 0.0]}, sfx=['whoosh', 'grave'], hud=False, plano='close',
@@ -247,7 +247,7 @@ S('s41_joga_nota', 82.55, 84.25, 'DIAGONAL BAIXA com os dois: o Seu Agenor tira 
   props=PC(mesa=True, xicaraMesa=True, nota={'de': 'agenor', 'para': [1.22, 1.68], 't0': 0.55, 'dur': 0.75, 'rot': 0.7}),
   agenor=dict(AG_SENTA, expr='smug', d=dict(AG_SENTA['d'], handR='fist'), kf={'armR': [[0, 22], [0.35, 70], [0.6, 120], [0.9, 40]], 'bendR': [[0, 60], [0.4, 90], [0.6, 10], [0.9, 40]]}), figurantes=figs(), **CAFE)
 S('s42_nota_cai', 84.25, 86.05, 'INSERT — PLONGÉE DE CIMA PARA BAIXO: a nota de R$ 5 amassada cai e quica no piso xadrez, ao lado do tênis branco do Polo',
-  cam([1.45, 1.25, 2.1], fov=46, roll=8), cam([1.3, 0.85, 1.95], fov=38, roll=-4), [1.2, 0.02, 1.6], [1.18, 0.02, 1.6],
+  cam([0.35, 0.5, 2.5], fov=50, roll=3), cam([0.55, 0.42, 2.35], fov=44, roll=-2), [1.2, 0.1, 1.6], [1.18, 0.05, 1.6],
   polo_bandeja(), {'expr': 'angry'}, ease='in', exp=1.5, sfx=['papel_cai', 'impacto_suave'], hud=False, plano='insert',
   props=PC(mesa=True, xicaraMesa=True, nota={'de': [1.12, 0.95, 1.55], 'para': [1.22, 1.68], 't0': 0.0, 'dur': 0.55, 'rot': 0.7}), **CAFE)
 S('s43_fica_troco', 86.05, 87.85, 'MACRO no Seu Agenor debochando ("Fica com o troco"): push-in com roll, sorriso torto',
@@ -283,8 +283,8 @@ S('s49_sombra', 98.85, 100.15, 'O Polo PARADO NA SOMBRA, de costas no 1º plano,
   {'tipo': 'livre', 'x': 0.72, 'z': -1.9, 'vista': 'costas', 'd': {'armL': 10, 'bendL': 16, 'armR': 10, 'bendR': 16}}, {'expr': 'neutral'}, ease='inOut', exp=1.6,
   sfx=['motor_ligado', 'chuva_fina', 'grave'], hud=False, plano='aberto', tint={'cor': '#4a4462', 'forca': 0.7},
   props=PC(carro=CARRO), agenor={'x': -0.75, 'z': -10.4, 'x1': -0.55, 'z1': -11.0, 'anda': 1.3, 'expr': 'neutral', 'lean': 0, 'braco': 12, 'cotovelo': 18, 'costas': True}, **BECO)
-S('s50_carro_preto', 100.15, 101.60, 'INSERT — PUSH-IN AGRESSIVO nos faróis e no para-brisa do carro preto: a silhueta de quem espera lá dentro, de chapéu ("dentro de um carro preto")',
-  cam([0.9, 1.0, -7.4], fov=48, roll=3), cam([0.4, 1.12, -9.4], fov=36, roll=-3), [0.25, 1.05, -12.3], [0.1, 1.15, -12.6],
+S('s50_carro_preto', 100.15, 101.60, 'PLANO MÉDIO-ABERTO — PUSH-IN suave no carro preto de faróis acesos com o Seu Agenor inteiro ao lado (silhueta, de costas); quem espera lá dentro, de chapéu ("dentro de um carro preto")',
+  cam([0.45, 1.15, -4.3], fov=46, roll=2), cam([0.2, 1.18, -5.7], fov=44, roll=-2), [0.05, 1.0, -11.9], [0.05, 1.05, -11.9],
   {'tipo': 'livre', 'x': 0.95, 'z': -2.0, 'vista': 'costas'}, {'expr': 'neutral'}, ease='in', exp=1.8, sfx=['impacto_grave', 'motor_ligado'], hud=False, plano='insert', semPolo=True,
   shake={'frames': 5, 'amp': 0.012, 'em': 0.7}, props=PC(carro=CARRO), tint={'cor': '#4a4462', 'forca': 0.7},
   agenor={'x': -0.4, 'z': -11.2, 'expr': 'neutral', 'lean': 0, 'braco': 12, 'cotovelo': 18, 'costas': True}, **BECO)
@@ -296,6 +296,74 @@ S('s51_card_final', 101.60, DUR, 'CARD FINAL — corte seco para tela preta com 
 for s_ in shots:
     if s_['plano'] == 'close' and s_['id'] not in ('s03_agenor_contra', 's22_sorriso_macro', 's39_ate_sexta', 's40_riu', 's43_fica_troco'):   # Agenor sentado já fica no alto do quadro
         for k in ('start', 'end'): s_['lookAt'][k] = [s_['lookAt'][k][0], round(s_['lookAt'][k][1] - 0.18, 3), s_['lookAt'][k][2]]
+
+
+# ================================================================== AJUSTE DE CÂMERA — revisão do usuário (03/12/2026): só câmeras, áudio/SFX/legendas/cenários intactos
+import sys, math; sys.path.insert(0, 'corre_ep2/tools'); import camlib as CL
+PITCH_MAX = 19.0                       # regra do usuário: NUNCA mais de 20° para baixo em shot com personagem (o Polo é um card 2D e achata)
+def _s(id): return next(x for x in shots if x['id'] == id)
+def _afasta(id, caixas, k=1.3, margem=0.92, fov_max=68):
+    s_ = _s(id); cena = s_.get('cena', 'cafe')
+    for ck, lk in (('cameraStart', 'start'), ('cameraEnd', 'end')):
+        c = s_[ck]; la = s_['lookAt'][lk]
+        pos, fov, ok = CL.afasta(c['pos'], la, c['fov'], caixas, cena, k, margem, fov_max)
+        c['pos'] = pos; c['fov'] = fov
+        if not ok: print('  aviso: enquadramento não coube', id, ck)
+CAB_P, CAB_A = CL.cab_polo(POLO_X, POLO_Z), CL.cab_agenor_sentado()
+# 1) closes de rosto: peito para cima, respiro acima do chapéu e as duas orelhas dentro (distância >= 1,3x e o que o enquadramento pedir)
+for i_ in ('s01_close_polo', 's15_close_lateral', 's30_jogasse', 's33_respira', 's37_servido'): _afasta(i_, [CAB_P])
+for i_ in ('s03_agenor_contra', 's22_sorriso_macro', 's39_ate_sexta', 's40_riu', 's43_fica_troco'): _afasta(i_, [CAB_A])
+# 2) planos com 2 personagens: os dois rostos 100% dentro do quadro. No 9:16 os dois (a 1,3 m na diagonal) pedem ~3–4 m de altura de quadro e a parede do café
+#    trava a câmera; por isso a câmera vai para o canto esquerdo-frente (varredura em corre_ep2/tools/camlib.py: sem figurante na frente, sem sobreposição)
+def _arco(id, p0, f0, l0, ang, caixas, l1=None, dy=0.0):
+    """Câmera começa em p0 e dá uma volta curta (ang graus) em torno do alvo, mantendo distância e FOV: movimento sem encostar na parede nem apertar o quadro."""
+    s_ = _s(id); l1 = l1 or l0
+    def rot(a_):
+        r = math.radians(a_); dx, dz = p0[0] - l0[0], p0[2] - l0[2]
+        return [round(l0[0] + dx * math.cos(r) - dz * math.sin(r), 3), round(p0[1] + dy, 3), round(l0[2] + dx * math.sin(r) + dz * math.cos(r), 3)]
+    for a_ in (ang, -ang):
+        p1 = rot(a_)
+        if CL.dentro(s_.get('cena', 'cafe'), p1) and all(CL.cabe([p0[i] + (p1[i] - p0[i]) * k for i in range(3)], [l0[i] + (l1[i] - l0[i]) * k for i in range(3)], f0, caixas, 0.93) for k in (0, 0.5, 1)): break
+    else: print('  aviso: enquadramento não coube (arco)', id); p1 = rot(ang)
+    s_['cameraStart'].update(pos=p0, fov=f0); s_['cameraEnd'].update(pos=p1, fov=f0); s_['lookAt']['start'] = l0; s_['lookAt']['end'] = l1
+_arco('s24_inquilino', [-2.8, 0.5, 3.0], 58, [0.65, 1.15, 0.86], 8, [CAB_P, CAB_A], dy=0.1)
+_arco('s38_dinheiro', [-2.8, 1.0, 3.0], 58, [0.65, 1.15, 0.86], 8, [CAB_P, CAB_A])
+_arco('s41_joga_nota', [-2.8, 0.7, 3.0], 58, [0.65, 1.1, 0.86], 8, [CAB_P, CAB_A], l1=[0.7, 1.0, 0.9], dy=0.05)
+_arco('s31_perdia_diaria', [-3.0, 2.3, 3.2], 56, [0.65, 1.0, 0.85], 7, [CAB_P, CAB_A])
+# s28 (silêncio seco): a câmera nascia fora do café (z 3,35); agora dentro do volume e com o rosto inteiro (zoom rápido mantido, só mais largo)
+_s('s28_sangue_ferveu')['cameraStart'].update(pos=[1.95, 1.4, 3.28], fov=62); _s('s28_sangue_ferveu')['cameraEnd'].update(pos=[1.5, 1.4, 3.05], fov=56)
+for ck_, lk_ in (('cameraStart', 'start'), ('cameraEnd', 'end')):      # abre o FOV só o necessário para o rosto/chapéu caber (zoom rápido mantido: o fim fica mais fechado que o início)
+    c_ = _s('s28_sangue_ferveu')[ck_]
+    while not CL.cabe(c_['pos'], _s('s28_sangue_ferveu')['lookAt'][lk_], c_['fov'], [CAB_P], 0.93) and c_['fov'] < 66: c_['fov'] += 1
+# 3) inserts com o Polo (copo, notas, bandeja): ação + parte do torso/braço (altura de quadro mínima de ~1,1 m, distância >= 1,4x)
+def _afasta_h(id, hmin=1.1, kmin=1.4):
+    s_ = _s(id); cena = s_.get('cena', 'cafe')
+    for ck, lk in (('cameraStart', 'start'), ('cameraEnd', 'end')):
+        c = s_[ck]; la = s_['lookAt'][lk]; h = CL.altura_visivel(c['pos'], la, c['fov'])
+        pos, fov, ok = CL.afasta(c['pos'], la, c['fov'], [], cena, max(kmin, hmin / h), 0.92, c['fov'])
+        c['pos'] = pos
+for i_ in ('s07_copo_macro', 's09_notas17', 's25_bandeja_macro', 's29_mao_treme'): _afasta_h(i_)
+# 4) ângulo máximo para baixo (shots com personagem): baixa a altura da câmera mantendo a distância horizontal
+for s_ in shots:
+    if s_.get('card') or (s_.get('semPolo') and not s_.get('agenor') and not s_.get('figurantes')): continue
+    for ck, lk in (('cameraStart', 'start'), ('cameraEnd', 'end')):
+        c = s_[ck]
+        if 'pos' not in c: continue
+        la = s_['lookAt'][lk]; h = math.hypot(c['pos'][0] - la[0], c['pos'][2] - la[2])
+        if CL.pitch(c['pos'], la) > PITCH_MAX: c['pos'][1] = round(max(0.12, la[1] + h * math.tan(math.radians(PITCH_MAX))), 3)
+
+# verificação: cabeças dentro do quadro (início / meio / fim) nos shots ajustados
+def _verifica():
+    casos = {'s01_close_polo': [CAB_P], 's15_close_lateral': [CAB_P], 's28_sangue_ferveu': [CAB_P], 's30_jogasse': [CAB_P], 's33_respira': [CAB_P], 's37_servido': [CAB_P],
+             's03_agenor_contra': [CAB_A], 's22_sorriso_macro': [CAB_A], 's39_ate_sexta': [CAB_A], 's40_riu': [CAB_A], 's43_fica_troco': [CAB_A],
+             's24_inquilino': [CAB_P, CAB_A], 's38_dinheiro': [CAB_P, CAB_A], 's41_joga_nota': [CAB_P, CAB_A], 's31_perdia_diaria': [CAB_P, CAB_A]}
+    for id_, cx in casos.items():
+        s_ = _s(id_); a, b = s_['cameraStart'], s_['cameraEnd']; la0, la1 = s_['lookAt']['start'], s_['lookAt']['end']; ok = True
+        for k in (0, 0.5, 1):
+            L = lambda u, v: [u[i] + (v[i] - u[i]) * k for i in range(3)]
+            if not CL.cabe(L(a['pos'], b['pos']), L(la0, la1), a['fov'] + (b['fov'] - a['fov']) * k, cx, 0.95): ok = False
+        if not ok: print('  AVISO: cabeça cortada em', id_)
+_verifica()
 
 cfg = {'nome': 'O Corre do Polo — Ep. 2: A Humilhação no Café',
   'premissa': 'Polo quer voltar pra casa. Aqui "casa" é o barraco que ele está prestes a perder (3 dias, faltam R$ 535). AFASTA: a humilhação do Seu Agenor no café cheio (s01–s05, s20–s27) e a raiva que quase faz o Polo jogar a diária fora (s28–s32). APROXIMA: o bico de R$ 60 (s12–s16), o autocontrole de servir sem derrubar (s33–s39), não pegar a nota (s44–s45) e sair com R$ 125 (s46): faltam R$ 475 e 2 dias. GANCHO do Ep. 3: quem espera o Seu Agenor no carro preto (s49–s50).',

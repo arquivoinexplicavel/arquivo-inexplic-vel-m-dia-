@@ -172,21 +172,21 @@
    "cena": "cafe",
    "timeOfDay": "dia",
    "cameraStart": {
-    "fov": 46,
+    "fov": 48,
     "roll": -5,
     "pos": [
-     1.75,
-     1.4,
-     2.85
+     1.984,
+     1.45,
+     3.297
     ]
    },
    "cameraEnd": {
-    "fov": 38,
+    "fov": 50,
     "roll": 3,
     "pos": [
-     1.45,
-     1.44,
-     2.45
+     1.815,
+     1.578,
+     3.285
     ]
    },
    "lookAt": {
@@ -339,7 +339,7 @@
     "roll": -3,
     "pos": [
      -2.9,
-     2.85,
+     2.094,
      3.1
     ]
    },
@@ -348,7 +348,7 @@
     "roll": 2,
     "pos": [
      -1.6,
-     2.05,
+     1.879,
      2.75
     ]
    },
@@ -490,18 +490,18 @@
     "fov": 52,
     "roll": 4,
     "pos": [
-     1.25,
-     0.5,
-     0.7
+     1.584,
+     0.307,
+     0.841
     ]
    },
    "cameraEnd": {
     "fov": 44,
     "roll": -2,
     "pos": [
-     1.0,
-     0.68,
-     0.55
+     1.858,
+     0.14,
+     0.857
     ]
    },
    "lookAt": {
@@ -948,23 +948,23 @@
     "fov": 56,
     "roll": -2,
     "pos": [
-     -2.4,
-     0.45,
-     0.9
+     -1.9,
+     0.5,
+     1.2
     ]
    },
    "cameraEnd": {
     "fov": 56,
     "roll": 2,
     "pos": [
-     0.3,
-     0.55,
-     0.9
+     0.4,
+     0.58,
+     1.2
     ]
    },
    "lookAt": {
     "start": [
-     -1.6,
+     -0.9,
      0.9,
      -2.2
     ],
@@ -978,7 +978,7 @@
     "tipo": "correr",
     "corre": false,
     "vista": "lado",
-    "x0": -1.8,
+    "x0": -1.0,
     "x1": 1.1,
     "z0": -2.2,
     "z1": -2.2,
@@ -1009,18 +1009,18 @@
     "fov": 44,
     "roll": 4,
     "pos": [
-     1.6,
-     1.1,
-     -0.85
+     1.9,
+     1.172,
+     -0.35
     ]
    },
    "cameraEnd": {
     "fov": 36,
     "roll": -2,
     "pos": [
-     1.35,
-     1.02,
-     -1.3
+     1.745,
+     1.075,
+     -0.669
     ]
    },
    "lookAt": {
@@ -1078,7 +1078,7 @@
     "roll": 3,
     "pos": [
      0.9,
-     2.2,
+     1.377,
      -0.6
     ]
    },
@@ -1087,7 +1087,7 @@
     "roll": -2,
     "pos": [
      1.4,
-     3.3,
+     1.464,
      0.1
     ]
    },
@@ -1142,18 +1142,18 @@
     "fov": 44,
     "roll": -4,
     "pos": [
-     1.35,
-     1.12,
-     -1.0
+     1.578,
+     1.176,
+     -0.56
     ]
    },
    "cameraEnd": {
     "fov": 36,
     "roll": 3,
     "pos": [
-     1.15,
-     1.05,
-     -1.4
+     1.568,
+     1.129,
+     -0.609
     ]
    },
    "lookAt": {
@@ -1628,18 +1628,18 @@
     "fov": 44,
     "roll": 3,
     "pos": [
-     2.45,
-     1.45,
-     2.6
+     2.885,
+     1.513,
+     2.954
     ]
    },
    "cameraEnd": {
     "fov": 38,
     "roll": -2,
     "pos": [
-     2.1,
-     1.45,
-     2.35
+     3.066,
+     1.617,
+     3.167
     ]
    },
    "lookAt": {
@@ -1776,7 +1776,7 @@
     "roll": 2,
     "pos": [
      -1.2,
-     2.85,
+     1.805,
      3.2
     ]
    },
@@ -2044,32 +2044,32 @@
    "cena": "cafe",
    "timeOfDay": "dia",
    "cameraStart": {
-    "fov": 60,
-    "roll": -6,
+    "fov": 58,
+    "roll": -3,
     "pos": [
-     2.95,
-     0.18,
-     0.75
+     3.0,
+     0.45,
+     0.1
     ]
    },
    "cameraEnd": {
-    "fov": 52,
-    "roll": 2,
+    "fov": 56,
+    "roll": 1,
     "pos": [
-     2.8,
-     0.38,
-     0.6
+     2.55,
+     0.5,
+     -0.1
     ]
    },
    "lookAt": {
     "start": [
-     3.6,
-     1.17,
-     2.35
+     4.0,
+     0.77,
+     2.45
     ],
     "end": [
-     3.15,
-     1.37,
+     3.1,
+     0.82,
      2.2
     ]
    },
@@ -2189,7 +2189,7 @@
     "roll": 3,
     "pos": [
      2.9,
-     2.8,
+     2.118,
      3.1
     ]
    },
@@ -2198,7 +2198,7 @@
     "roll": -2,
     "pos": [
      2.3,
-     2.2,
+     2.032,
      2.85
     ]
    },
@@ -2333,32 +2333,32 @@
    "timeOfDay": "dia",
    "cameraStart": {
     "fov": 46,
-    "roll": 3,
+    "roll": 2,
     "pos": [
-     1.25,
-     1.55,
-     2.1
+     -0.2,
+     1.5,
+     2.5
     ]
    },
    "cameraEnd": {
-    "fov": 40,
-    "roll": -2,
+    "fov": 43,
+    "roll": -1,
     "pos": [
-     1.1,
-     1.52,
-     1.85
+     -0.1,
+     1.48,
+     2.2
     ]
    },
    "lookAt": {
     "start": [
-     -0.55,
-     1.3,
-     -1.55
+     -0.2,
+     1.2,
+     -1.6
     ],
     "end": [
-     -0.55,
-     1.35,
-     -1.55
+     -0.3,
+     1.25,
+     -1.6
     ]
    },
    "pose": {
@@ -2493,18 +2493,18 @@
     "fov": 44,
     "roll": -4,
     "pos": [
-     0.8,
-     1.2,
-     1.95
+     0.95,
+     1.224,
+     2.445
     ]
    },
    "cameraEnd": {
     "fov": 36,
     "roll": 3,
     "pos": [
-     0.5,
-     1.18,
-     1.4
+     0.664,
+     1.205,
+     2.3
     ]
    },
    "lookAt": {
@@ -2728,33 +2728,33 @@
    "cena": "cafe",
    "timeOfDay": "dia",
    "cameraStart": {
-    "fov": 60,
+    "fov": 58,
     "roll": -5,
     "pos": [
-     -0.95,
+     -2.8,
      0.5,
-     2.75
+     3.0
     ]
    },
    "cameraEnd": {
-    "fov": 54,
+    "fov": 58,
     "roll": 2,
     "pos": [
-     -0.7,
-     0.62,
-     2.45
+     -3.064,
+     0.6,
+     2.499
     ]
    },
    "lookAt": {
     "start": [
-     0.6,
-     1.1,
-     0.85
+     0.65,
+     1.15,
+     0.86
     ],
     "end": [
      0.65,
      1.15,
-     0.9
+     0.86
     ]
    },
    "pose": {
@@ -2883,18 +2883,18 @@
     "fov": 42,
     "roll": 4,
     "pos": [
-     1.55,
-     0.95,
-     2.3
+     1.762,
+     1.082,
+     2.713
     ]
    },
    "cameraEnd": {
     "fov": 34,
     "roll": -2,
     "pos": [
-     1.38,
-     0.88,
-     1.98
+     1.868,
+     1.173,
+     2.956
     ]
    },
    "lookAt": {
@@ -3272,21 +3272,21 @@
    "cena": "cafe",
    "timeOfDay": "dia",
    "cameraStart": {
-    "fov": 54,
+    "fov": 62,
     "roll": -3,
     "pos": [
-     2.05,
-     1.38,
-     3.35
+     1.95,
+     1.4,
+     3.28
     ]
    },
    "cameraEnd": {
-    "fov": 38,
+    "fov": 58,
     "roll": 4,
     "pos": [
-     1.6,
+     1.5,
      1.4,
-     2.7
+     3.05
     ]
    },
    "lookAt": {
@@ -3369,18 +3369,18 @@
     "fov": 40,
     "roll": -4,
     "pos": [
-     1.62,
-     0.78,
-     2.05
+     2.105,
+     0.962,
+     2.605
     ]
    },
    "cameraEnd": {
     "fov": 32,
     "roll": 3,
     "pos": [
-     1.42,
-     0.72,
-     1.85
+     2.297,
+     1.096,
+     2.947
     ]
    },
    "lookAt": {
@@ -3444,18 +3444,18 @@
     "fov": 54,
     "roll": 5,
     "pos": [
-     1.75,
-     0.35,
-     2.55
+     1.975,
+     0.104,
+     2.889
     ]
    },
    "cameraEnd": {
-    "fov": 46,
+    "fov": 65,
     "roll": -3,
     "pos": [
-     1.5,
-     0.45,
-     2.2
+     1.732,
+     0.083,
+     2.562
     ]
    },
    "lookAt": {
@@ -3535,38 +3535,38 @@
    "id": "s31_perdia_diaria",
    "t0": 63.8,
    "t1": 65.0,
-   "descricao": "PLANO ABERTO — PLONGÉE do teto (crane alto): o Polo, a bandeja e o Seu Agenor vistos de cima; o placar volta e o SALDO pulsa (\"eu perdia a diária\")",
+   "descricao": "PLANO ABERTO — DIAGONAL MÉDIA-ALTA suave (máx. 18° para baixo, sem achatar o Polo): o Polo, a bandeja e o Seu Agenor em quadro; o placar volta e o SALDO pulsa (\"eu perdia a diária\")",
    "plano": "aberto",
    "hud": true,
    "cena": "cafe",
    "timeOfDay": "dia",
    "cameraStart": {
-    "fov": 62,
-    "roll": 8,
+    "fov": 56,
+    "roll": 3,
     "pos": [
-     1.5,
-     2.95,
-     2.6
+     -3.0,
+     2.3,
+     3.2
     ]
    },
    "cameraEnd": {
-    "fov": 58,
-    "roll": 2,
+    "fov": 56,
+    "roll": -1,
     "pos": [
-     1.1,
-     2.85,
-     2.1
+     -3.259,
+     2.3,
+     2.738
     ]
    },
    "lookAt": {
     "start": [
-     0.6,
-     0.5,
-     0.9
+     0.65,
+     1.0,
+     0.85
     ],
     "end": [
      0.65,
-     0.6,
+     1.0,
      0.85
     ]
    },
@@ -3792,21 +3792,21 @@
    "cena": "cafe",
    "timeOfDay": "dia",
    "cameraStart": {
-    "fov": 44,
+    "fov": 48,
     "roll": 3,
     "pos": [
-     1.85,
-     1.42,
-     3.1
+     1.943,
+     1.438,
+     3.284
     ]
    },
    "cameraEnd": {
-    "fov": 38,
+    "fov": 50,
     "roll": -2,
     "pos": [
-     1.6,
-     1.44,
-     2.8
+     1.812,
+     1.5,
+     3.287
     ]
    },
    "lookAt": {
@@ -3975,38 +3975,38 @@
    "id": "s35_nem_uma_gota",
    "t0": 71.4,
    "t1": 73.1,
-   "descricao": "INSERT — PLONGÉE ZENITAL na xícara parada na mesa: a superfície do café lisa, \"sem derrubar uma gota\" — câmera desce girando",
+   "descricao": "INSERT — 3/4 BAIXO na altura do tampo: a xícara parada na mesa, o café fumegando, o salão ao fundo — \"sem derrubar uma gota\"; dolly lento",
    "plano": "insert",
    "hud": false,
    "cena": "cafe",
    "timeOfDay": "dia",
    "cameraStart": {
     "fov": 40,
-    "roll": 0,
+    "roll": -2,
     "pos": [
-     0.55,
-     1.75,
-     1.2
+     1.55,
+     0.98,
+     0.2
     ]
    },
    "cameraEnd": {
-    "fov": 32,
-    "roll": 25,
+    "fov": 36,
+    "roll": 2,
     "pos": [
-     0.5,
-     1.25,
-     1.12
+     1.35,
+     0.95,
+     0.35
     ]
    },
    "lookAt": {
     "start": [
      0.46,
-     0.78,
+     0.92,
      1.08
     ],
     "end": [
      0.46,
-     0.78,
+     0.92,
      1.08
     ]
    },
@@ -4037,9 +4037,7 @@
      "bandeja": {
       "xicara": false
      },
-     "xicaraMesa": {
-      "vapor": 0
-     }
+     "xicaraMesa": true
     }
    },
    "agenor": {
@@ -4155,21 +4153,21 @@
    "cena": "cafe",
    "timeOfDay": "dia",
    "cameraStart": {
-    "fov": 50,
+    "fov": 51,
     "roll": 4,
     "pos": [
-     1.55,
-     0.62,
-     3.0
+     1.653,
+     0.517,
+     3.295
     ]
    },
    "cameraEnd": {
-    "fov": 42,
+    "fov": 51,
     "roll": -2,
     "pos": [
-     1.45,
-     0.75,
-     2.7
+     1.66,
+     0.521,
+     3.297
     ]
    },
    "lookAt": {
@@ -4233,30 +4231,30 @@
     "fov": 58,
     "roll": -3,
     "pos": [
-     -0.6,
-     1.2,
-     2.9
+     -2.8,
+     1.0,
+     3.0
     ]
    },
    "cameraEnd": {
-    "fov": 50,
+    "fov": 58,
     "roll": 2,
     "pos": [
-     -0.35,
-     1.18,
-     2.4
+     -3.064,
+     1.0,
+     2.499
     ]
    },
    "lookAt": {
     "start": [
-     0.8,
+     0.65,
      1.15,
-     0.95
+     0.86
     ],
     "end": [
-     0.8,
-     1.18,
-     0.95
+     0.65,
+     1.15,
+     0.86
     ]
    },
    "pose": {
@@ -4393,18 +4391,18 @@
     "fov": 44,
     "roll": 3,
     "pos": [
-     -0.55,
+     -0.805,
      1.12,
-     1.75
+     2.185
     ]
    },
    "cameraEnd": {
     "fov": 38,
     "roll": -3,
     "pos": [
-     -0.3,
+     -0.614,
      1.13,
-     1.4
+     1.976
     ]
    },
    "lookAt": {
@@ -4478,18 +4476,18 @@
     "fov": 54,
     "roll": -6,
     "pos": [
-     -1.15,
-     0.5,
-     0.5
+     -1.585,
+     0.32,
+     0.56
     ]
    },
    "cameraEnd": {
     "fov": 46,
     "roll": 4,
     "pos": [
-     -0.85,
-     0.58,
-     0.4
+     -1.32,
+     0.351,
+     0.441
     ]
    },
    "lookAt": {
@@ -4566,30 +4564,30 @@
     "fov": 58,
     "roll": 3,
     "pos": [
-     -0.8,
+     -2.8,
      0.7,
-     2.6
+     3.0
     ]
    },
    "cameraEnd": {
-    "fov": 54,
+    "fov": 58,
     "roll": -2,
     "pos": [
-     -0.4,
-     0.62,
-     2.3
+     -3.064,
+     0.75,
+     2.499
     ]
    },
    "lookAt": {
     "start": [
-     0.6,
-     0.85,
-     0.9
+     0.65,
+     1.1,
+     0.86
     ],
     "end": [
-     0.9,
-     0.5,
-     1.3
+     0.7,
+     1.0,
+     0.9
     ]
    },
    "pose": {
@@ -4762,32 +4760,32 @@
    "cena": "cafe",
    "timeOfDay": "dia",
    "cameraStart": {
-    "fov": 46,
-    "roll": 8,
+    "fov": 50,
+    "roll": 3,
     "pos": [
-     1.45,
-     1.25,
-     2.1
+     0.35,
+     0.5,
+     2.5
     ]
    },
    "cameraEnd": {
-    "fov": 38,
-    "roll": -4,
+    "fov": 44,
+    "roll": -2,
     "pos": [
-     1.3,
-     0.85,
-     1.95
+     0.55,
+     0.387,
+     2.35
     ]
    },
    "lookAt": {
     "start": [
      1.2,
-     0.02,
+     0.1,
      1.6
     ],
     "end": [
      1.18,
-     0.02,
+     0.05,
      1.6
     ]
    },
@@ -4846,18 +4844,18 @@
     "fov": 42,
     "roll": 5,
     "pos": [
-     0.0,
-     1.15,
-     1.75
+     -0.09,
+     1.156,
+     2.185
     ]
    },
    "cameraEnd": {
     "fov": 36,
     "roll": -3,
     "pos": [
-     0.15,
+     0.027,
      1.15,
-     1.4
+     2.305
     ]
    },
    "lookAt": {
@@ -5455,39 +5453,39 @@
    "id": "s50_carro_preto",
    "t0": 100.15,
    "t1": 101.6,
-   "descricao": "INSERT — PUSH-IN AGRESSIVO nos faróis e no para-brisa do carro preto: a silhueta de quem espera lá dentro, de chapéu (\"dentro de um carro preto\")",
+   "descricao": "PLANO MÉDIO-ABERTO — PUSH-IN suave no carro preto de faróis acesos com o Seu Agenor inteiro ao lado (silhueta, de costas); quem espera lá dentro, de chapéu (\"dentro de um carro preto\")",
    "plano": "insert",
    "hud": false,
    "cena": "beco",
    "timeOfDay": "noite",
    "cameraStart": {
-    "fov": 48,
-    "roll": 3,
+    "fov": 46,
+    "roll": 2,
     "pos": [
-     0.9,
-     1.0,
-     -7.4
+     0.45,
+     1.15,
+     -4.3
     ]
    },
    "cameraEnd": {
-    "fov": 36,
-    "roll": -3,
+    "fov": 44,
+    "roll": -2,
     "pos": [
-     0.4,
-     1.12,
-     -9.4
+     0.2,
+     1.18,
+     -5.7
     ]
    },
    "lookAt": {
     "start": [
-     0.25,
-     1.05,
-     -12.3
+     0.05,
+     1.0,
+     -11.9
     ],
     "end": [
-     0.1,
-     1.15,
-     -12.6
+     0.05,
+     1.05,
+     -11.9
     ]
    },
    "pose": {
