@@ -90,3 +90,10 @@ corre_ep2/work/dec_*/
 corre_ep2/work/*.log
 corre_ep2/audio/*.wav
 corre_ep2/renders/
+
+# corre_ep2: temporários da revisão de câmera e MP4 provisório (o final entra no commit só depois da aprovação)
+corre_ep2/tools/__pycache__/
+corre_ep2/work/pv_antes/
+corre_ep2/work/pv_depois/
+corre_ep2/work/pv_depois_comp/
+corre_ep2/out/corre_ep2_humilhacao_no_cafe_tiktok*.mp4
