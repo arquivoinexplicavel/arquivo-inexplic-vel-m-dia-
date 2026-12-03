@@ -1,0 +1,690 @@
+{
+ "duracao": 128.68,
+ "shots": [
+  {
+   "id": "s01_nariz",
+   "t0": 0.0,
+   "t1": 2.2,
+   "cena": "rua",
+   "timeOfDay": "dia",
+   "descricao": "GANCHO: close no nariz do Polo farejando, câmera orbita",
+   "sfx": [
+    "ambiente_rua",
+    "fungada"
+   ]
+  },
+  {
+   "id": "s02_fuba",
+   "t0": 2.2,
+   "t1": 5.4,
+   "cena": "rua",
+   "timeOfDay": "dia",
+   "descricao": "cheiro de bolo de fubá: flash dourado sobe da calçada",
+   "sfx": [
+    "whoosh",
+    "brilho"
+   ]
+  },
+  {
+   "id": "s03_geral",
+   "t0": 5.4,
+   "t1": 8.9,
+   "cena": "rua",
+   "timeOfDay": "dia",
+   "descricao": "plano geral: Polo pequeno na rua, câmera sobe",
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "id": "s04_memoria",
+   "t0": 8.9,
+   "t1": 11.1,
+   "cena": "rua",
+   "timeOfDay": "dia",
+   "descricao": "a cozinha da vó Nair: macro no olho, flash de memória",
+   "sfx": [
+    "brilho",
+    "sino_doce"
+   ]
+  },
+  {
+   "id": "s05_problema",
+   "t0": 11.1,
+   "t1": 13.0,
+   "cena": "rua",
+   "timeOfDay": "dia",
+   "descricao": "problema: Polo coça a cabeça, ponto de interrogação",
+   "sfx": [
+    "whoosh",
+    "boing"
+   ]
+  },
+  {
+   "id": "s06_perdido",
+   "t0": 13.0,
+   "t1": 15.1,
+   "cena": "rua",
+   "timeOfDay": "dia",
+   "descricao": "não lembra onde fica: olha para todos os lados",
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "id": "s07_so_cheiro",
+   "t0": 15.1,
+   "t1": 16.9,
+   "cena": "rua",
+   "timeOfDay": "dia",
+   "descricao": "só lembra do cheiro: close no nariz",
+   "sfx": [
+    "fungada"
+   ]
+  },
+  {
+   "id": "s08_segue",
+   "t0": 16.9,
+   "t1": 19.1,
+   "cena": "rua",
+   "timeOfDay": "dia",
+   "descricao": "vai seguir o nariz: parte, HUD 0/5 entra",
+   "sfx": [
+    "whoosh",
+    "passos",
+    "hud_entra"
+   ]
+  },
+  {
+   "id": "s09_escurecer",
+   "t0": 19.1,
+   "t1": 21.9,
+   "cena": "rua",
+   "timeOfDay": "entardecer",
+   "descricao": "quando escurecer: barra do sol aparece, céu esquenta",
+   "sfx": [
+    "relogio",
+    "vento"
+   ]
+  },
+  {
+   "id": "s10_pista1",
+   "t0": 21.9,
+   "t1": 23.3,
+   "cena": "praca",
+   "timeOfDay": "entardecer",
+   "descricao": "PISTA UM: HUD 1/5",
+   "sfx": [
+    "whoosh",
+    "pista",
+    "passaros"
+   ]
+  },
+  {
+   "id": "s11_crianca",
+   "t0": 23.3,
+   "t1": 26.4,
+   "cena": "praca",
+   "timeOfDay": "entardecer",
+   "descricao": "criança com bolo aponta para a padaria",
+   "sfx": [
+    "passos_leves"
+   ]
+  },
+  {
+   "id": "s12_corre",
+   "t0": 26.4,
+   "t1": 28.1,
+   "cena": "praca",
+   "timeOfDay": "entardecer",
+   "descricao": "o Polo corre até a padaria",
+   "sfx": [
+    "whoosh",
+    "passos_corrida"
+   ]
+  },
+  {
+   "id": "s13_so_pao",
+   "t0": 28.1,
+   "t1": 29.9,
+   "cena": "praca",
+   "timeOfDay": "entardecer",
+   "descricao": "a padaria só vende pão: gag, Polo murcha",
+   "sfx": [
+    "sino_porta",
+    "trombone"
+   ]
+  },
+  {
+   "id": "s14_pista2",
+   "t0": 29.9,
+   "t1": 31.4,
+   "cena": "praca",
+   "timeOfDay": "entardecer",
+   "descricao": "PISTA DOIS: HUD 2/5",
+   "sfx": [
+    "whoosh",
+    "pista"
+   ]
+  },
+  {
+   "id": "s15_farinha",
+   "t0": 31.4,
+   "t1": 33.1,
+   "cena": "praca",
+   "timeOfDay": "entardecer",
+   "descricao": "plano zenital: farinha no chão",
+   "sfx": [
+    "poof"
+   ]
+  },
+  {
+   "id": "s16_trilha",
+   "t0": 33.1,
+   "t1": 35.6,
+   "cena": "praca",
+   "timeOfDay": "entardecer",
+   "descricao": "trilha branca até a esquina",
+   "sfx": [
+    "whoosh",
+    "passos"
+   ]
+  },
+  {
+   "id": "s17_pista3",
+   "t0": 35.6,
+   "t1": 37.3,
+   "cena": "rua",
+   "timeOfDay": "entardecer",
+   "descricao": "PISTA TRÊS: HUD 3/5",
+   "sfx": [
+    "whoosh",
+    "pista"
+   ]
+  },
+  {
+   "id": "s18_panela",
+   "t0": 37.3,
+   "t1": 39.6,
+   "cena": "rua",
+   "timeOfDay": "entardecer",
+   "descricao": "barulho de panela batendo",
+   "sfx": [
+    "panelas"
+   ]
+  },
+  {
+   "id": "s19_janela",
+   "t0": 39.6,
+   "t1": 41.2,
+   "cena": "rua",
+   "timeOfDay": "entardecer",
+   "descricao": "vem de uma janela: câmera gira em direção ao som",
+   "sfx": [
+    "whoosh",
+    "panelas_fim"
+   ]
+  },
+  {
+   "id": "s20_loja",
+   "t0": 41.2,
+   "t1": 44.2,
+   "cena": "rua",
+   "timeOfDay": "entardecer",
+   "descricao": "a janela é de uma loja de panelas: gag",
+   "sfx": [
+    "trombone_curto"
+   ]
+  },
+  {
+   "id": "s21_dez",
+   "t0": 44.2,
+   "t1": 45.4,
+   "cena": "mercado",
+   "timeOfDay": "entardecer",
+   "descricao": "dez bolos",
+   "sfx": [
+    "whoosh",
+    "murmurio"
+   ]
+  },
+  {
+   "id": "s22_vinte",
+   "t0": 45.4,
+   "t1": 46.3,
+   "cena": "mercado",
+   "timeOfDay": "entardecer",
+   "descricao": "vinte",
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "id": "s23_cinquenta",
+   "t0": 46.3,
+   "t1": 48.3,
+   "cena": "mercado",
+   "timeOfDay": "entardecer",
+   "descricao": "cinquenta: mar de bolos",
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "id": "s24_nao_esse1",
+   "t0": 48.3,
+   "t1": 50.7,
+   "cena": "mercado",
+   "timeOfDay": "entardecer",
+   "descricao": "cheiro de bolo, não era esse (1): careta",
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "id": "s25_nao_esse2",
+   "t0": 50.7,
+   "t1": 53.0,
+   "cena": "mercado",
+   "timeOfDay": "entardecer",
+   "descricao": "não era esse (2): whip pan para outro bolo",
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "id": "s26_nao_esse3",
+   "t0": 53.0,
+   "t1": 56.0,
+   "cena": "mercado",
+   "timeOfDay": "entardecer",
+   "descricao": "não era esse (3): ombros caindo, sol quase no chão",
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "id": "s27_suspiro",
+   "t0": 56.0,
+   "t1": 58.0,
+   "cena": "mercado",
+   "timeOfDay": "entardecer",
+   "descricao": "Polo para no meio do mercado, sem pista",
+   "sfx": [
+    "suspiro"
+   ]
+  },
+  {
+   "id": "s28_sol_some",
+   "t0": 58.0,
+   "t1": 60.6,
+   "cena": "beco",
+   "timeOfDay": "noite",
+   "descricao": "O SOL SUMIU: apagão, o beco vira noite, HUD apaga",
+   "sfx": [
+    "apagao",
+    "grilos"
+   ]
+  },
+  {
+   "id": "s29_sem_cheiro",
+   "t0": 60.6,
+   "t1": 62.4,
+   "cena": "beco",
+   "timeOfDay": "noite",
+   "descricao": "e o cheiro também: Polo fareja o ar, nada",
+   "sfx": [
+    "fungada_vazia"
+   ]
+  },
+  {
+   "id": "s30_ouvido",
+   "t0": 62.4,
+   "t1": 65.4,
+   "cena": "beco",
+   "timeOfDay": "noite",
+   "descricao": "sem nariz, só sobrou o ouvido: macro na orelha",
+   "sfx": [
+    "zumbido",
+    "coracao"
+   ]
+  },
+  {
+   "id": "s31_lembrou",
+   "t0": 65.4,
+   "t1": 68.3,
+   "cena": "beco",
+   "timeOfDay": "noite",
+   "descricao": "lembrou do som da vó mexendo a massa: flashback",
+   "sfx": [
+    "colher_longe",
+    "brilho"
+   ]
+  },
+  {
+   "id": "s32_tres_voltas",
+   "t0": 68.3,
+   "t1": 70.2,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "três voltas pra esquerda: a colher gira (flashback)",
+   "sfx": [
+    "colher"
+   ]
+  },
+  {
+   "id": "s33_uma_direita",
+   "t0": 70.2,
+   "t1": 71.7,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "uma pra direita",
+   "sfx": [
+    "colher"
+   ]
+  },
+  {
+   "id": "s34_toc",
+   "t0": 71.7,
+   "t1": 74.8,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "toc, toc, toc, toc: close na colher batendo na tigela",
+   "sfx": [
+    "toc_voz1"
+   ]
+  },
+  {
+   "id": "s35_corre",
+   "t0": 74.8,
+   "t1": 76.6,
+   "cena": "beco",
+   "timeOfDay": "noite",
+   "descricao": "o Polo corre pelos becos, câmera na mão",
+   "sfx": [
+    "whoosh",
+    "passos_corrida",
+    "respiracao"
+   ]
+  },
+  {
+   "id": "s36_curva",
+   "t0": 76.6,
+   "t1": 77.7,
+   "cena": "beco",
+   "timeOfDay": "noite",
+   "descricao": "derrapa na curva e para para escutar",
+   "sfx": [
+    "freada"
+   ]
+  },
+  {
+   "id": "s37_orelha",
+   "t0": 77.7,
+   "t1": 78.9,
+   "cena": "beco",
+   "timeOfDay": "noite",
+   "descricao": "aí ele ouviu: orelha em pé",
+   "sfx": [
+    "ping"
+   ]
+  },
+  {
+   "id": "s38_toc_longe",
+   "t0": 78.9,
+   "t1": 80.3,
+   "cena": "beco",
+   "timeOfDay": "noite",
+   "descricao": "toc, toc, toc, toc ao longe",
+   "sfx": [
+    "toc_voz2"
+   ]
+  },
+  {
+   "id": "s39_janela",
+   "t0": 80.3,
+   "t1": 83.0,
+   "cena": "beco",
+   "timeOfDay": "noite",
+   "descricao": "janela amarela: câmera atravessa a luz",
+   "sfx": [
+    "whoosh",
+    "passos_corrida"
+   ]
+  },
+  {
+   "id": "s40_cheiro",
+   "t0": 83.0,
+   "t1": 84.6,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "O CHEIRO VOLTOU: flash quente, cor volta ao quadro",
+   "sfx": [
+    "bloom",
+    "inspira"
+   ]
+  },
+  {
+   "id": "s41_era_ela",
+   "t0": 84.6,
+   "t1": 86.6,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "era ela: close nas mãos mexendo a massa",
+   "sfx": [
+    "colher"
+   ]
+  },
+  {
+   "id": "s42_rosto",
+   "t0": 86.6,
+   "t1": 89.3,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "vó Nair, de lenço na cabeça",
+   "sfx": [
+    "colher"
+   ]
+  },
+  {
+   "id": "s43_massa",
+   "t0": 89.3,
+   "t1": 90.9,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "mexendo a massa: três voltas, uma",
+   "sfx": [
+    "colher"
+   ]
+  },
+  {
+   "id": "s44_nem_olhou",
+   "t0": 90.9,
+   "t1": 92.8,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "ela nem olhou: Polo no vão da porta, contra-luz",
+   "sfx": [
+    "relogio_suave"
+   ]
+  },
+  {
+   "id": "s45_disse",
+   "t0": 92.8,
+   "t1": 94.0,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "disse... (pausa): suspense",
+   "sfx": [
+    "silencio"
+   ]
+  },
+  {
+   "id": "s46_demorou",
+   "t0": 94.0,
+   "t1": 95.9,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "DEMOROU, POLO: close na vó, sem olhar",
+   "sfx": [
+    "swell"
+   ]
+  },
+  {
+   "id": "s47_bolo",
+   "t0": 95.9,
+   "t1": 98.3,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "estendeu um pedaço de bolo: mão em primeiro plano",
+   "sfx": [
+    "prato"
+   ]
+  },
+  {
+   "id": "s48_sem_perg",
+   "t0": 98.3,
+   "t1": 100.0,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "sem perguntar nada",
+   "sfx": []
+  },
+  {
+   "id": "s49_nota",
+   "t0": 100.0,
+   "t1": 102.9,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "o Polo tenta pagar com a nota de dez",
+   "sfx": [
+    "papel"
+   ]
+  },
+  {
+   "id": "s50_devolve",
+   "t0": 102.9,
+   "t1": 104.8,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "ela devolve embrulhada no bolo",
+   "sfx": [
+    "embrulho"
+   ]
+  },
+  {
+   "id": "s51_comeu",
+   "t0": 104.8,
+   "t1": 107.2,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "ele comeu devagar",
+   "sfx": [
+    "mordida"
+   ]
+  },
+  {
+   "id": "s52_primeira",
+   "t0": 107.2,
+   "t1": 110.4,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "pela primeira vez no dia...",
+   "sfx": [
+    "suspiro"
+   ]
+  },
+  {
+   "id": "s53_parou",
+   "t0": 110.4,
+   "t1": 112.1,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "parou de andar: os pés do Polo param",
+   "sfx": [
+    "passo_para"
+   ]
+  },
+  {
+   "id": "s54_entendeu",
+   "t0": 112.1,
+   "t1": 113.8,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "e entendeu: close nos olhos",
+   "sfx": []
+  },
+  {
+   "id": "s55_casa",
+   "t0": 113.8,
+   "t1": 116.7,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "casa não era o lugar",
+   "sfx": []
+  },
+  {
+   "id": "s56_era_ela",
+   "t0": 116.7,
+   "t1": 118.8,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "era ela: vó Nair e Polo no mesmo quadro",
+   "sfx": [
+    "brilho"
+   ]
+  },
+  {
+   "id": "s57_sorriu",
+   "t0": 118.8,
+   "t1": 120.4,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "ela sorriu",
+   "sfx": [
+    "brilho_suave"
+   ]
+  },
+  {
+   "id": "s58_caminho",
+   "t0": 120.4,
+   "t1": 123.3,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "o caminho eu te mostro amanhã",
+   "sfx": []
+  },
+  {
+   "id": "s59_cafe",
+   "t0": 123.3,
+   "t1": 124.4,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "depois do café: o café é servido",
+   "sfx": [
+    "cafe"
+   ]
+  },
+  {
+   "id": "s60_pergunta",
+   "t0": 124.4,
+   "t1": 126.9,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "qual cheiro te leva pra casa? Polo peito pra cima",
+   "sfx": []
+  },
+  {
+   "id": "s61_final",
+   "t0": 126.9,
+   "t1": 128.68,
+   "cena": "cozinha",
+   "timeOfDay": "noite",
+   "descricao": "último quadro: Polo vira a cabeça (loop: cheiro de café)",
+   "sfx": [
+    "sino_final",
+    "whoosh_loop"
+   ]
+  }
+ ]
+}
