@@ -83,3 +83,8 @@ ep5_agenor_ep1/audio/*.wav
 ep5_agenor_ep1/renders/
 ep5_agenor_ep1/work/*.log
 ep5_agenor_ep1/work/fix/
+ep_ciclope/work/frames_3d/
+ep_ciclope/work/frames/
+ep_ciclope/work/frames_guard/
+ep_ciclope/work/dec/
+ep_ciclope/renders/

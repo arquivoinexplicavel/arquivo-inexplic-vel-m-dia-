@@ -4428,31 +4428,31 @@
    "t1": 94.96,
    "descricao": "DUPLA NO BANCO (Polo senta ao lado do cara), de frente: olham o gigante sumir (olhar à direita)",
    "cameraStart": {
-    "pos": [
-     1.0,
-     1.5,
-     -0.8
-    ],
-    "fov": 54
+    "orbita": {
+     "az": 88,
+     "dist": 1.930056228458603,
+     "y": 1.28
+    },
+    "fov": 50
    },
    "cameraEnd": {
-    "pos": [
-     0.8,
-     1.45,
-     -1.0
-    ],
-    "fov": 54
+    "orbita": {
+     "az": 84,
+     "dist": 1.7692182094203859,
+     "y": 1.28
+    },
+    "fov": 50
    },
    "lookAt": {
     "start": [
      -2.3,
-     0.85,
-     -3.0
+     1.18,
+     -2.55
     ],
     "end": [
      -2.3,
-     0.85,
-     -3.0
+     1.18,
+     -2.55
     ]
    },
    "pose": {
@@ -4843,7 +4843,7 @@
    "cameraStart": {
     "orbita": {
      "az": 30,
-     "dist": 3.431211072815294,
+     "dist": 3.216760380764338,
      "y": 1.28
     },
     "fov": 50
@@ -4851,7 +4851,7 @@
    "cameraEnd": {
     "orbita": {
      "az": 24,
-     "dist": 3.0023096887133818,
+     "dist": 2.7878589966624263,
      "y": 1.28
     },
     "fov": 50

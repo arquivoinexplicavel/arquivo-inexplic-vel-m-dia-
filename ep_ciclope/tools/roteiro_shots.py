@@ -177,7 +177,7 @@ S(88.68, 91.45, 's46_ciclope_vai_embora', orb(-70, 7.5, 1.0, 56), orb(-62, 7.0, 
 S(91.45, 92.38, 's47_polo_anda_banco', orb(30, 4.2, 1.2, 54), orb(24, 3.8, 1.2, 54), (-2.4, 1.0, -3.2), (-2.4, 1.0, -2.9),
   'Polo anda até o banco ao lado do cara', P={'pose': {'tipo': 'correr', 'x0': PO2[0], 'z0': PO2[1], 'x1': BX, 'z1': BP, 'vista': 'frente', 'corre': False, 'boca': 'voz'}, 'face': {'expr': 'sad'}},
   atores=[ator('cara', BX, BC, 'sad', None, d={'sit': 1, 'sitH': 130, 'armR': 20, 'holdR': 'panela', 'holdRot': 200}, dd={'hat': 'none'})], sfx=['passos'])
-S(92.38, 94.96, 's48_dupla_no_banco', pos(1.0, 1.5, -0.8, 54), pos(0.8, 1.45, -1.0, 54), (BX, 0.85, -3.0), (BX, 0.85, -3.0),
+S(92.38, 94.96, 's48_dupla_no_banco', *FACE(BX, BP, 1.2, 88, 84, 1.8, 1.65, fov=50),
   'DUPLA NO BANCO (Polo senta ao lado do cara), de frente: olham o gigante sumir (olhar à direita)', P={'pose': {'tipo': 'livre', 'x': BX, 'z': BP, 'vista': 'frente', 'boca': 'voz', 'd': {'sitH': 130, 'armR': 14, 'bendR': 20, 'armL': 14}, 'kf': {'sit': [[0, 0], [0.5, 1], [2.6, 1]]}}, 'face': {'expr': 'sad', 'olhar': [0.8, 0.0]}},
   atores=[ator('cara', BX, BC, 'sad', None, d={'sit': 1, 'sitH': 130, 'armR': 20, 'holdR': 'panela', 'holdRot': 200}, dd={'hat': 'none'}, olhar=[0.8, 0.1])], sfx=['sentar_banco', 'suspiro'])
 S(94.96, 96.66, 's49_ciclope_some', pos(-1.4, 0.95, -3.0, 54), pos(-1.2, 1.0, -3.4, 54), (8.0, 2.0, -8.2), (11.0, 2.0, -8.4),
@@ -188,7 +188,7 @@ S(99.14, 100.40, 's51_insert_panela_mao', pos(1.0, 0.75, -2.4, 46), pos(0.8, 0.7
   'INSERT: as mãos do cara apertando a panela no colo', atores=[ator('cara', BX, BC, 'sad', None, d={'sit': 1, 'sitH': 130, 'armR': 60, 'bendR': 90, 'holdR': 'panela', 'holdRot': 200}, dd={'hat': 'none'})], sfx=['pad_suave'])
 S(100.40, 101.74, 's52_cara_monstro', *FACE(BX, BC, 1.2, 40, 34, 1.9, 1.6),
   desc='Cara cabisbaixo — "inventar um monstro enorme"', atores=[ator('cara', BX, BC, 'sad', None, d={'sit': 1, 'sitH': 130, 'armR': 60, 'bendR': 90, 'holdR': 'panela', 'holdRot': 200}, dd={'hat': 'none'}, olhar=[0.0, 0.5])], sfx=['pad_suave'])
-S(101.74, 104.42, 's53_dupla_prova_valor', *FACE(BX, (BP + BC) / 2, 1.2, 30, 24, 3.2, 2.8, fov=50),
+S(101.74, 104.42, 's53_dupla_prova_valor', *FACE(BX, (BP + BC) / 2, 1.2, 30, 24, 3.0, 2.6, fov=50),
   desc='Polo e Cara sentados lado a lado: "provar valor pra quem nem olhava na cara dele"', P={'pose': {'tipo': 'livre', 'x': BX, 'z': BP, 'vista': 'frente', 'boca': 'voz', 'd': {'sit': 1, 'sitH': 130, 'armR': 14, 'bendR': 20}}, 'face': {'expr': 'sad', 'olhar': [-0.6, 0.0]}},
   atores=[ator('cara', BX, BC, 'sad', None, d={'sit': 1, 'sitH': 130}, dd={'hat': 'none'})], sfx=['pad_suave'])
 S(104.42, 108.195, 's54_final_polo_pergunta', *FACE(BX, BP, 1.5, 22, 18, 1.95, 1.7, dy=0.04),
