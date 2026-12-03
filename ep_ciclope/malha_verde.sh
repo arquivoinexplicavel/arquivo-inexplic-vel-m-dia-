@@ -13,11 +13,11 @@ converge() { local v=$1 i; for i in 1 2 3 4 5 6 7 8; do
     python3 ep_ciclope/tools/varredura_paralela.py ep_ciclope/work/dec_$v >/dev/null && return 0
     python3 $G ep_ciclope/work/dec_$v ep_ciclope/work/frames_guard 3 1 0 | tail -1; EDITED=1
   done; return 2; }
-# 1ª passada UMA vez, nos quadros atuais
-ffmpeg -v error -y $IN -vf "$VF" -c:v libx264 -preset slow -tune animation -b:v 3200k -pass 1 -passlogfile $R/p -x264-params aq-mode=3 -pix_fmt yuv420p -r 30 -an -f null /dev/null
+# 1ª passada UMA vez (se o log congelado já existe, reaproveita). HQ=1 também converge o HQ (CRF 16: oscila e pode divergir; por padrão só o TikTok, que é o entregável)
+[ -f $R/p-0.log ] || ffmpeg -v error -y $IN -vf "$VF" -c:v libx264 -preset slow -tune animation -b:v 3200k -pass 1 -passlogfile $R/p -x264-params aq-mode=3 -pix_fmt yuv420p -r 30 -an -f null /dev/null
 OK=2
-for RODADA in 1 2 3; do EDITED=0; converge tiktok; a=$?; converge hq; b=$?; echo "rodada $RODADA: tiktok=$a hq=$b editado=$EDITED"; [ $a = 0 ] && [ $b = 0 ] && [ $EDITED = 0 ] && { OK=0; break; }; done
+for RODADA in 1 2 3; do EDITED=0; converge tiktok; a=$?; if [ "${HQ:-0}" = 1 ]; then converge hq; b=$?; else b=0; fi; echo "rodada $RODADA: tiktok=$a hq=$b editado=$EDITED"; [ $a = 0 ] && [ $b = 0 ] && [ $EDITED = 0 ] && { OK=0; break; }; done
 ffmpeg -v error -y -i $R/tiktok_video.mp4 -i ep_ciclope/audio/mix_music.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -ar 48000 -t $DUR -movflags +faststart ep_ciclope/out/${SLUG}_tiktok.mp4
 ffmpeg -v error -y -i $R/tiktok_video.mp4 -i ep_ciclope/audio/mix_nomusic.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -ar 48000 -t $DUR -movflags +faststart ep_ciclope/out/${SLUG}_tiktok_sem_musica.mp4
-ffmpeg -v error -y -i $R/hq_video.mp4 -i ep_ciclope/audio/mix_music.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -ar 48000 -t $DUR -movflags +faststart $R/${SLUG}_hq.mp4
+[ "${HQ:-0}" = 1 ] && ffmpeg -v error -y -i $R/hq_video.mp4 -i ep_ciclope/audio/mix_music.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -ar 48000 -t $DUR -movflags +faststart $R/${SLUG}_hq.mp4
 echo "FIM_MALHA $OK"; exit $OK
