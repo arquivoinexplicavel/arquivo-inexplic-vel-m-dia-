@@ -16,7 +16,7 @@ Narração do usuário como trilha mestre (só limitador de pico, −1,5 dBFS; 0
 | 6.20 | 0.40 | whip-pan | s04_whip_clientes: giro rápido de câmera |
 | 7.30 | 0.60 | batida de coração | s05_ots_agenor: tensão |
 | 8.95 | 2.60 | vento | s06_rua_madrugada: vento |
-| 9.14 | 0.09 | passos | s06_rua_madrugada: Polo se move |
+| 9.66 | 0.09 | passos | s06_rua_madrugada: Polo se move |
 | 11.85 | 1.20 | vapor | s07_copo_macro: café quente |
 | 13.95 | 0.45 | grave | s08_plongee_faltam: peso dramático no corte |
 | 15.60 | 0.35 | papel | s09_notas17: notas |
