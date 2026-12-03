@@ -18,6 +18,8 @@ import { resolverTinta, aplicarTinta, criarVinheta, forcaVinheta } from './cinem
 import { criarAmbiente } from './ambiente.js';
 import { checarZonaLivre } from './zonalivre.js';
 import { aplicarV3, sombraNoCartao, yawDaLuz } from '../visual_v3.js';
+import { atoresEstado, opcoesCard, alturasEstado, alturasDe } from './atores.js';
+import { estabilizarChao } from './estabilidade.js';
 
 const Q = new URLSearchParams(location.search);
 const W = +(Q.get('w') || 1080), H = Math.round(W * 16 / 9);
@@ -49,6 +51,7 @@ function obterCena(nome, hora) {
   const c = criarCena3D(nome, hora, { v3: V3 }); cenas.set(k, c);
   for (const v of c.verde) ruins.push(`${k}: ${v}`);
   if (CFG) { c.props = criarProps(c); for (const v of auditarVerde(c.scene)) if (!c.verde.includes(v)) ruins.push(`${k} (adereços): ${v}`); }   // adereços do episódio entram na auditoria de verde
+  if (CFG && CFG.estabilizarChao) { (window.__estab = window.__estab || {})[k] = estabilizarChao(c.scene); }   // topos coplanares do chão: o menor desce alguns mm (sem z-fighting)
   if (CIN && CIN.ambiente) c.amb = criarAmbiente(c, CIN.ambiente);   // movimento secundário (vapor, partículas, túnel): objetos nascem na 1ª vez que o shot pede e passam pela auditoria abaixo
   if (V3) { aplicarV3(c, renderer, Q.get('v3p') ? JSON.parse(Q.get('v3p')) : null); for (const v of auditarVerde(c.scene)) if (!c.verde.includes(v)) ruins.push(`${k} (v3): ${v}`); }   // materiais PBR, sombras, névoa exp., IBL, glow; audita verde de novo
   return c;
@@ -70,11 +73,14 @@ async function cartaoFig(chave, cast, cena) {
   if (c.p.group.parent !== cena.scene) cena.scene.add(c.p.group);
   return c;
 }
+// Atores de episódio (ex.: Ciclope da Praça): shot.atores = [{ id, x, z, pose, face, d, voz }] — cada id vira UM card (criado uma vez), com atuação, boca e sombra de contato próprias (ver atores.js)
+const ATORES = !!(CFG && CFG.shots.some(x => x.atores)), atoresCards = new Map();
+if (ATORES) for (const id of new Set(CFG.shots.flatMap(x => (x.atores || []).map(a => a.id)))) atoresCards.set(id, await Polo3D.criar(Object.assign(opcoesCard(id), { emissivo: cena0.emissivoPolo })));
 const fill = new THREE.PointLight(0xffb070, 0, 9, 2);   // preenchimento quente (só no macro)
 const camera = new THREE.PerspectiveCamera(58, W / H, 0.2, 900);
 const stats = { svg: [], render: [] };
-let ULT = null;   // último shot/estado/câmera calculados (borrão do whip_pan, vinheta e zona livre usam)
-const cartoes = () => [polo, poloMacro, pai, agenor, ...[...pool.values()].map(c => c.p)].filter(Boolean).map(c => c.mesh.material);
+let ULT = null, ATORES_ULT = [];   // último shot/estado/câmera calculados (borrão do whip_pan, vinheta e zona livre usam)
+const cartoes = () => [polo, poloMacro, pai, agenor, ...[...pool.values()].map(c => c.p), ...atoresCards.values()].filter(Boolean).map(c => c.mesh.material);
 const tintasAuditadas = new Set();
 let cenaAtiva = null;
 
@@ -83,9 +89,10 @@ function ativar(cena) {
   cenaAtiva = cena; const S = cena.scene;
   S.add(polo.group, fill); if (pai) S.add(pai.group); if (agenor) S.add(agenor.group); if (poloMacro) { S.add(poloMacro.group); poloMacro.group.visible = false; }
   renderer.toneMappingExposure = cena.exposicao;
-  if (V3 && cena.v3) for (const c of [polo, poloMacro, pai, agenor, ...[...pool.values()].map(x => x.p)]) if (c) c.exposicaoV3(cena.v3.expoPolo);   // Polo: Neutral próprio na exposição do v2 (não passa pelo ACES)
+  if (V3 && cena.v3) for (const c of [polo, poloMacro, pai, agenor, ...[...pool.values()].map(x => x.p), ...atoresCards.values()]) if (c) c.exposicaoV3(cena.v3.expoPolo);   // Polo: Neutral próprio na exposição do v2 (não passa pelo ACES)
   const e = CFG ? cena.emissivoPolo : 0.08;
   polo.mesh.material.emissiveIntensity = e; if (poloMacro) poloMacro.mesh.material.emissiveIntensity = e; if (pai) pai.mesh.material.emissiveIntensity = e; if (agenor) agenor.mesh.material.emissiveIntensity = e;
+  for (const c of atoresCards.values()) c.mesh.material.emissiveIntensity = e;
 }
 
 function colocar(p, st, cena) {
@@ -143,6 +150,22 @@ async function poseia(t) {
       colocar(c.p, Object.assign({}, f.st, { sx: f.sx, sy: f.st.sy * f.sx }), cena);
     }
   }
+  let atoresLista = [];
+  for (const m of Object.values(cena.contatosAtor || {})) m.visible = false;
+  if (ATORES) {
+    for (const c of atoresCards.values()) c.group.visible = false;
+    if (cenaAtiva === cena) {
+      atoresLista = atoresEstado(shot_atual(t), t, CFG);
+      for (const A of atoresLista) {
+        const c = atoresCards.get(A.id); if (c.group.parent !== cena.scene) cena.scene.add(c.group);
+        c.group.visible = true; await c.desenhar(A.st.d, A.st.extra || ''); colocar(c, A.st, cena);
+        // sombra de contato própria (clone da do Polo), 2 cm acima do chão: sem z-fight com laje/caminho
+        cena.contatosAtor = cena.contatosAtor || {}; let m = cena.contatosAtor[A.id]; if (!m) { m = cena.contato.clone(); cena.scene.add(m); cena.contatosAtor[A.id] = m; }
+        const kk = opcoesCard(A.id).k || 1; m.visible = true; m.position.set(A.st.x - 0.05 * kk, cena.chao + 0.02, A.st.z + 0.03 * kk); m.scale.set(0.95 * kk, 0.5 * kk, 1);
+      }
+    }
+  }
+  ATORES_ULT = atoresLista;
   if (CIN) {
     // tintagem do cartão (luz ambiente) + movimento secundário do cenário; depois audita verde nos materiais/objetos novos (1x por combinação)
     const sh = shot_atual(t), cor = resolverTinta(sh.tint, CIN.tinta, cena.nome, cena.timeOfDay);
@@ -154,7 +177,7 @@ async function poseia(t) {
   if (V3 && cena.v3) {
     // v3: o cartão recebe sombra por oclusão (raios até o sol): sob toldo/prédio escurece e esfria; soma-se à tintagem do Cinema v2
     if (!CIN) aplicarTinta(cartoes(), null);
-    for (const c of [polo, poloMacro, pai, agenor, ...[...pool.values()].map(x => x.p)]) {
+    for (const c of [polo, poloMacro, pai, agenor, ...[...pool.values()].map(x => x.p), ...atoresCards.values()]) {
       if (!c || !c.group.visible) continue;
       const mul = sombraNoCartao(cena, c.group.position); c.mesh.material.color.multiply(mul); c.mesh.material.emissive.multiply(mul);
     }
@@ -162,7 +185,7 @@ async function poseia(t) {
   if (CFG && cena.props) cena.props.atualizar(shot_atual(t), t, st, polo.group, { polo, agenor: ctxAg, cinema: !!(CIN && CIN.fluidez) });
   stats.svg.push(performance.now() - t0);
   const k = 1 - Math.min(0.45, st.hop * 1.6);
-  cena.contato.position.set(st.x - 0.05, cena.chao + 0.004, st.z + 0.03); cena.contato.scale.set(0.95 * k, 0.5 * k, 1);
+  cena.contato.position.set(st.x - 0.05, cena.chao + (ATORES ? 0.02 : 0.004), st.z + 0.03); cena.contato.scale.set(0.95 * k, 0.5 * k, 1);
   return cena;
 }
 
@@ -205,8 +228,22 @@ window.motorInfo = () => ({
 // Zona livre (tools/zona_livre.js): posiciona o quadro em t e checa rosto tampado / primeiro plano sobre o HUD
 window.zonaLivre = async (t) => {
   const cena = await poseia(t), cards = [polo, agenor].filter(c => c && c.group.visible);
-  const r = checarZonaLivre(cena.scene, camera, cards.map(c => ({ nome: c === polo ? 'polo' : 'agenor', x: c.group.position.x, y: c.group.position.y, z: c.group.position.z })));
+  const alvos = cards.map(c => ({ nome: c === polo ? 'polo' : 'agenor', x: c.group.position.x, y: c.group.position.y, z: c.group.position.z, alt: ATORES && c === polo ? alturasEstado('polo', ULT && ULT.st && ULT.st.d) : undefined }));
+  for (const A of ATORES_ULT) { const g = atoresCards.get(A.id).group; alvos.push({ nome: A.nome, x: g.position.x, y: g.position.y, z: g.position.z, alt: alturasEstado(A.id, A.st.d) }); }
+  const r = checarZonaLivre(cena.scene, camera, alvos);
   return Object.assign({ t, shot: ULT && ULT.shot.id, cena: `${cena.nome}/${cena.timeOfDay}` }, r);
+};
+// QA de câmera por geometria (tools/qa_ciclope.js): pitch, FOV e a projeção (NDC) do chapéu, olhos, queixo e orelhas de cada personagem visível
+window.qaFrame = async (t) => {
+  const cena = await poseia(t); camera.updateMatrixWorld(); const P = new THREE.Vector3(), dir = new THREE.Vector3(); camera.getWorldDirection(dir);
+  const dr = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0).normalize();   // direita da câmera (orelhas = ± raio da cabeça no plano do cartão)
+  const proj = (x, y, z) => { P.set(x, y, z).project(camera); return [+P.x.toFixed(3), +P.y.toFixed(3), +P.z.toFixed(3)]; };
+  const quem = [];
+  const add = (nome, g, alt, raio) => { const p = g.position, o = (k) => proj(p.x + dr.x * k, p.y + alt.rosto, p.z + dr.z * k);
+    quem.push({ nome, pos: p.toArray().map(v => +v.toFixed(2)), dist: +camera.position.distanceTo(p).toFixed(2), chapeu: proj(p.x, p.y + alt.chapeu, p.z), olhos: proj(p.x, p.y + alt.rosto, p.z), queixo: proj(p.x, p.y + alt.queixo, p.z), orelhaE: o(-raio), orelhaD: o(raio), pe: proj(p.x, p.y, p.z), peito: proj(p.x, p.y + (alt.rosto + alt.queixo) / 2 - 0.35, p.z) }); };
+  if (polo.group.visible) add('polo', polo.group, alturasEstado('polo', ULT.st.d), 0.33);
+  for (const A of ATORES_ULT) add(A.nome, atoresCards.get(A.id).group, alturasEstado(A.id, A.st.d), A.id === 'ciclope' ? 0.55 : A.id === 'cara' && A.st.d.hat !== 'none' ? 0.4 : 0.33);
+  return { t, shot: ULT.shot.id, cena: `${cena.nome}/${cena.timeOfDay}`, cam: camera.position.toArray().map(v => +v.toFixed(3)), pitch: +(Math.asin(dir.y) * 180 / Math.PI).toFixed(2), fov: +camera.fov.toFixed(1), roll: ULT.shot.cameraStart.roll || 0, quem };
 };
 window.__cena = () => cenaAtiva; window.__camera = camera;   // depuração (Playwright): inspeciona adereços e câmera
 window.pronto = true;

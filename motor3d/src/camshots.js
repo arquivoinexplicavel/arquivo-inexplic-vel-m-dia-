@@ -76,7 +76,8 @@ export function camShot(shot, t, camera, poloPos, opts = {}) {
     hhRoll = (H.roll ?? 0.35) * rel * ond(t, 0.31, 0.83, 2.2);
     jx = 1.2 * g * ond(t, 0.47, 1.21, 0.9); jy = 1.2 * g * ond(t, 0.39, 1.03, 3.3); jz = 1.2 * g * ond(t, 0.53, 0.97, 5.1);   // o olhar também "procura" o alvo
   }
-  camera.position.set(pos[0] + e * n1 + 0.006 * Math.sin(t * 2.3) + dx, pos[1] + e * n2 + 0.005 * Math.sin(t * 2.9 + 1) + dy, pos[2] + e * n3 + dz);
+  const resp = shot.limpa ? 0 : 1;   // shot.limpa: câmera de trilho puro (sem respiração de 5–6 mm); o episódio zera também o shake/handheld no JSON
+  camera.position.set(pos[0] + e * n1 + resp * 0.006 * Math.sin(t * 2.3) + dx, pos[1] + e * n2 + resp * 0.005 * Math.sin(t * 2.9 + 1) + dy, pos[2] + e * n3 + dz);
   camera.fov = L(A.fov, B.fov, k) + whipFov; camera.updateProjectionMatrix();
   camera.up.set(0, 1, 0); camera.lookAt(alvo[0] + jx, alvo[1] + jy, alvo[2] + jz);
   camera.rotateZ((L(A.roll || 0, B.roll || 0, k) + e * 40 * n3 + hhRoll + rollExtra + whipRoll) * Math.PI / 180);

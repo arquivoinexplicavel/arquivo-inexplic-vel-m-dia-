@@ -33,14 +33,14 @@ export function checarZonaLivre(scene, camera, rostos, { dPrimeiro = 1.0, limite
   rc.camera = camera;
   for (const r of rostos) {
     // chapéu (topo), rosto (olhos) e queixo: três pontos
-    for (const [nome, h] of [['chapéu', 1.7], ['rosto', 1.5], ['queixo', 1.34]]) {
+    for (const [nome, h] of (r.alt ? [['chapéu', r.alt.chapeu], ['rosto', r.alt.rosto], ['queixo', r.alt.queixo]] : [['chapéu', 1.7], ['rosto', 1.5], ['queixo', 1.34]])) {   // r.alt = alturas reais do cartão (episódios com atores de alturas diferentes)
       _p.set(r.x, r.y + h, r.z); _d.copy(_p).sub(_o); const dist = _d.length(); _d.normalize();
       rc.set(_o, _d); rc.near = 0.05; rc.far = Math.max(0.06, dist - 0.12);
       const hit = rc.intersectObjects(obs, false)[0];
       if (hit) res.tampado.push({ quem: r.nome, ponto: nome, objeto: hit.object.name || hit.object.parent?.name || hit.object.geometry?.type, dist: +hit.distance.toFixed(2), noRosto: +dist.toFixed(2), em: hit.point.toArray().map(v => +v.toFixed(2)), mat: [].concat(hit.object.material)[0].type + '#' + [].concat(hit.object.material)[0].color?.getHexString() });
     }
     // o rosto está sob alguma zona de HUD?
-    _p.set(r.x, r.y + 1.5, r.z).project(camera);
+    _p.set(r.x, r.y + (r.alt ? r.alt.rosto : 1.5), r.z).project(camera);
     for (const [nome, z] of Object.entries(ZONAS_HUD)) if (_p.x > z.x[0] && _p.x < z.x[1] && _p.y > z.y[0] && _p.y < z.y[1] && _p.z < 1) res.rostoNaZona.push({ quem: r.nome, zona: nome, ndc: [+_p.x.toFixed(2), +_p.y.toFixed(2)] });
   }
   // primeiro plano sobre o HUD
