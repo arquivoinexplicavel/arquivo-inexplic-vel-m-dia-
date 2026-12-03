@@ -104,7 +104,11 @@
             : `<path d="M -92 ${H2 + 20} Q -104 ${H2 + 70} -96 ${H2 + 104} M 92 ${H2 + 20} Q 104 ${H2 + 70} 96 ${H2 + 104}" stroke="${cD}" stroke-width="6" fill="none" stroke-linecap="round"/>`);
   };
   const _head2 = head2, CABECA = 0.88;           // cabeça um pouco menor que a do Polo em relação ao corpo (corpo largo, cabeça pequena, como na referência)
+  // lágrimas do Cara: azul saturado (#7f9cff, B >> G). O #8fd0f0 do padrão, misturado à pele laranja e à tinta quente, vira cinza-azulado (130,139,149) e o x264 inclina o croma para G > R+8 (verde no chroma key). Só o Cara: o resto do motor não muda.
+  const _tears2 = tears2;
+  tears2 = function (fx, sep, t, k) { const s = _tears2(fx, sep, t, k); return globalThis.__tearCor ? s.split('#8fd0f0').join(globalThis.__tearCor).split('opacity="0.9"').join('opacity="1"') : s; };
   head2 = function (P, d, fx, dir, side) {
+    globalThis.__tearCor = P.cara ? '#7f9cff' : null;
     const h = _head2(P, d, fx, dir, side);
     if (!P.ciclope) return h;
     const py = H2 + 84;                           // escala em torno do queixo: o pescoço não descola do tronco
