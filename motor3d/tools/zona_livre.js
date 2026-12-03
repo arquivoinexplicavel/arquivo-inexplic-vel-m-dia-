@@ -26,19 +26,20 @@ const servidor = () => new Promise(ok => {
   await page.waitForFunction('window.pronto === true', null, { timeout: 120000 });
   let n = 0, ruins = 0, avisos = 0; const porShot = {};
   for (const sh of cfg.shots) {
-    if (sh.semPolo) continue;
+    if (sh.semPolo && !sh.atores) continue;      // atores (rig2 do elenco) também contam
     const ts = []; for (let t = sh.t0 + 0.02; t < sh.t1 - 0.02; t += passo) ts.push(t); ts.push(sh.t1 - 0.02);
     for (const t of ts) {
       const r = await page.evaluate(t => window.zonaLivre(t), t); n++;
       const msgs = [];
       for (const x of r.tampado) msgs.push(`TAMPADO ${x.quem}/${x.ponto} por "${x.objeto}" ${x.mat} em [${x.em}] a ${x.dist} m (rosto a ${x.noRosto} m)`);
       for (const [z, h] of Object.entries(r.hud)) if (h.cobertura > 0.3) msgs.push(`HUD ${z} ${Math.round(h.cobertura * 100)}% coberto por "${h.exemplo && h.exemplo.objeto}" a ${h.exemplo && h.exemplo.dist} m`);
+      for (const x of (r.cortado || [])) msgs.push(`CORTADO ${x.quem}: rosto/cabelo parcialmente fora do quadro (${x.fora}/${x.de} pontos)`);
       const bad = msgs.length; for (const x of r.rostoNaZona) msgs.push(`ROSTO-HUD ${x.quem} na zona ${x.zona} (ndc ${x.ndc})`);
       if (bad) ruins++; else if (msgs.length) avisos++;
       if (msgs.length) { (porShot[sh.id] = porShot[sh.id] || []).push(`  t=${t.toFixed(2)}  ${msgs.join(' | ')}`); }
     }
   }
-  for (const [id, l] of Object.entries(porShot)) { console.log(id); l.slice(0, 6).forEach(x => console.log(x)); if (l.length > 6) console.log(`  … +${l.length - 6} amostras`); }
+  for (const [id, l] of Object.entries(porShot)) { console.log(id); l.slice(0, 2).forEach(x => console.log(x)); if (l.length > 6) console.log(`  … +${l.length - 6} amostras`); }
   console.log(`zona_livre: ${n} amostras em ${cfg.shots.length} shots | com TAMPADO/HUD: ${ruins} | só ROSTO-HUD (aviso): ${avisos}`);
   await browser.close(); srv.close(); process.exit(ruins ? 4 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
