@@ -92,3 +92,4 @@ ep_ciclope/audio/
 ep_ciclope/work/dec_*/
 ep_ciclope/work/render_*.log
 ep_ciclope/work/_*
+ep_ciclope/work/pos_render.log
