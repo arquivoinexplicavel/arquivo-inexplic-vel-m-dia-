@@ -1,0 +1,4 @@
+guarda_mp4: 13315 px reprovados no MP4 decodificado; vizinhanças dessaturadas nos quadros-fonte
+encode ok: out/eu_nao_tenho_inimigos_tiktok.mp4 (+ sem música) e renders/eu_nao_tenho_inimigos_hq.mp4
+2230 quadros | A(dominância G): 9996 px | B(matiz verde): 4139 px | C(informativo): 189190 px
+REPROVADO em 1168 quadros, ex.: [('f00009.png', (4, 0, 12)), ('f00011.png', (4, 3, 52)), ('f00014.png', (4, 0, 68)), ('f00018.png', (0, 4, 32)), ('f00023.png', (4, 3, 44))]
