@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Ficha elenco mercado</title>
+<style>body{margin:0;background:#cfd6e4}svg{display:block}</style></head><body>
+<script src="../../padrao/web/lib.js"></script><script src="../../padrao/web/characters_v1.js"></script><script src="../../padrao/web/characters.js"></script><script src="../../padrao/web/characters2.js"></script>
+<script src="../src/rig2.js"></script><script src="../src/rosto_anime.js"></script>
+<script type="module">
+import { registrarElencoMercado } from '../src/personagens_mercado.js';
+registrarElencoMercado();
+const Q=new URLSearchParams(location.search), CJ=Q.get('c')||'elenco';
+const fontB64=async()=>{const b=new Uint8Array(await (await fetch('../../padrao/web/fonts/fredoka-latin-700-normal.woff2')).arrayBuffer());let s='';for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s);};
+const src=await (await fetch('../../padrao/web/main.js')).text();const i0=src.indexOf('function _pat()'),j0=src.indexOf('const DEFS');
+const all=new Function('rng',src.slice(i0,j0)+'\nreturn _pat();')(rng);
+const defs=['pFabric','pSkin','pDenim'].map(id=>all.match(new RegExp(`<pattern id="${id}"[\\s\\S]*?</pattern>`))[0]).join('\n');
+const B={shadow:false,x:0,y:0,s:1,rig2:1,hat:'none',t:0.4};
+const POLO={hat:'fedora',pocketNote:true};
+const SETS={
+ elenco:[['polo',{...POLO}],['surtado_r',{expr:'furious',mouth:0.8,armR:100,bendR:10,handR:'point',armL:30,bendL:100,handL:'fist'}],['surtado',{expr:'sad',headDrop:6,shrug:-0.6}],['calmo',{expr:'serene'}],['calmo',{expr:'calm'}],['cliente0',{expr:'worried'}],['cliente1',{expr:'surprised'}],['cliente2',{expr:'neutral'}]],
+ olhos:[0,0.3,0.5,0.62,0.7,1].map(b=>['calmo',{expr:'neutral',blink:b}]).concat([0,0.3,0.5,0.62,0.7,1].map(b=>['surtado_r',{expr:'furious',blink:b,mouth:0.5}])),
+ lado:[['surtado',{side:true,face:1,walk:0,expr:'sad'}],['surtado',{side:true,face:1,walk:1.5,expr:'sad'}],['calmo',{side:true,face:-1,walk:0.5,expr:'calm'}],['cliente0',{back:true}],['calmo',{back:true}]],
+};
+const cells=SETS[CJ],W=360,H=560,cols=Math.min(cells.length,6),rows=Math.ceil(cells.length/cols);
+const cell=([id,d],k)=>{const o=Object.assign({},B,id==='polo'?POLO:{},d);let b;try{b=person(id,o);}catch(e){b=`<text x="-160" y="-200" fill="#a00" font-size="18">${e.message}</text>`;}
+ const c=k%cols,r=Math.floor(k/cols);return `<g transform="translate(${c*W+W/2} ${r*H+H-40})"><line x1="-150" x2="150" y1="10" y2="10" stroke="#8892a8" stroke-width="2"/>${b}<text x="${-W/2+10}" y="${-H+60}" font-size="18" fill="#333">${id} ${d.expr||''} ${d.blink!==undefined?d.blink:''}</text></g>`;};
+const w=cols*W,h=rows*H;
+document.body.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><style>@font-face{font-family:'Fredoka';font-weight:700;src:url(data:font/woff2;base64,${await fontB64()}) format('woff2')}</style>${defs}</defs><rect width="${w}" height="${h}" fill="#e8eef8"/>${cells.map(cell).join('')}</svg>`;
+window.dims=[w,h];window.pronto=true;
+</script></body></html>

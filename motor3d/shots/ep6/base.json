@@ -1,0 +1,8 @@
+{"cena":"mercado","timeOfDay":"entardecer","fps":30,"duracao":3,
+ "cinema":{"fluidez":true,"tinta":"auto","ambiente":"auto","visual":"v3","articulacao":true},
+ "shots":[
+ {"id":"a","t0":0,"t1":3,"cameraStart":{"fov":50,"pos":[0.3,1.3,4.6]},"cameraEnd":{"fov":50,"pos":[0.1,1.3,4.0]},"lookAt":{"start":[0,1.2,0.3],"end":[0,1.2,0.3]},
+  "pose":{"tipo":"heroi","x":0,"z":0.3},"face":{"expr":"worried"}},
+ {"id":"b","t0":3,"t1":4,"cameraStart":{"fov":60,"pos":[-3.5,1.6,5.0]},"cameraEnd":{"fov":60,"pos":[-3.0,1.6,4.5]},"lookAt":{"start":[0,1.2,-2],"end":[0,1.2,-2]},
+  "pose":{"tipo":"heroi","x":0,"z":0.3},"semPolo":true}
+ ]}

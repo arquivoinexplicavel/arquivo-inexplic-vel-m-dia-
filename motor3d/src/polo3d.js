@@ -2,6 +2,7 @@
 // O desenho do Polo NÃO é alterado: o SVG é gerado pelo mesmo person() do motor SVG e só trocamos o
 // destino (um <canvas> que vira CanvasTexture num plano com alphaTest). A sombra, a luz e o volume vêm do mundo 3D.
 import * as THREE from 'three';
+import { celPass } from './anime.js';   // estilo anime (opt-in)
 
 // Caixa do desenho em unidades 2D do Polo (origem = pé, y negativo = para cima). Cobre braços abertos e chapéu.
 export const BOX = { x0: -200, y0: -480, w: 400, h: 510 };
@@ -29,6 +30,7 @@ async function carregarPadroes() {
 
 export class Polo3D {
   static modoV3 = false;   // Visual v3: ver materiais_pbr.js / visual_v3.js
+  static anime = null;     // estilo anime (cel-shading + rim light): { sombra, rim, ... } ver anime.js; só age quando desenhar() recebe `luz`
   // opts.box = recorte do desenho em unidades 2D; opts.px = pixels de textura por unidade; opts.sombra = projeta sombra
   static async criar(opts = {}) { const p = new Polo3D(); await p.init(opts); return p; }
 
@@ -98,9 +100,9 @@ vec3 poloNeutral(vec3 color){ color *= uPoloExpo; const float SC = 0.76; const f
   exposicaoV3(v) { if (this.uExpo) this.uExpo.value = v; }
 
   // Desenha uma pose do Polo (opções do person()) na textura. Assíncrono: o decode do SVG é assíncrono.
-  async desenhar(d, extra = '') {
+  async desenhar(d, extra = '', luz = null) {
     globalThis.__piscarOff = !!d.semPiscar;   // Motor Cinema v2: pose de olhos arregalados desliga o piscar (ver fluidez.js); sem cinema o autoBlink original ignora isto
-    const body = person(this.id, Object.assign({ shadow: false, x: 0, y: 0, s: 1 }, this.defaults, d));
+    const body = person(d.castId || this.id, Object.assign({ shadow: false, x: 0, y: 0, s: 1 }, this.defaults, d));
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${this.box.w * this.px}" height="${this.box.h * this.px}" viewBox="${this.box.x0} ${this.box.y0} ${this.box.w} ${this.box.h}">` +
       `<defs><style>@font-face{font-family:'Fredoka';font-weight:700;src:url(data:font/woff2;base64,${this.font}) format('woff2')}</style>${this.defs}</defs>${body}${extra}</svg>`;
     const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
@@ -108,6 +110,7 @@ vec3 poloNeutral(vec3 color){ color *= uPoloExpo; const float SC = 0.76; const f
     await img.decode();
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
     this.ctx.drawImage(img, 0, 0);
+    if (Polo3D.anime && luz) celPass(this.canvas, this.ctx, Object.assign({}, Polo3D.anime, { lx: luz[0], ly: luz[1], px: this.px }));   // anime: 1 sombra dura + rim dourada, só no cartão
     URL.revokeObjectURL(url);
     this.tex.needsUpdate = true;
     return svg.length;
