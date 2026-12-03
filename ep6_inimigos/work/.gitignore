@@ -5,3 +5,5 @@ frames/
 frames_guard/
 render_*.log
 dec/
+frames_guard_bak/
+compor_*.log
