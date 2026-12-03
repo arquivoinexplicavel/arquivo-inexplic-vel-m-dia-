@@ -88,3 +88,7 @@ ep_ciclope/work/frames/
 ep_ciclope/work/frames_guard/
 ep_ciclope/work/dec/
 ep_ciclope/renders/
+ep_ciclope/audio/
+ep_ciclope/work/dec_*/
+ep_ciclope/work/render_*.log
+ep_ciclope/work/_*
