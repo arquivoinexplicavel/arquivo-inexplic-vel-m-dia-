@@ -10,7 +10,7 @@ ffmpeg -v error -y $IN -vf "$VF" -c:v libx264 -preset slow -tune animation -b:v 
 ffmpeg -v error -y $IN -vf "$VF" -c:v libx264 -preset slow -tune animation -b:v 3200k -pass 2 -x264-params aq-mode=3 -profile:v high -pix_fmt yuv420p -r 30 -fps_mode cfr $COL tiktok_video.mp4
 ffmpeg -v error -y $IN -vf "$VF" -c:v libx264 -preset slow -tune animation -crf 16 -x264-params aq-mode=3 -profile:v high -pix_fmt yuv420p -r 30 -fps_mode cfr $COL hq_video.mp4
 cd ..
-ffmpeg -v error -y -i renders/tiktok_video.mp4 -i audio/mix_music.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -ar 48000 -t $DUR -movflags +faststart out/${SLUG}_tiktok.mp4
-ffmpeg -v error -y -i renders/tiktok_video.mp4 -i audio/mix_nomusic.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -ar 48000 -t $DUR -movflags +faststart out/${SLUG}_tiktok_sem_musica.mp4
+ffmpeg -v error -y -i renders/tiktok_video.mp4 -i audio/mix_music.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -ar 48000 -t $DUR -movflags +faststart out/${SLUG}_tiktok.mp4
+ffmpeg -v error -y -i renders/tiktok_video.mp4 -i audio/mix_nomusic.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -ar 48000 -t $DUR -movflags +faststart out/${SLUG}_tiktok_sem_musica.mp4
 ffmpeg -v error -y -i renders/hq_video.mp4 -i audio/mix_music.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -ar 48000 -t $DUR -movflags +faststart renders/${SLUG}_hq.mp4
 echo "encode ok: out/${SLUG}_tiktok.mp4 (+ sem música) e renders/${SLUG}_hq.mp4"
