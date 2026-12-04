@@ -4,3 +4,12 @@ work/roteiro_usuario.txt
 work/legendas.json
 work/words*.json
 work/transcript.txt
+work/frames*/
+renders/
+out/*.mp4
+work/dec_*/
+work/render.log
+work/compor_*.log
+work/guarda.log
+work/enc.log
+out/folha_contato_1fps.png

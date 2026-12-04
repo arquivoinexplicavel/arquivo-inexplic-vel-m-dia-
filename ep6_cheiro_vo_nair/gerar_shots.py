@@ -28,18 +28,18 @@ S('s04_memoria', cam(8, -6, 0.95, 0.72, 1.55, 1.56, (50, 42)), (1.55, 1.56), CM(
 S('s05_problema', cam(-22, -8, 3.4, 2.0, 0.9, 1.25, (64, 52)), (1.2, 1.35), HE(10), {'expr': 'worried', 'olhar': [0.4, 0.2]})
 S('s06_perdido', cam(32, -32, 3.2, 3.2, 1.35, 1.35, (58, 58), (3, -3)), (1.2, 1.2), HE(8), {'expr': 'worried'})
 S('s07_so_cheiro', cam(22, 0, 1.25, 0.8, 1.5, 1.5, (56, 46)), (1.52, 1.52), CM(), {'expr': 'neutral', 'olhar': [0.0, 0.25]})
-S('s08_segue', cam(62, 22, 3.6, 2.9, 0.35, 0.55, (68, 60), (-3, 2)), (0.95, 1.1), AND('rua', -2.2, 2.2), {'expr': 'happy'}, handheld=True)
+S('s08_segue', cam(48, 18, 3.6, 2.9, 0.35, 0.55, (68, 60), (-3, 2)), (0.95, 1.1), AND('rua', -2.2, 0.8), {'expr': 'happy'}, handheld=True)
 S('s09_escurecer', cam(-12, 10, 3.6, 2.5, 1.0, 1.1, (62, 54)), (1.2, 1.3), HE(8), {'expr': 'worried'}, vinheta=0.2)
 # ---------------- praça ao entardecer (21,9-35,6)
 S('s10_pista1', cam(26, 0, 4.6, 3.0, 0.4, 0.85, (66, 56), (4, 0)), (1.1, 1.25), HE(14), {'expr': 'happy'})
-S('s11_crianca', cam(-42, -12, 5.0, 3.6, 1.15, 1.2, (62, 54)), (1.0, 1.1), HE(8), {'expr': 'surprised', 'olhar': [0.8, 0.1]},
+S('s11_crianca', cam(-34, -10, 5.0, 3.6, 1.15, 1.2, (62, 54)), (1.0, 1.1), HE(8), {'expr': 'surprised', 'olhar': [0.8, 0.1]},
   figurantes=[{'cast': 'menino', 'x': 2.4, 'z': -0.3, 'tamanho': 1.0, 'd': {'expr': 'happy', 'face': -0.8, 'armL': 150, 'bendL': 8, 'handL': 'point'}, 'tremor': 0.0}], props={'bolo': {'x': 2.15, 'y': 0.7, 'z': -0.2}})
-S('s12_corre', cam(20, -12, 5.2, 3.4, 0.6, 0.9, (66, 56), (3, -3)), (1.0, 1.1), COR('praca', -2.4, 0.8, 2.6, -0.4), {'expr': 'happy'}, handheld={'amp': 0.012, 'fim': 0.03}, segue=True)
+S('s12_corre', cam(28, -8, 5.2, 3.4, 0.6, 0.9, (66, 56), (3, -3)), (1.0, 1.1), COR('praca', -2.4, 0.8, 2.6, -0.4), {'expr': 'happy'}, handheld={'amp': 0.012, 'fim': 0.03}, segue=True)
 S('s13_so_pao', cam(-12, 4, 2.7, 2.0, 1.1, 1.2, (58, 50)), (1.25, 1.35), CL(), {'expr': 'sad'}, vinheta=0.25)
-S('s14_pista2', cam(44, 14, 4.4, 3.0, 0.45, 0.9, (66, 56), (3, -2)), (1.1, 1.2), HE(14), {'expr': 'happy'})
+S('s14_pista2', cam(36, 12, 4.4, 3.0, 0.45, 0.9, (66, 56), (3, -2)), (1.1, 1.2), HE(14), {'expr': 'happy'})
 S('s15_farinha', pos([0.2, 2.4, 2.4], [0.4, 2.1, 1.6], (58, 52), (-6, 6)), (0.0, 0.0, 0.2, -0.6), HE(), {}, semPolo=True,
   props={'farinha': {'x0': -1.4, 'z0': 2.0, 'x1': 1.6, 'z1': -1.4, 'cresce': 1.0}}, lookAbs=[0.2, 0.0, -0.4])
-S('s16_trilha', cam(28, 10, 4.0, 3.2, 0.3, 0.5, (70, 60), (-3, 2)), (0.9, 1.0), AND('praca', -2.3, 2.1), {'expr': 'happy'},
+S('s16_trilha', cam(-8, 6, 4.4, 3.4, 0.75, 0.6, (70, 60), (-3, 2)), (0.9, 1.0), AND('praca', -2.3, 2.1), {'expr': 'happy'},
   props={'farinha': {'x0': -2.2, 'z0': 0.0, 'x1': 2.0, 'z1': 0.0, 'cresce': 0.01}}, handheld=True)
 # ---------------- rua ao entardecer (35,6-44,2)
 S('s17_pista3', cam(-28, 4, 4.6, 3.0, 0.4, 0.85, (66, 56), (4, 0)), (1.1, 1.25), HE(14), {'expr': 'happy'})
@@ -49,7 +49,7 @@ S('s20_loja', cam(-8, 6, 3.2, 2.4, 1.1, 1.2, (60, 52), (2, -2)), (1.15, 1.2), HE
 # ---------------- mercado (44,2-58)
 BOL = {'bolos': {'x': 1.8, 'z': -1.6, 'rot': -0.3}}
 S('s21_dez', cam(30, 8, 3.6, 2.6, 0.8, 1.0, (64, 54), (3, 0)), (1.1, 1.2), HE(10), {'expr': 'surprised'}, props=BOL)
-S('s22_vinte', cam(-30, -8, 3.4, 2.4, 0.9, 1.0, (64, 54), (-3, 0)), (1.1, 1.2), HE(10), {'expr': 'surprised'}, props=BOL)
+S('s22_vinte', cam(30, 8, 3.4, 2.4, 0.9, 1.0, (64, 54), (-3, 0)), (1.1, 1.2), HE(10), {'expr': 'surprised'}, props=BOL)
 S('s23_cinquenta', cam(24, -24, 3.8, 6.4, 1.0, 2.6, (66, 60), (3, -3)), (1.0, 1.0), HE(6), {'expr': 'surprised'}, props=BOL)
 S('s24_nao_esse1', cam(-14, 8, 1.4, 0.95, 1.5, 1.5, (56, 46), (-3, 3)), (1.5, 1.52), CM(), {'expr': 'worried', 'olhar': [0.5, 0.2]}, props=BOL)
 S('s25_nao_esse2', cam(35, -35, 2.8, 2.8, 1.3, 1.3, (60, 60), (4, -4)), (1.2, 1.2), HE(8), {'expr': 'worried'}, props=BOL, handheld=True)
@@ -67,11 +67,11 @@ S('s32_tres_voltas', cam(-12, 10, 2.9, 2.3, 1.15, 1.2, (56, 46), (-3, 3)), (1.0,
 S('s33_uma_direita', cam(26, 8, 3.0, 2.4, 1.1, 1.2, (56, 46), (3, -3)), (0.95, 1.05), CL(), {}, semPolo=True, vo=dict(VOCZ, mexeHz=-1.6), props=dict(TIG, tigela=dict(TIG['tigela'], hz=-1.6)), lookAbs=[1.55, None, -0.45])
 S('s34_toc', cam(4, -4, 1.7, 1.3, 1.15, 1.0, (50, 40)), (0.85, 0.82), CL(), {}, semPolo=True, vo=dict(VOCZ), props=TIG, lookAbs=[1.55, None, -0.12], shake=[{'frames': 3, 'amp': 0.02, 'em': 0.1}, {'frames': 3, 'amp': 0.02, 'em': 0.75}, {'frames': 3, 'amp': 0.02, 'em': 1.05}, {'frames': 3, 'amp': 0.02, 'em': 1.55}])
 # ---------------- beco: corrida e o som (74,8-83)
-S('s35_corre', cam(-56, -22, 3.4, 2.6, 0.35, 0.6, (70, 60), (-4, 3)), (0.9, 1.0), COR('beco', -0.6, -2.5, 0.2, 2.0, 'frente'), {'expr': 'worried'}, handheld={'amp': 0.015, 'fim': 0.035}, segue=True)
+S('s35_corre', cam(56, 22, 3.4, 2.6, 0.35, 0.6, (70, 60), (-4, 3)), (0.9, 1.0), COR('beco', -0.6, -2.5, 0.2, 2.0, 'frente'), {'expr': 'worried'}, handheld={'amp': 0.015, 'fim': 0.035}, segue=True)
 S('s36_curva', cam(30, 8, 3.0, 2.2, 0.7, 1.0, (64, 54), (3, 0)), (1.2, 1.25), HE(14), {'expr': 'worried', 'olhar': [-0.6, 0.0]}, shake={'frames': 5, 'amp': 0.05, 'roll': 1.5, 'em': 0.0})
 S('s37_orelha', cam(-30, -8, 1.5, 1.0, 1.5, 1.5, (56, 46), (-2, 2)), (1.5, 1.5), CM(), {'expr': 'surprised', 'olhar': [0.7, 0.0]}, vinheta=0.3)
 S('s38_toc_longe', cam(-8, 8, 3.4, 4.6, 1.0, 1.2, (62, 66), (-2, 2)), (1.2, 1.3), HE(6), {'expr': 'surprised', 'olhar': [0.8, 0.1]}, vinheta=0.3)
-S('s39_janela', cam(-60, -12, 3.8, 2.4, 0.45, 1.1, (72, 56), (-4, 3)), (0.9, 1.15), COR('beco', -1.2, -1.0, 0.8, 1.6, 'lado'), {'expr': 'happy'}, handheld=True, luzFill=3.0, luzFillCor='#ffd070')
+S('s39_janela', cam(40, 10, 3.4, 2.4, 0.45, 1.1, (72, 56), (-4, 3)), (0.9, 1.15), COR('beco', -1.2, -1.0, 0.8, 1.6, 'lado'), {'expr': 'happy'}, handheld=True, luzFill=3.0, luzFillCor='#ffd070')
 # ---------------- cozinha: reencontro (83-128,68)
 S('s40_cheiro', cam(10, -8, 2.8, 1.8, 1.3, 1.5, (62, 50)), (1.35, 1.5, -0.35, 0.2), CL(), {'expr': 'happy', 'olhar': [0.4, 0.0]}, luzFill=3.5, luzFillCor='#ffc070', vo=dict(VOCZ, x=1.55, z=-0.55), props=TIG)
 S('s41_era_ela', cam(-18, 6, 2.7, 2.1, 1.3, 1.4, (54, 46), (-3, 3)), (1.3, 1.4), CL(), {}, semPolo=True, vo=dict(VOCZ), props=TIG, lookAbs=[1.55, None, -0.45])
