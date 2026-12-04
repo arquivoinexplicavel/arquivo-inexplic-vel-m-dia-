@@ -1,2 +1,6 @@
 audio/*.wav
 input/*.wav
+work/roteiro_usuario.txt
+work/legendas.json
+work/words*.json
+work/transcript.txt

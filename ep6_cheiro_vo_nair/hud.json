@@ -1,0 +1,8 @@
+{
+  "nome": "HUD do Ep. 6 — título de conflito, contador de pistas (n/5), barra do sol e pergunta final. Só laranja, âmbar, vermelho, branco e preto (ZERO verde).",
+  "titulo": { "t0": 0.0, "t1": 4.7, "linhas": ["ACHAR A COZINHA", "DA VÓ NAIR"] },
+  "pistas": { "t0": 21.9, "t1": 83.0, "rotulo": "PISTAS", "total": 5, "marcos": [22.14, 30.36, 36.02, 65.5, 80.93] },
+  "sol": { "t0": 4.7, "t1": 62.0, "zera": 58.0, "rotulo": "SOL" },
+  "legendas_ate": 124.4,
+  "pergunta": { "t0": 124.48, "linhas": ["QUAL CHEIRO", "TE LEVA", "PRA CASA?"], "palavras_t": [124.48, 127.12, 127.5, 127.66, 127.82, 128.0], "destaque": ["CASA?"] }
+}
