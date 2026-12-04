@@ -63,7 +63,7 @@ export function agenorExtra(d, t) {
 // Expande shot.fila e shot.figurantes numa lista de cards {key, cast, d, st}. d = opções do person(); st = estado de colocar() (x, z, hop, roll, lean...).
 export function listaFigurantes(shot, t) {
   const out = [], s = t - shot.t0;
-  for (const f of shot.figurantes || []) out.push(cartaoFigurante(f, s, t));
+  for (const f of shot.figurantes || []) out.push(cartaoFigurante(f, s, t, shot.t1 - shot.t0));
   const F = shot.fila;
   if (F) {
     const R = rng(F.seed ?? 7), vista = F.vista || 'lado';
@@ -80,10 +80,14 @@ export function listaFigurantes(shot, t) {
   }
   return out;
 }
-function cartaoFigurante(f, s, t) {
+function cartaoFigurante(f, s, t, dur = 3) {
+  // f.vai = { x1, z1, cadencia } : o figurante ANDA de (x,z) até (x1,z1) durante o shot (vista de lado, passada animada; a textura é redesenhada a cada quadro)
+  let fx = f.x, fz = f.z, extra = null;
+  if (f.vai) { const u = Math.max(0, Math.min(1, s / Math.max(0.1, f.vai.dur ?? dur))), e = u * u * (3 - 2 * u) * 0.35 + u * 0.65; fx = lerp(f.x, f.vai.x1, e); fz = lerp(f.z, f.vai.z1, e);
+    const dir = f.vai.x1 >= f.x ? 1 : -1, w = s * 2 * Math.PI * (f.vai.cadencia ?? 1.7); extra = { side: true, face: dir, walk: w, tilt: 4, armL: 22, armR: 22, bendL: 14, bendR: 14 }; }
   const tr = f.tremor ?? 0, ph = f.fase ?? 0, shiv = tr * (0.7 + 0.3 * osc(0.9, s, ph));
-  const d = Object.assign({ t: 0, blink: 0, mouth: 0, lx: 0, ly: 0 }, f.d || {});               // t fixo: textura desenhada UMA vez (piscar automático congelado); o tremor vem do card (3D)
+  const d = Object.assign({ t: 0, blink: 0, mouth: 0, lx: 0, ly: 0 }, f.d || {}, extra || {});               // t fixo: textura desenhada UMA vez (piscar automático congelado); o tremor vem do card (3D)
   const k = JSON.stringify([f.cast, d]);
   return { key: k, cast: f.cast, d, sx: f.tamanho ?? 1,
-    st: { x: f.x, z: f.z, view: 'front', yaw: 0, hop: 0.006 * Math.abs(osc(7.3, s, ph)) * tr, roll: (1.6 * osc(8.1, s, ph) + 0.6 * osc(3.3, s, ph + 1)) * shiv * Math.PI / 180, sx: 1, sy: 1 + 0.01 * osc(5.7, s, ph) * tr, lean: 0, macro: false } };
+    st: { x: fx, z: fz, view: 'front', yaw: 0, hop: 0.006 * Math.abs(osc(7.3, s, ph)) * tr, roll: (1.6 * osc(8.1, s, ph) + 0.6 * osc(3.3, s, ph + 1)) * shiv * Math.PI / 180, sx: 1, sy: 1 + 0.01 * osc(5.7, s, ph) * tr, lean: 0, macro: false } };
 }

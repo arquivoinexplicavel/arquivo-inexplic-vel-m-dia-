@@ -97,6 +97,50 @@ S('s59_cafe', cam(8, -6, 1.7, 1.3, 1.2, 1.1, (54, 46)), (0.85, 0.9), CL(), {}, s
 S('s60_pergunta', cam(-6, 6, 3.0, 2.4, 1.3, 1.3, (56, 50)), (1.2, 1.25), CL(), {'expr': 'happy'}, vinheta=0.25)
 S('s61_final', cam(14, -4, 2.2, 1.5, 1.35, 1.45, (54, 46), (2, -2)), (1.45, 1.5), CM(), {'expr': 'happy', 'olhar': [0.9, 0.1]}, vinheta=0.3)
 
+# ---------------- NPCs (figurantes): cards 2D no mundo 3D. P = parado (de frente, balança leve); W = anda de (x0,z0) a (x1,z1) de lado.
+def P(cast, x, z, tam=1.0, tremor=0.25, **d): return {'cast': cast, 'x': x, 'z': z, 'tamanho': tam, 'tremor': tremor, 'd': d}
+def W(cast, x0, z0, x1, z1, tam=1.0, cad=1.7, **d): return {'cast': cast, 'x': x0, 'z': z0, 'tamanho': tam, 'tremor': 0.0, 'vai': {'x1': x1, 'z1': z1, 'cadencia': cad}, 'd': d}
+FIG = {
+ # rua de dia: pedestres, vizinha na calçada, motorista parado olhando
+ 's02_fuba': [W('mulher', -2.6, -4.6, 2.8, -4.6), P('viz1', 3.0, -2.4, expr='happy', face=-0.5)],
+ 's03_geral': [W('moca', -3.5, -5.0, 3.5, -5.0, cad=2.0), W('viz2', 3.0, -3.6, -2.0, -3.6, cad=1.6), P('barnabe', -2.8, -2.2, expr='neutral')],
+ 's05_problema': [W('terno', 2.4, -4.4, -2.4, -4.4, cad=1.9), P('mae', -2.0, -2.0, expr='neutral', face=0.4)],
+ 's06_perdido': [W('viz1', -3.4, -4.6, 3.4, -4.6), W('moca', 3.4, -5.4, -3.4, -5.4, cad=2.1), P('motorista', 3.2, -2.0, expr='neutral')],
+ 's08_segue': [W('mulher', 3.0, -5.0, -2.0, -5.0), P('menino', -2.6, -2.6, 0.9, expr='happy')],
+ 's09_escurecer': [W('viz2', -3.0, -4.6, 3.0, -4.6, cad=1.5), P('viz1', 2.8, -2.4, expr='sad')],
+ # praça ao entardecer: gente passeando, velhinho no banco, mãe com filho
+ 's10_pista1': [P('barnabe', -2.6, -1.8, expr='happy'), W('moca', 2.8, -2.6, -2.8, -2.6, cad=1.8), P('mae', 2.9, -1.2, expr='happy')],
+ 's11_crianca': [P('mae', 3.6, -0.6, expr='worried', face=-0.6), W('viz2', -3.8, -2.4, 0.4, -2.4)],
+ 's12_corre': [P('barnabe', -3.0, -1.2, expr='surprised'), P('viz1', 3.3, -2.0, expr='surprised'), W('mulher', 3.6, -3.6, -3.6, -3.6, cad=1.6)],
+ 's13_so_pao': [P('mae', -2.2, -1.8, expr='happy'), P('menino', -1.5, -1.6, 0.85, expr='happy')],
+ 's14_pista2': [W('terno', -3.2, -2.8, 3.2, -2.8, cad=2.0), P('viz2', 2.6, -1.4, expr='neutral')],
+ 's16_trilha': [W('viz3', 3.0, -3.0, -3.0, -3.0, cad=1.7), P('moca', -3.0, -1.2, expr='happy')],
+ # rua ao entardecer: lojista da loja de panelas e passantes
+ 's17_pista3': [W('mulher', 2.8, -4.4, -2.8, -4.4), P('viz1', -3.0, -2.2, expr='neutral')],
+ 's18_panela': [P('padeiraV', 3.2, -3.4, expr='happy', face=-0.5), W('viz2', -2.6, -4.4, 2.4, -4.4, cad=1.8)],
+ 's19_janela': [P('padeiraV', 3.0, -3.6, expr='surprised', face=-0.5), W('moca', 3.4, -5.0, -2.8, -5.0, cad=2.0)],
+ 's20_loja': [P('padeiraV', 3.3, -3.9, expr='happy'), P('mae', -2.4, -2.2, expr='neutral')],
+ # mercado: feirante atrás da banca, fregueses, gente passando
+ 's21_dez': [P('padeiro2', 1.8, -2.4, 1.05, expr='happy'), W('mulher', -3.2, -1.6, 3.0, -1.6, cad=1.6), P('mae', -2.6, -0.6, expr='neutral')],
+ 's22_vinte': [P('padeiro2', 1.8, -2.4, 1.05, expr='surprised'), W('viz1', 3.4, -0.4, -3.2, -0.4, cad=1.7), P('barnabe', 3.0, -1.4, expr='happy')],
+ 's23_cinquenta': [P('padeiro2', 1.8, -2.4, 1.05, expr='happy'), W('mulher', -3.0, -0.2, 3.2, -0.2), W('gelo2', 3.4, -1.0, -3.0, -1.0, cad=1.9), P('mae', -2.4, -1.8, expr='surprised'), P('terno', 2.8, 0.6, expr='neutral')],
+ 's25_nao_esse2': [P('padeiro2', 1.8, -2.4, 1.05, expr='worried'), W('viz2', -3.2, -1.4, 3.0, -1.4, cad=1.5)],
+ 's26_nao_esse3': [P('padeiro2', 1.8, -2.4, 1.05, expr='worried', face=-0.4), P('menino', 2.6, -0.6, 0.85, expr='happy')],
+ 's27_suspiro': [P('padeiro2', 1.8, -2.4, 1.05, expr='neutral'), W('moca', 3.2, -1.2, -3.2, -1.2, cad=1.8), P('barnabe', -2.8, -1.6, expr='happy')],
+ # beco à noite: só um vulto distante (o vazio) e uma silhueta que passa
+ 's28_sol_some': [W('vulto', -3.0, -4.4, 3.0, -4.4, cad=1.4)],
+ 's29_sem_cheiro': [P('vulto', -1.4, -5.4, 1.0, tremor=0.0)],
+}
+def _aperta(l, cena):   # o quadro vertical é estreito: puxa os NPCs para perto do eixo do Polo (x relativo ao palco, fator 0.55)
+    sx = ST[cena][0]; r = []
+    for f in l:
+        f = json.loads(json.dumps(f)); f['x'] = round(sx + (f['x'] - sx) * 0.55, 3)
+        if 'vai' in f: f['vai']['x1'] = round(sx + (f['vai']['x1'] - sx) * 0.55, 3)
+        r.append(f)
+    return r
+_CENA = {sh['id']: sh['cena'] for sh in PL['shots']}
+for _id, _l in FIG.items(): D[_id]['extra']['figurantes'] = _aperta(_l, _CENA[_id])
+
 out = []
 for sh in PL['shots']:
     d = D[sh['id']]; cena = sh['cena']; sx, sz = ST[cena]; x = d['extra']; l = d['look']

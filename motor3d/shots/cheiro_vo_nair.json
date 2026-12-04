@@ -381,7 +381,33 @@
     "brilho"
    ],
    "luzFill": 1.2,
-   "luzFillCor": "#ffc860"
+   "luzFillCor": "#ffc860",
+   "figurantes": [
+    {
+     "cast": "mulher",
+     "x": -1.07,
+     "z": -4.6,
+     "tamanho": 1.0,
+     "tremor": 0.0,
+     "vai": {
+      "x1": 1.9,
+      "z1": -4.6,
+      "cadencia": 1.7
+     },
+     "d": {}
+    },
+    {
+     "cast": "viz1",
+     "x": 2.01,
+     "z": -2.4,
+     "tamanho": 1.0,
+     "tremor": 0.25,
+     "d": {
+      "expr": "happy",
+      "face": -0.5
+     }
+    }
+   ]
   },
   {
    "id": "s03_geral",
@@ -433,6 +459,44 @@
    },
    "sfx": [
     "whoosh"
+   ],
+   "figurantes": [
+    {
+     "cast": "moca",
+     "x": -1.565,
+     "z": -5.0,
+     "tamanho": 1.0,
+     "tremor": 0.0,
+     "vai": {
+      "x1": 2.285,
+      "z1": -5.0,
+      "cadencia": 2.0
+     },
+     "d": {}
+    },
+    {
+     "cast": "viz2",
+     "x": 2.01,
+     "z": -3.6,
+     "tamanho": 1.0,
+     "tremor": 0.0,
+     "vai": {
+      "x1": -0.74,
+      "z1": -3.6,
+      "cadencia": 1.6
+     },
+     "d": {}
+    },
+    {
+     "cast": "barnabe",
+     "x": -1.18,
+     "z": -2.2,
+     "tamanho": 1.0,
+     "tremor": 0.25,
+     "d": {
+      "expr": "neutral"
+     }
+    }
    ]
   },
   {
@@ -550,6 +614,32 @@
    "sfx": [
     "whoosh",
     "boing"
+   ],
+   "figurantes": [
+    {
+     "cast": "terno",
+     "x": 1.68,
+     "z": -4.4,
+     "tamanho": 1.0,
+     "tremor": 0.0,
+     "vai": {
+      "x1": -0.96,
+      "z1": -4.4,
+      "cadencia": 1.9
+     },
+     "d": {}
+    },
+    {
+     "cast": "mae",
+     "x": -0.74,
+     "z": -2.0,
+     "tamanho": 1.0,
+     "tremor": 0.25,
+     "d": {
+      "expr": "neutral",
+      "face": 0.4
+     }
+    }
    ]
   },
   {
@@ -602,6 +692,44 @@
    },
    "sfx": [
     "whoosh"
+   ],
+   "figurantes": [
+    {
+     "cast": "viz1",
+     "x": -1.51,
+     "z": -4.6,
+     "tamanho": 1.0,
+     "tremor": 0.0,
+     "vai": {
+      "x1": 2.23,
+      "z1": -4.6,
+      "cadencia": 1.7
+     },
+     "d": {}
+    },
+    {
+     "cast": "moca",
+     "x": 2.23,
+     "z": -5.4,
+     "tamanho": 1.0,
+     "tremor": 0.0,
+     "vai": {
+      "x1": -1.51,
+      "z1": -5.4,
+      "cadencia": 2.1
+     },
+     "d": {}
+    },
+    {
+     "cast": "motorista",
+     "x": 2.12,
+     "z": -2.0,
+     "tamanho": 1.0,
+     "tremor": 0.25,
+     "d": {
+      "expr": "neutral"
+     }
+    }
    ]
   },
   {
@@ -714,7 +842,32 @@
     "passos",
     "hud_entra"
    ],
-   "handheld": true
+   "handheld": true,
+   "figurantes": [
+    {
+     "cast": "mulher",
+     "x": 2.01,
+     "z": -5.0,
+     "tamanho": 1.0,
+     "tremor": 0.0,
+     "vai": {
+      "x1": -0.74,
+      "z1": -5.0,
+      "cadencia": 1.7
+     },
+     "d": {}
+    },
+    {
+     "cast": "menino",
+     "x": -1.07,
+     "z": -2.6,
+     "tamanho": 0.9,
+     "tremor": 0.25,
+     "d": {
+      "expr": "happy"
+     }
+    }
+   ]
   },
   {
    "id": "s09_escurecer",
@@ -768,7 +921,32 @@
     "relogio",
     "vento"
    ],
-   "vinheta": 0.2
+   "vinheta": 0.2,
+   "figurantes": [
+    {
+     "cast": "viz2",
+     "x": -1.29,
+     "z": -4.6,
+     "tamanho": 1.0,
+     "tremor": 0.0,
+     "vai": {
+      "x1": 2.01,
+      "z1": -4.6,
+      "cadencia": 1.5
+     },
+     "d": {}
+    },
+    {
+     "cast": "viz1",
+     "x": 1.9,
+     "z": -2.4,
+     "tamanho": 1.0,
+     "tremor": 0.25,
+     "d": {
+      "expr": "sad"
+     }
+    }
+   ]
   },
   {
    "id": "s10_pista1",
@@ -822,6 +1000,41 @@
     "whoosh",
     "pista",
     "passaros"
+   ],
+   "figurantes": [
+    {
+     "cast": "barnabe",
+     "x": -1.43,
+     "z": -1.8,
+     "tamanho": 1.0,
+     "tremor": 0.25,
+     "d": {
+      "expr": "happy"
+     }
+    },
+    {
+     "cast": "moca",
+     "x": 1.54,
+     "z": -2.6,
+     "tamanho": 1.0,
+     "tremor": 0.0,
+     "vai": {
+      "x1": -1.54,
+      "z1": -2.6,
+      "cadencia": 1.8
+     },
+     "d": {}
+    },
+    {
+     "cast": "mae",
+     "x": 1.595,
+     "z": -1.2,
+     "tamanho": 1.0,
+     "tremor": 0.25,
+     "d": {
+      "expr": "happy"
+     }
+    }
    ]
   },
   {
@@ -881,18 +1094,28 @@
    ],
    "figurantes": [
     {
-     "cast": "menino",
-     "x": 2.4,
-     "z": -0.3,
+     "cast": "mae",
+     "x": 1.98,
+     "z": -0.6,
      "tamanho": 1.0,
+     "tremor": 0.25,
      "d": {
-      "expr": "happy",
-      "face": -0.8,
-      "armL": 150,
-      "bendL": 8,
-      "handL": "point"
+      "expr": "worried",
+      "face": -0.6
+     }
+    },
+    {
+     "cast": "viz2",
+     "x": -2.09,
+     "z": -2.4,
+     "tamanho": 1.0,
+     "tremor": 0.0,
+     "vai": {
+      "x1": 0.22,
+      "z1": -2.4,
+      "cadencia": 1.7
      },
-     "tremor": 0.0
+     "d": {}
     }
    ],
    "props": {
@@ -963,7 +1186,42 @@
    "handheld": {
     "amp": 0.012,
     "fim": 0.03
-   }
+   },
+   "figurantes": [
+    {
+     "cast": "barnabe",
+     "x": -1.65,
+     "z": -1.2,
+     "tamanho": 1.0,
+     "tremor": 0.25,
+     "d": {
+      "expr": "surprised"
+     }
+    },
+    {
+     "cast": "viz1",
+     "x": 1.815,
+     "z": -2.0,
+     "tamanho": 1.0,
+     "tremor": 0.25,
+     "d": {
+      "expr": "surprised"
+     }
+    },
+    {
+     "cast": "mulher",
+     "x": 1.98,
+     "z": -3.6,
+     "tamanho": 1.0,
+     "tremor": 0.0,
+     "vai": {
+      "x1": -1.98,
+      "z1": -3.6,
+      "cadencia": 1.6
+     },
+     "d": {}
+    }
+   ]
   },
   {
    "id": "s13_so_pao",
@@ -1016,7 +1274,29 @@
     "sino_porta",
     "trombone"
    ],
-   "vinheta": 0.25
+   "vinheta": 0.25,
+   "figurantes": [
+    {
+     "cast": "mae",
+     "x": -1.21,
+     "z": -1.8,
+     "tamanho": 1.0,
+     "tremor": 0.25,
+     "d": {
+      "expr": "happy"
+     }
+    },
+    {
+     "cast": "menino",
+     "x": -0.825,
+     "z": -1.6,
+     "tamanho": 0.85,
+     "tremor": 0.25,
+     "d": {
+      "expr": "happy"
+     }
+    }
+   ]
   },
   {
    "id": "s14_pista2",
@@ -1069,6 +1349,31 @@
    "sfx": [
     "whoosh",
     "pista"
+   ],
+   "figurantes": [
+    {
+     "cast": "terno",
+     "x": -1.76,
+     "z": -2.8,
+     "tamanho": 1.0,
+     "tremor": 0.0,
+     "vai": {
+      "x1": 1.76,
+      "z1": -2.8,
+      "cadencia": 2.0
+     },
+     "d": {}
+    },
+    {
+     "cast": "viz2",
+     "x": 1.43,
+     "z": -1.4,
+     "tamanho": 1.0,
+     "tremor": 0.25,
+     "d": {
+      "expr": "neutral"
+     }
+    }
    ]
   },
   {
@@ -1193,7 +1498,32 @@
      "cresce": 0.01
     }
    },
-   "handheld": true
+   "handheld": true,
+   "figurantes": [
+    {
+     "cast": "viz3",
+     "x": 1.65,
+     "z": -3.0,
+     "tamanho": 1.0,
+     "tremor": 0.0,
+     "vai": {
+      "x1": -1.65,
+      "z1": -3.0,
+      "cadencia": 1.7
+     },
+     "d": {}
+    },
+    {
+     "cast": "moca",
+     "x": -1.65,
+     "z": -1.2,
+     "tamanho": 1.0,
+     "tremor": 0.25,
+     "d": {
+      "expr": "happy"
+     }
+    }
+   ]
   },
   {
    "id": "s17_pista3",
@@ -1246,6 +1576,31 @@
    "sfx": [
     "whoosh",
     "pista"
+   ],
+   "figurantes": [
+    {
+     "cast": "mulher",
+     "x": 1.9,
+     "z": -4.4,
+     "tamanho": 1.0,
+     "tremor": 0.0,
+     "vai": {
+      "x1": -1.18,
+      "z1": -4.4,
+      "cadencia": 1.7
+     },
+     "d": {}
+    },
+    {
+     "cast": "viz1",
+     "x": -1.29,
+     "z": -2.2,
+     "tamanho": 1.0,
+     "tremor": 0.25,
+     "d": {
+      "expr": "neutral"
+     }
+    }
    ]
   },
   {
@@ -1301,6 +1656,32 @@
    },
    "sfx": [
     "panelas"
+   ],
+   "figurantes": [
+    {
+     "cast": "padeiraV",
+     "x": 2.12,
+     "z": -3.4,
+     "tamanho": 1.0,
+     "tremor": 0.25,
+     "d": {
+      "expr": "happy",
+      "face": -0.5
+     }
+    },
+    {
+     "cast": "viz2",
+     "x": -1.07,
+     "z": -4.4,
+     "tamanho": 1.0,
+     "tremor": 0.0,
+     "vai": {
+      "x1": 1.68,
+      "z1": -4.4,
+      "cadencia": 1.8
+     },
+     "d": {}
+    }
    ]
   },
   {
@@ -1356,7 +1737,33 @@
     "whoosh",
     "panelas_fim"
    ],
-   "handheld": true
+   "handheld": true,
+   "figurantes": [
+    {
+     "cast": "padeiraV",
+     "x": 2.01,
+     "z": -3.6,
+     "tamanho": 1.0,
+     "tremor": 0.25,
+     "d": {
+      "expr": "surprised",
+      "face": -0.5
+     }
+    },
+    {
+     "cast": "moca",
+     "x": 2.23,
+     "z": -5.0,
+     "tamanho": 1.0,
+     "tremor": 0.0,
+     "vai": {
+      "x1": -1.18,
+      "z1": -5.0,
+      "cadencia": 2.0
+     },
+     "d": {}
+    }
+   ]
   },
   {
    "id": "s20_loja",
@@ -1416,7 +1823,29 @@
      "z": -4.2,
      "esc": 1.4
     }
-   }
+   },
+   "figurantes": [
+    {
+     "cast": "padeiraV",
+     "x": 2.175,
+     "z": -3.9,
+     "tamanho": 1.0,
+     "tremor": 0.25,
+     "d": {
+      "expr": "happy"
+     }
+    },
+    {
+     "cast": "mae",
+     "x": -0.96,
+     "z": -2.2,
+     "tamanho": 1.0,
+     "tremor": 0.25,
+     "d": {
+      "expr": "neutral"
+     }
+    }
+   ]
   },
   {
    "id": "s21_dez",
@@ -1476,7 +1905,42 @@
      "z": -1.6,
      "rot": -0.3
     }
-   }
+   },
+   "figurantes": [
+    {
+     "cast": "padeiro2",
+     "x": 0.99,
+     "z": -2.4,
+     "tamanho": 1.05,
+     "tremor": 0.25,
+     "d": {
+      "expr": "happy"
+     }
+    },
+    {
+     "cast": "mulher",
+     "x": -1.76,
+     "z": -1.6,
+     "tamanho": 1.0,
+     "tremor": 0.0,
+     "vai": {
+      "x1": 1.65,
+      "z1": -1.6,
+      "cadencia": 1.6
+     },
+     "d": {}
+    },
+    {
+     "cast": "mae",
+     "x": -1.43,
+     "z": -0.6,
+     "tamanho": 1.0,
+     "tremor": 0.25,
+     "d": {
+      "expr": "neutral"
+     }
+    }
+   ]
   },
   {
    "id": "s22_vinte",
@@ -1535,7 +1999,42 @@
      "z": -1.6,
      "rot": -0.3
     }
-   }
+   },
+   "figurantes": [
+    {
+     "cast": "padeiro2",
+     "x": 0.99,
+     "z": -2.4,
+     "tamanho": 1.05,
+     "tremor": 0.25,
+     "d": {
+      "expr": "surprised"
+     }
+    },
+    {
+     "cast": "viz1",
+     "x": 1.87,
+     "z": -0.4,
+     "tamanho": 1.0,
+     "tremor": 0.0,
+     "vai": {
+      "x1": -1.76,
+      "z1": -0.4,
+      "cadencia": 1.7
+     },
+     "d": {}
+    },
+    {
+     "cast": "barnabe",
+     "x": 1.65,
+     "z": -1.4,
+     "tamanho": 1.0,
+     "tremor": 0.25,
+     "d": {
+      "expr": "happy"
+     }
+    }
+   ]
   },
   {
    "id": "s23_cinquenta",
@@ -1594,7 +2093,65 @@
      "z": -1.6,
      "rot": -0.3
     }
-   }
+   },
+   "figurantes": [
+    {
+     "cast": "padeiro2",
+     "x": 0.99,
+     "z": -2.4,
+     "tamanho": 1.05,
+     "tremor": 0.25,
+     "d": {
+      "expr": "happy"
+     }
+    },
+    {
+     "cast": "mulher",
+     "x": -1.65,
+     "z": -0.2,
+     "tamanho": 1.0,
+     "tremor": 0.0,
+     "vai": {
+      "x1": 1.76,
+      "z1": -0.2,
+      "cadencia": 1.7
+     },
+     "d": {}
+    },
+    {
+     "cast": "gelo2",
+     "x": 1.87,
+     "z": -1.0,
+     "tamanho": 1.0,
+     "tremor": 0.0,
+     "vai": {
+      "x1": -1.65,
+      "z1": -1.0,
+      "cadencia": 1.9
+     },
+     "d": {}
+    },
+    {
+     "cast": "mae",
+     "x": -1.32,
+     "z": -1.8,
+     "tamanho": 1.0,
+     "tremor": 0.25,
+     "d": {
+      "expr": "surprised"
+     }
+    },
+    {
+     "cast": "terno",
+     "x": 1.54,
+     "z": 0.6,
+     "tamanho": 1.0,
+     "tremor": 0.25,
+     "d": {
+      "expr": "neutral"
+     }
+    }
+   ]
   },
   {
    "id": "s24_nao_esse1",
@@ -1717,7 +2274,32 @@
      "rot": -0.3
     }
    },
-   "handheld": true
+   "handheld": true,
+   "figurantes": [
+    {
+     "cast": "padeiro2",
+     "x": 0.99,
+     "z": -2.4,
+     "tamanho": 1.05,
+     "tremor": 0.25,
+     "d": {
+      "expr": "worried"
+     }
+    },
+    {
+     "cast": "viz2",
+     "x": -1.76,
+     "z": -1.4,
+     "tamanho": 1.0,
+     "tremor": 0.0,
+     "vai": {
+      "x1": 1.65,
+      "z1": -1.4,
+      "cadencia": 1.5
+     },
+     "d": {}
+    }
+   ]
   },
   {
    "id": "s26_nao_esse3",
@@ -1777,7 +2359,30 @@
      "rot": -0.3
     }
    },
-   "vinheta": 0.3
+   "vinheta": 0.3,
+   "figurantes": [
+    {
+     "cast": "padeiro2",
+     "x": 0.99,
+     "z": -2.4,
+     "tamanho": 1.05,
+     "tremor": 0.25,
+     "d": {
+      "expr": "worried",
+      "face": -0.4
+     }
+    },
+    {
+     "cast": "menino",
+     "x": 1.43,
+     "z": -0.6,
+     "tamanho": 0.85,
+     "tremor": 0.25,
+     "d": {
+      "expr": "happy"
+     }
+    }
+   ]
   },
   {
    "id": "s27_suspiro",
@@ -1835,7 +2440,42 @@
      "z": -1.6,
      "rot": -0.3
     }
-   }
+   },
+   "figurantes": [
+    {
+     "cast": "padeiro2",
+     "x": 0.99,
+     "z": -2.4,
+     "tamanho": 1.05,
+     "tremor": 0.25,
+     "d": {
+      "expr": "neutral"
+     }
+    },
+    {
+     "cast": "moca",
+     "x": 1.76,
+     "z": -1.2,
+     "tamanho": 1.0,
+     "tremor": 0.0,
+     "vai": {
+      "x1": -1.76,
+      "z1": -1.2,
+      "cadencia": 1.8
+     },
+     "d": {}
+    },
+    {
+     "cast": "barnabe",
+     "x": -1.54,
+     "z": -1.6,
+     "tamanho": 1.0,
+     "tremor": 0.25,
+     "d": {
+      "expr": "happy"
+     }
+    }
+   ]
   },
   {
    "id": "s28_sol_some",
@@ -1889,7 +2529,22 @@
     "apagao",
     "grilos"
    ],
-   "vinheta": 0.3
+   "vinheta": 0.3,
+   "figurantes": [
+    {
+     "cast": "vulto",
+     "x": -1.65,
+     "z": -4.4,
+     "tamanho": 1.0,
+     "tremor": 0.0,
+     "vai": {
+      "x1": 1.65,
+      "z1": -4.4,
+      "cadencia": 1.4
+     },
+     "d": {}
+    }
+   ]
   },
   {
    "id": "s29_sem_cheiro",
@@ -1946,7 +2601,17 @@
    "sfx": [
     "fungada_vazia"
    ],
-   "vinheta": 0.35
+   "vinheta": 0.35,
+   "figurantes": [
+    {
+     "cast": "vulto",
+     "x": -0.77,
+     "z": -5.4,
+     "tamanho": 1.0,
+     "tremor": 0.0,
+     "d": {}
+    }
+   ]
   },
   {
    "id": "s30_ouvido",
